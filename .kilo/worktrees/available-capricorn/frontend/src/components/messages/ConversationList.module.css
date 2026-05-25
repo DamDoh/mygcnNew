@@ -1,0 +1,234 @@
+.conversationList {
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-secondary, #f8f9fa);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary, #6c757d);
+}
+
+.empty p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary, #212529);
+}
+
+.empty span {
+  font-size: 0.9rem;
+}
+
+.conversationItem {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid var(--border-color, #e9ecef);
+}
+
+.conversationItem:hover {
+  background: var(--bg-hover, #e9ecef);
+}
+
+.conversationItem.active {
+  background: var(--primary-light, #e3f2fd);
+  border-left: 3px solid var(--primary-color, #1976d2);
+}
+
+.refreshing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary, #6c757d);
+  border-bottom: 1px solid var(--border-color, #e9ecef);
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-color, #e9ecef);
+  border-top-color: var(--primary-color, #1976d2);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.avatar {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-right: 0.75rem;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-color, #1976d2);
+  color: white;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.unreadDot {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 12px;
+  height: 12px;
+  background: var(--error-color, #dc3545);
+  border: 2px solid white;
+  border-radius: 50%;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary, #212529);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.time {
+  font-size: 0.75rem;
+  color: var(--text-secondary, #6c757d);
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+
+.preview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preview p {
+  font-size: 0.85rem;
+  color: var(--text-secondary, #6c757d);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 0;
+  flex: 1;
+}
+
+.noMessages {
+  font-style: italic;
+}
+
+.unreadBadge {
+  background: var(--primary-color, #1976d2);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.4rem;
+  border-radius: 10px;
+  margin-left: 0.5rem;
+  flex-shrink: 0;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Online status indicator */
+.onlineIndicator {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  background: #4caf50;
+  border: 2px solid white;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(76, 175, 80, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+  }
+}
+
+/* Ensure avatar container has relative positioning for absolute children */
+.avatar {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: visible;
+}
+
+.avatarPlaceholder {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-color, #1976d2);
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* Adjust unread dot position when online indicator is present */
+.avatar.hasUnread .unreadDot {
+  top: 0;
+  right: 0;
+}
+
+.avatar:not(.hasUnread) .unreadDot {
+  display: none;
+}

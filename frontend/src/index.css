@@ -1,0 +1,784 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   GCN Design Tokens — Enterprise Theme
+   Navy/cream council aesthetic with amber gold accents
+   ============================================================ */
+@layer base {
+  :root {
+    /* === Shadcn / Tailwind semantic colors (HSL, no wrapper) === */
+    --background: 40 38% 97%;        /* warm cream */
+    --foreground: 220 45% 12%;       /* deep navy ink */
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 45% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 45% 12%;
+
+    --primary: 220 60% 20%;          /* council navy */
+    --primary-foreground: 40 38% 97%;
+
+    --secondary: 220 25% 94%;        /* light slate */
+    --secondary-foreground: 220 45% 18%;
+
+    --muted: 220 18% 94%;
+    --muted-foreground: 220 12% 42%;
+
+    --accent: 43 89% 50%;            /* amber gold */
+    --accent-foreground: 220 45% 12%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 43 89% 50%;
+
+    --chart-1: 220 60% 20%;
+    --chart-2: 43 89% 50%;
+    --chart-3: 152 50% 38%;
+    --chart-4: 200 65% 45%;
+    --chart-5: 340 65% 50%;
+
+    --radius: 0.75rem;
+
+    /* === GCN brand tokens === */
+    --gcn-brand-primary: #0F2C59;
+    --gcn-brand-primary-soft: #1B3D75;
+    --gcn-gold-accent: #E6B243;
+    --gcn-gold-soft: #F4D58D;
+    --gcn-bg-base: hsl(40 38% 97%);
+    --gcn-surface: #FFFFFF;
+    --gcn-ink: #0B1A33;
+    --gcn-ink-soft: #3B475C;
+
+    /* Surfaces & overlays */
+    --surface: 0 0% 100%;
+    --surface-elevated: 0 0% 100%;
+    --foreground-secondary: 220 12% 38%;
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(15, 44, 89, 0.08);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(11, 26, 51, 0.06);
+    --shadow-md: 0 4px 12px -2px rgba(11, 26, 51, 0.08), 0 2px 4px -2px rgba(11, 26, 51, 0.04);
+    --shadow-lg: 0 16px 32px -8px rgba(11, 26, 51, 0.14), 0 4px 8px -4px rgba(11, 26, 51, 0.06);
+    --shadow-gold: 0 8px 24px -4px rgba(230, 178, 67, 0.30);
+  }
+
+  .dark {
+    --background: 220 50% 7%;
+    --foreground: 40 38% 96%;
+
+    --card: 220 45% 10%;
+    --card-foreground: 40 38% 96%;
+
+    --popover: 220 45% 10%;
+    --popover-foreground: 40 38% 96%;
+
+    --primary: 43 89% 55%;
+    --primary-foreground: 220 50% 7%;
+
+    --secondary: 220 30% 16%;
+    --secondary-foreground: 40 38% 96%;
+
+    --muted: 220 25% 14%;
+    --muted-foreground: 220 12% 65%;
+
+    --accent: 43 89% 55%;
+    --accent-foreground: 220 50% 7%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 30% 18%;
+    --input: 220 30% 18%;
+    --ring: 43 89% 55%;
+
+    --gcn-bg-base: hsl(220 50% 7%);
+    --gcn-surface: #14213D;
+    --gcn-ink: #F3EEDC;
+    --gcn-ink-soft: #B6BFD3;
+
+    --surface: 220 45% 10%;
+    --surface-elevated: 220 40% 13%;
+    --foreground-secondary: 220 12% 70%;
+    --glass-bg: rgba(20, 33, 61, 0.72);
+    --glass-border: rgba(230, 178, 67, 0.12);
+  }
+
+  /* === Global resets & defaults === */
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1, "ss01" 1;
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', 'Manrope', serif;
+    @apply text-foreground tracking-tight;
+  }
+  /* Focus ring — consistent across all focusable elements */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  /* Selection */
+  ::selection {
+    background-color: hsl(var(--accent) / 0.35);
+    color: hsl(var(--foreground));
+  }
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.45);
+    background-clip: padding-box;
+  }
+}
+
+/* ============================================================
+   Enterprise component primitives
+   Consistent shells for buttons, cards, modals, inputs, badges
+   ============================================================ */
+@layer components {
+  /* Surfaces */
+  .gcn-card {
+    @apply rounded-xl border border-border bg-card text-card-foreground shadow-sm;
+  }
+  .gcn-card-elevated {
+    @apply rounded-xl border border-border bg-card text-card-foreground;
+    box-shadow: var(--shadow-md);
+  }
+  .gcn-glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+
+  /* Buttons */
+  .gcn-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold
+           transition-all duration-200 ease-out
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+  .gcn-btn-primary {
+    @apply gcn-btn bg-primary text-primary-foreground hover:opacity-90 active:scale-[0.98];
+    box-shadow: var(--shadow-sm);
+  }
+  .gcn-btn-accent {
+    @apply gcn-btn text-primary;
+    background: linear-gradient(135deg, var(--gcn-gold-accent), var(--gcn-gold-soft));
+    box-shadow: var(--shadow-gold);
+  }
+  .gcn-btn-accent:hover { filter: brightness(1.05); }
+  .gcn-btn-outline {
+    @apply gcn-btn border border-border bg-transparent text-foreground hover:bg-muted;
+  }
+  .gcn-btn-ghost {
+    @apply gcn-btn bg-transparent text-foreground hover:bg-muted;
+  }
+  .gcn-btn-destructive {
+    @apply gcn-btn bg-destructive text-destructive-foreground hover:opacity-90;
+  }
+
+  /* Inputs */
+  .gcn-input {
+    @apply w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm
+           text-foreground placeholder:text-muted-foreground
+           transition-colors duration-150
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:border-ring
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Badges */
+  .gcn-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+  .gcn-badge-primary { @apply gcn-badge bg-primary/10 text-primary; }
+  .gcn-badge-accent  { @apply gcn-badge bg-accent/15 text-accent-foreground; }
+  .gcn-badge-muted   { @apply gcn-badge bg-muted text-muted-foreground; }
+
+  /* Section heading */
+  .gcn-section-title {
+    @apply text-2xl md:text-3xl font-semibold tracking-tight text-foreground;
+    font-family: 'Playfair Display', serif;
+  }
+  .gcn-section-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground;
+  }
+
+  /* Page container */
+  .gcn-container {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ============================================================
+     LinkedIn-style 3-column feed layout
+     ============================================================ */
+  .feed-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+  }
+  /* Tablet: 2 columns (sidebar + content) */
+  @media (min-width: 768px) {
+    .feed-grid {
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+  /* Desktop: 3 columns (left sidebar / center feed / right sidebar) */
+  @media (min-width: 1024px) {
+    .feed-grid {
+      grid-template-columns: 280px minmax(0, 1fr) 320px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+  }
+  /* Sticky sidebars on desktop */
+  @media (min-width: 768px) {
+    .feed-grid > aside {
+      position: sticky;
+      top: 5rem;
+      max-height: calc(100vh - 6rem);
+      overflow-y: auto;
+    }
+    .feed-grid > aside::-webkit-scrollbar { width: 6px; }
+  }
+
+  /* Feed post card */
+  .feed-post {
+    @apply rounded-xl border border-border bg-card text-card-foreground;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 200ms ease, transform 200ms ease;
+  }
+  .feed-post:hover {
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Pull-to-refresh */
+  .pull-to-refresh {
+    transition: transform 250ms ease;
+  }
+
+  /* Mobile sidebar (slide-in drawer) */
+  .mobile-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: min(85vw, 320px);
+    background: hsl(var(--card));
+    color: hsl(var(--card-foreground));
+    z-index: 60;
+    box-shadow: var(--shadow-lg);
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 300ms ease-out;
+  }
+  .mobile-sidebar.right { left: auto; right: 0; transform: translateX(100%); }
+  .mobile-sidebar.open { transform: translateX(0); }
+  .mobile-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 26, 51, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 55;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+  .mobile-sidebar-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  /* Hide mobile sidebar styles on desktop — let grid handle layout */
+  @media (min-width: 768px) {
+    .feed-grid > aside.mobile-sidebar {
+      position: static;
+      width: auto;
+      transform: none !important;
+      box-shadow: var(--shadow-sm);
+      max-height: none;
+      border-radius: 0.75rem;
+    }
+    .mobile-sidebar-overlay { display: none; }
+  }
+}
+
+/* ============================================================
+   Existing RTL support continues below
+   ============================================================ */
+
+
+/* RTL (Right-to-Left) Language Support */
+
+/* Base RTL styles */
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+/* RTL Navigation */
+[dir="rtl"] .nav-header {
+  direction: rtl;
+}
+
+[dir="rtl"] .nav-link {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .nav-link svg {
+  margin-left: 0;
+  margin-right: 0.5rem;
+}
+
+/* RTL Logo positioning */
+[dir="rtl"] .flex.items-center.gap-2 {
+  flex-direction: row-reverse;
+}
+
+/* RTL Dropdown menus */
+[dir="rtl"] .dropdown-menu {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .dropdown-menu-item {
+  text-align: right;
+}
+
+/* RTL Forms */
+[dir="rtl"] input,
+[dir="rtl"] textarea,
+[dir="rtl"] select {
+  text-align: right;
+}
+
+[dir="rtl"] .form-label {
+  text-align: right;
+}
+
+[dir="rtl"] .input-group {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .input-icon {
+  right: auto;
+  left: 0.75rem;
+}
+
+/* RTL Cards and Layout */
+[dir="rtl"] .card {
+  text-align: right;
+}
+
+[dir="rtl"] .flex.justify-between {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .flex.items-center.gap-2 {
+  flex-direction: row-reverse;
+}
+
+/* RTL Buttons */
+[dir="rtl"] .btn-group {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .btn-icon {
+  margin-left: 0.5rem;
+  margin-right: 0;
+}
+
+/* RTL Tables */
+[dir="rtl"] table {
+  direction: rtl;
+}
+
+[dir="rtl"] th,
+[dir="rtl"] td {
+  text-align: right;
+}
+
+/* RTL Pagination */
+[dir="rtl"] .pagination {
+  flex-direction: row-reverse;
+}
+
+/* RTL Tooltips */
+[dir="rtl"] .tooltip {
+  text-align: right;
+}
+
+/* RTL Modals and Dialogs */
+[dir="rtl"] .modal-content {
+  text-align: right;
+}
+
+[dir="rtl"] .dialog-actions {
+  flex-direction: row-reverse;
+}
+
+/* RTL Lists */
+[dir="rtl"] ul,
+[dir="rtl"] ol {
+  padding-right: 1.5rem;
+  padding-left: 0;
+}
+
+/* RTL Quotes */
+[dir="rtl"] blockquote {
+  border-right: 4px solid #e5e7eb;
+  border-left: none;
+  padding-right: 1rem;
+  padding-left: 0;
+}
+
+/* RTL Code blocks */
+[dir="rtl"] code,
+[dir="rtl"] pre {
+  direction: ltr; /* Keep code LTR for readability */
+  text-align: left;
+}
+
+/* RTL Floating elements */
+[dir="rtl"] .float-left {
+  float: right;
+}
+
+[dir="rtl"] .float-right {
+  float: left;
+}
+
+/* RTL Margins and Padding */
+[dir="rtl"] .ml-2 { margin-left: 0; margin-right: 0.5rem; }
+[dir="rtl"] .mr-2 { margin-right: 0; margin-left: 0.5rem; }
+[dir="rtl"] .pl-4 { padding-left: 0; padding-right: 1rem; }
+[dir="rtl"] .pr-4 { padding-right: 0; padding-left: 1rem; }
+
+/* RTL Icons and badges */
+[dir="rtl"] .badge {
+  flex-direction: row-reverse;
+}
+
+/* RTL Avatar positioning */
+[dir="rtl"] .avatar-group .avatar:not(:first-child) {
+  margin-left: 0;
+  margin-right: -0.5rem;
+}
+
+/* RTL Chat messages */
+[dir="rtl"] .message-bubble {
+  text-align: right;
+}
+
+[dir="rtl"] .message-bubble.self {
+  text-align: right;
+}
+
+/* RTL Search */
+[dir="rtl"] .search-input {
+  padding-left: 2.5rem;
+  padding-right: 0.75rem;
+}
+
+[dir="rtl"] .search-icon {
+  right: auto;
+  left: 0.75rem;
+}
+
+/* RTL Calendar */
+[dir="rtl"] .calendar {
+  direction: rtl;
+}
+
+/* RTL Time picker */
+[dir="rtl"] .time-picker {
+  direction: ltr; /* Keep time in LTR for international standards */
+}
+
+/* RTL Number inputs */
+[dir="rtl"] input[type="number"] {
+  direction: ltr; /* Keep numbers LTR */
+}
+
+/* RTL Email inputs */
+[dir="rtl"] input[type="email"] {
+  direction: ltr; /* Keep email LTR */
+}
+
+/* RTL URL inputs */
+[dir="rtl"] input[type="url"] {
+  direction: ltr; /* Keep URLs LTR */
+}
+
+/* RTL Phone inputs */
+[dir="rtl"] input[type="tel"] {
+  direction: ltr; /* Keep phone numbers LTR */
+}
+
+/* RTL Progress bars */
+[dir="rtl"] .progress-bar {
+  direction: rtl;
+}
+
+/* RTL Tabs */
+[dir="rtl"] .tab-list {
+  flex-direction: row-reverse;
+}
+
+/* RTL Breadcrumbs */
+[dir="rtl"] .breadcrumb {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .breadcrumb-separator {
+  transform: rotate(180deg);
+}
+
+/* RTL Notifications */
+[dir="rtl"] .notification {
+  text-align: right;
+}
+
+[dir="rtl"] .notification-icon {
+  margin-left: 0.75rem;
+  margin-right: 0;
+}
+
+/* RTL Loading spinners */
+[dir="rtl"] .spinner {
+  animation-direction: reverse;
+}
+
+/* RTL Animations */
+[dir="rtl"] .slide-in-left {
+  transform: translateX(100%);
+}
+
+[dir="rtl"] .slide-in-right {
+  transform: translateX(-100%);
+}
+
+/* RTL Mobile menu */
+[dir="rtl"] .mobile-menu {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .mobile-menu-item {
+  text-align: right;
+  padding-right: 1rem;
+  padding-left: 0;
+}
+
+/* RTL Off-canvas sidebar */
+[dir="rtl"] .sidebar {
+  right: auto;
+  left: -100%;
+}
+
+[dir="rtl"] .sidebar.open {
+  right: auto;
+  left: 0;
+}
+
+/* RTL Toolbars */
+[dir="rtl"] .toolbar {
+  flex-direction: row-reverse;
+}
+
+/* RTL Status indicators */
+[dir="rtl"] .status-indicator {
+  flex-direction: row-reverse;
+}
+
+/* RTL File uploads */
+[dir="rtl"] .file-upload {
+  text-align: right;
+}
+
+[dir="rtl"] .file-upload-icon {
+  margin-left: 0.75rem;
+  margin-right: 0;
+}
+
+/* RTL Drag and drop zones */
+[dir="rtl"] .drop-zone {
+  text-align: center; /* Keep centered for UX */
+}
+
+/* RTL Empty states */
+[dir="rtl"] .empty-state {
+  text-align: right;
+}
+
+[dir="rtl"] .empty-state-icon {
+  margin-left: 1rem;
+  margin-right: 0;
+}
+
+/* RTL Error messages */
+[dir="rtl"] .error-message {
+  text-align: right;
+}
+
+/* RTL Success messages */
+[dir="rtl"] .success-message {
+  text-align: right;
+}
+
+/* RTL Warning messages */
+[dir="rtl"] .warning-message {
+  text-align: right;
+}
+
+/* RTL Info messages */
+[dir="rtl"] .info-message {
+  text-align: right;
+}
+
+/* RTL Form validation */
+[dir="rtl"] .validation-error {
+  text-align: right;
+}
+
+[dir="rtl"] .validation-success {
+  text-align: right;
+}
+
+/* RTL Date pickers */
+[dir="rtl"] .date-picker {
+  direction: rtl;
+}
+
+[dir="rtl"] .date-picker input {
+  text-align: right;
+}
+
+/* RTL Color pickers */
+[dir="rtl"] .color-picker {
+  direction: ltr; /* Keep color values LTR */
+}
+
+/* RTL Range sliders */
+[dir="rtl"] input[type="range"] {
+  direction: rtl;
+}
+
+/* RTL Scrollbars (Webkit) */
+[dir="rtl"] ::-webkit-scrollbar {
+  width: 6px;
+}
+
+[dir="rtl"] ::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+[dir="rtl"] ::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+[dir="rtl"] ::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* RTL Print styles */
+@media print {
+  [dir="rtl"] {
+    direction: rtl;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  [dir="rtl"] {
+    border-right: 1px solid;
+    border-left: none;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  [dir="rtl"] .animate-spin {
+    animation: none;
+  }
+
+  [dir="rtl"] .transition-all {
+    transition: none;
+  }
+}
+
+/* Focus management for RTL */
+[dir="rtl"] :focus {
+  outline-offset: 2px;
+}
+
+[dir="rtl"] button:focus,
+[dir="rtl"] input:focus,
+[dir="rtl"] select:focus,
+[dir="rtl"] textarea:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* RTL-specific component overrides */
+[dir="rtl"] .react-datepicker-wrapper {
+  direction: rtl;
+}
+
+[dir="rtl"] .react-datepicker {
+  direction: rtl;
+}
+
+[dir="rtl"] .react-datepicker__header {
+  text-align: center;
+}
+
+[dir="rtl"] .react-datepicker__day-names,
+[dir="rtl"] .react-datepicker__week {
+  justify-content: flex-end;
+}
+
+[dir="rtl"] .leaflet-control-container .leaflet-routing-container-hide {
+  right: auto;
+  left: 10px;
+}
+
+[dir="rtl"] .leaflet-control {
+  float: left;
+}
+
+[dir="rtl"] .leaflet-control-attribution {
+  direction: ltr;
+  text-align: left;
+}

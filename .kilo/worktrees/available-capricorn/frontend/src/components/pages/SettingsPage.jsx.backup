@@ -1,0 +1,1005 @@
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useAuth } from '../../context/AuthContext';
+import { profileAPI } from '../../lib/api';
+import { SECTORS } from '../../lib/utils';
+import { Navigation } from '../common/Navigation';
+import { UserAvatar } from '../common/UserAvatar';
+import { E2EKeyManagement } from '../common/E2EKeyManagement';
+import TwoFactorSetup from '../common/TwoFactorSetup';
+import { DigestPreferences } from '../common/DigestPreferences';
+import { LanguageSelector } from '../common/LanguageSelector';
+import { PWASettings } from '../common/PWAInstallPrompt';
+import { PrivacyDashboard } from '../common/PrivacyDashboard';
+import ThemeToggle from '../common/ThemeToggle';
+import { PushNotificationSettings } from './SettingsPushNotifications';
+import { Button } from '../ui/button';
+import { Input } from '../ui/input';
+import { Textarea } from '../ui/textarea';
+import { Label } from '../ui/label';
+import { Progress } from '../ui/progress';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '../ui/alert-dialog';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '../ui/select';
+import { toast } from 'sonner';
+import { getCSRFToken } from '../../lib/utils';
+import DOMPurify from 'dompurify';
+import { useDebounce } from 'use-debounce';
+import { offlineQueue } from '../../lib/offlineQueue';
+import {
+  ArrowLeft,
+  User,
+  Briefcase,
+  MapPin,
+  Globe,
+  LinkedinLogo,
+  PencilSimple,
+  Check,
+  Camera,
+  Shield,
+  Lock,
+  Translate,
+  Bell,
+  Image,
+  Upload,
+  X,
+  GraduationCap,
+  Buildings,
+  Trophy,
+  ChatCircle,
+  Plus,
+  PaintBrush,
+  DeviceMobile
+} from '@phosphor-icons/react';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL;
+
+const SettingsPage = () => {
+  const navigate = useNavigate();
+  const { t } = useTranslation();
+  const { user, updateUser } = useAuth();
+  const [loading, setLoading] = useState(false);
+  const [activeTab, setActiveTab] = useState('profile');
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
+  const [uploadingCover, setUploadingCover] = useState(false);
+  const avatarInputRef = useRef(null);
+  const coverInputRef = useRef(null);
+  const [showTwoFactorSetup, setShowTwoFactorSetup] = useState(false);
+  const [twoFactorEnabled, setTwoFactorEnabled] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showDestructiveConfirm, setShowDestructiveConfirm] = useState(false);
+  const [pendingDestructiveAction, setPendingDestructiveAction] = useState(null);
+  
+  // Initialize with defaults to prevent null crashes
+  const [formData, setFormData] = useState({
+    full_name: '',
+    headline: '',
+    bio: '',
+    sector: '',
+    country: '',
+    city: '',
+    linkedin_url: '',
+    website_url: '',
+    avatar_url: '',
+    cover_url: '',
+    organization: '',
+    position: '',
+    expertise: [],
+    languages: [],
+    education: '',
+    achievements: ''
+  });
+  
+  const [newExpertise, setNewExpertise] = useState('');
+  const [newLanguage, setNewLanguage] = useState('');
+  const [avatarPreview, setAvatarPreview] = useState(null);
+  const [coverPreview, setCoverPreview] = useState(null);
+  const [debouncedBio] = useDebounce(formData.bio, 300);
+
+  // Early return if user not loaded
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-[var(--gcn-bg-base)] flex items-center justify-center">
+        <div className="animate-spin w-8 h-8 border-2 border-[var(--gcn-brand-primary)] border-t-transparent rounded-full"></div>
+      </div>
+    );
+  }
+
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        full_name: user.full_name || '',
+        headline: user.headline || '',
+        bio: user.bio || '',
+        sector: user.sector || '',
+        country: user.country || '',
+        city: user.city || '',
+        linkedin_url: user.linkedin_url || '',
+        website_url: user.website_url || '',
+        avatar_url: user.avatar_url || '',
+        cover_url: user.cover_url || '',
+        organization: user.organization || '',
+        position: user.position || '',
+        expertise: user.expertise || [],
+        languages: user.languages || [],
+        education: user.education || '',
+        achievements: user.achievements || ''
+      });
+      
+      if (user.avatar_storage_path) {
+        setAvatarPreview(`${API_URL}/api/profiles/${user.id}/avatar?t=${Date.now()}`);
+      }
+      if (user.cover_storage_path) {
+        setCoverPreview(`${API_URL}/api/profiles/${user.id}/cover?t=${Date.now()}`);
+      }
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (user?.two_factor_enabled) {
+      setTwoFactorEnabled(true);
+    }
+  }, [user]);
+
+  // Validate URL format
+  const isValidUrl = useCallback((string) => {
+    if (!string) return false;
+    try {
+      new URL(string);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }, []);
+
+  // Normalize URL by adding https:// if missing
+  const normalizeUrl = useCallback((url) => {
+    if (!url) return url;
+    if (isValidUrl(url)) return url;
+    const withHttps = `https://${url}`;
+    if (isValidUrl(withHttps)) return withHttps;
+    return url;
+  }, [isValidUrl]);
+
+  // Sanitize input to prevent XSS
+  const sanitizeInput = useCallback((value) => {
+    if (typeof value !== 'string') return value;
+    return DOMPurify.sanitize(value, {
+      ALLOWED_TAGS: [],
+      ALLOWED_ATTR: [],
+    });
+  }, []);
+
+  const handleAvatarUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !user) return;
+
+    // Validate file type - NO GIF for consistency
+    const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      toast.error(t('toast.invalidImage'));
+      return;
+    }
+
+    // Validate file size (5MB max)
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error(t('toast.image_must_be_less_than_5mb'));
+      return;
+    }
+
+    setUploadingAvatar(true);
+    
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await profileAPI.uploadAvatar(user.id, formData, {
+        headers: { 
+          'Content-Type': 'multipart/form-data',
+          'X-CSRF-Token': getCSRFToken() || ''
+        }
+      });
+      
+      toast.success(t('toast.profilePhotoUpdated'));
+      
+      // Only show preview after successful upload
+      const reader = new FileReader();
+      reader.onload = (e) => setAvatarPreview(e.target.result);
+      reader.readAsDataURL(file);
+      
+      // Refresh user data
+      const updatedUser = await profileAPI.get(user.id);
+      updateUser(updatedUser.data);
+    } catch (error) {
+      toast.error(error.response?.data?.detail || t('toast.failed_to_upload_photo'));
+      // Don't show preview on error
+      setAvatarPreview(null);
+    } finally {
+      setUploadingAvatar(false);
+    }
+  };
+
+  const handleCoverUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !user) return;
+
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      toast.error('Please upload a valid image (JPEG, PNG, or WebP)');
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error(t('toast.image_must_be_less_than_5mb'));
+      return;
+    }
+
+    setUploadingCover(true);
+    
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+
+      const response = await profileAPI.uploadCover(user.id, formData, {
+        headers: { 
+          'Content-Type': 'multipart/form-data',
+          'X-CSRF-Token': getCSRFToken() || ''
+        }
+      });
+      
+      toast.success(t('toast.coverPhotoUpdated'));
+      
+      // Only show preview after successful upload
+      const reader = new FileReader();
+      reader.onload = (e) => setCoverPreview(e.target.result);
+      reader.readAsDataURL(file);
+      
+      const updatedUser = await profileAPI.get(user.id);
+      updateUser(updatedUser.data);
+    } catch (error) {
+      toast.error(error.response?.data?.detail || t('toast.failed_to_upload_cover'));
+      setCoverPreview(null);
+    } finally {
+      setUploadingCover(false);
+    }
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    // Prevent multiple submissions
+    if (isSubmitting) return;
+    
+    // Validate URLs
+    const linkedin = formData.linkedin_url;
+    const website = formData.website_url;
+    
+    if (linkedin && !isValidUrl(linkedin)) {
+      toast.error('Please enter a valid LinkedIn URL');
+      return;
+    }
+    
+    if (website && !isValidUrl(website)) {
+      toast.error('Please enter a valid website URL');
+      return;
+    }
+    
+    setIsSubmitting(true);
+    setLoading(true);
+    
+    try {
+      // Sanitize text fields
+      const sanitizedData = {
+        ...formData,
+        bio: sanitizeInput(formData.bio),
+        achievements: sanitizeInput(formData.achievements),
+        headline: sanitizeInput(formData.headline),
+        full_name: sanitizeInput(formData.full_name),
+        organization: sanitizeInput(formData.organization),
+        position: sanitizeInput(formData.position),
+        education: sanitizeInput(formData.education),
+        country: sanitizeInput(formData.country),
+        city: sanitizeInput(formData.city),
+        linkedin_url: normalizeUrl(linkedin),
+        website_url: normalizeUrl(website),
+      };
+      
+      const operation = {
+        type: 'profile_update',
+        userId: user.id,
+        data: sanitizedData,
+        retry: 3,
+        timestamp: Date.now()
+      };
+      
+      // Check if offline
+      if (!navigator.onLine) {
+        offlineQueue.add(operation);
+        toast.info('Changes saved locally. Will sync when online.');
+        setIsSubmitting(false);
+        setLoading(false);
+        return;
+      }
+      
+      const response = await profileAPI.update(user.id, sanitizedData);
+      updateUser(response.data);
+      toast.success(t('toast.profileUpdated'));
+      
+      // Navigate after successful update with delay
+      setTimeout(() => {
+        navigate(`/profile/${user.id}`);
+      }, 1500);
+    } catch (error) {
+      if (!navigator.onLine) {
+        // Save to offline queue
+        const operation = {
+          type: 'profile_update',
+          userId: user.id,
+          data: formData,
+          retry: 3,
+          timestamp: Date.now()
+        };
+        offlineQueue.add(operation);
+        toast.info('Saved locally. Will retry when online.');
+      } else {
+        toast.error(error.response?.data?.detail || t('toast.failed_to_update_profile'));
+      }
+    } finally {
+      setIsSubmitting(false);
+      setLoading(false);
+    }
+  };
+
+  const handleChange = (field, value) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  // Case-insensitive duplicate prevention
+  const addExpertise = () => {
+    const trimmed = newExpertise.trim();
+    if (!trimmed) return;
+    
+    const lowercased = trimmed.toLowerCase();
+    const exists = formData.expertise.some(
+      item => item.toLowerCase() === lowercased
+    );
+    
+    if (!exists) {
+      setFormData(prev => ({
+        ...prev,
+        expertise: [...prev.expertise, trimmed]
+      }));
+    }
+    setNewExpertise('');
+  };
+
+  const removeExpertise = (item) => {
+    setFormData(prev => ({
+      ...prev,
+      expertise: prev.expertise.filter(e => e !== item)
+    }));
+  };
+
+  const addLanguage = () => {
+    const trimmed = newLanguage.trim();
+    if (!trimmed) return;
+    
+    const lowercased = trimmed.toLowerCase();
+    const exists = formData.languages.some(
+      item => item.toLowerCase() === lowercased
+    );
+    
+    if (!exists) {
+      setFormData(prev => ({
+        ...prev,
+        languages: [...prev.languages, trimmed]
+      }));
+    }
+    setNewLanguage('');
+  };
+
+  const removeLanguage = (item) => {
+    setFormData(prev => ({
+      ...prev,
+      languages: prev.languages.filter(l => l !== item)
+    }));
+  };
+
+  // Calculate profile completeness (aligned with backend)
+  const calculateCompleteness = () => {
+    let score = 30; // Base
+    if (formData.headline) score += 10;
+    if (formData.bio && formData.bio.length > 50) score += 15;
+    if (avatarPreview || formData.avatar_url) score += 10;
+    if (coverPreview || formData.cover_url) score += 5;
+    if (formData.linkedin_url) score += 10;
+    if (formData.organization) score += 5;
+    if (formData.expertise.length > 0) score += 10;
+    if (formData.country && formData.city) score += 5;
+    return Math.min(score, 100);
+  };
+
+  const completeness = calculateCompleteness();
+
+  // Handle destructive actions with confirmation
+  const handleDestructiveAction = (action, message) => {
+    setPendingDestructiveAction({ action, message });
+    setShowDestructiveConfirm(true);
+  };
+
+  const confirmDestructiveAction = async () => {
+    if (!pendingDestructiveAction) return;
+    
+    setShowDestructiveConfirm(false);
+    setLoading(true);
+    
+    try {
+      await pendingDestructiveAction.action();
+      toast.success('Action completed successfully');
+    } catch (error) {
+      toast.error(error.message || 'Action failed');
+    } finally {
+      setLoading(false);
+      setPendingDestructiveAction(null);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[var(--gcn-bg-base)]" data-testid="settings-page">
+      <Navigation />
+      
+      <main className="max-w-4xl mx-auto px-2 sm:px-4 py-6 md:py-8">
+        {/* Back Button */}
+        <button 
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-2 text-slate-600 hover:text-slate-900 mb-6"
+          aria-label="Go back"
+        >
+          <ArrowLeft size={18} />
+          <span className="text-sm">{t('common.back')}</span>
+        </button>
+        
+        <div className="gcn-card overflow-hidden">
+          {/* Tabs - Keyboard Accessible */}
+          <div 
+            className="flex overflow-x-auto border-b border-slate-100"
+            role="tablist"
+            aria-label="Settings sections"
+          >
+            {[
+              { id: 'profile', icon: PencilSimple, label: t('settings.editProfile') },
+              { id: 'privacy', icon: Lock, label: t('settings.privacy') },
+              { id: 'security', icon: Shield, label: t('settings.security') },
+              { id: 'notifications', icon: Bell, label: t('settings.notifications') },
+              { id: 'appearance', icon: PaintBrush, label: t('settings.appearance') },
+              { id: 'language', icon: Translate, label: t('settings.language') },
+              { id: 'app', icon: DeviceMobile, label: t('settings.app') }
+            ].map((tab, index) => (
+              <button
+                key={tab.id}
+                role="tab"
+                aria-selected={activeTab === tab.id}
+                aria-controls={`tabpanel-${tab.id}`}
+                tabIndex={activeTab === tab.id ? 0 : -1}
+                onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setActiveTab(tab.id);
+                  }
+                  // Arrow key navigation
+                  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    const currentIndex = index;
+                    const nextIndex = e.key === 'ArrowRight' 
+                      ? (currentIndex + 1) % 7 
+                      : (currentIndex - 1 + 7) % 7;
+                    const nextTab = [
+                      'profile', 'privacy', 'security', 'notifications', 
+                      'appearance', 'language', 'app'
+                    ][nextIndex];
+                    setActiveTab(nextTab);
+                    // Focus the next tab
+                    const nextButton = document.querySelector(`[aria-controls="tabpanel-${nextTab}"]`);
+                    if (nextButton) nextButton.focus();
+                  }
+                }}
+                className={`flex items-center gap-2 px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors ${
+                  activeTab === tab.id
+                    ? 'text-[var(--gcn-brand-primary)] border-b-2 border-[var(--gcn-brand-primary)]'
+                    : 'text-slate-500 hover:text-slate-700'
+                }`}
+                data-testid={`settings-tab-${tab.id}`}
+              >
+                <tab.icon size={18} />
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          
+          {/* Profile Tab */}
+          {activeTab === 'profile' && (
+            <>
+              {/* Profile Completeness Banner */}
+              <div className="p-6 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-amber-50/30">
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-sm font-medium text-slate-700">Profile Completeness</span>
+                  <span className="text-sm font-bold text-[var(--gcn-brand-primary)]">{completeness}%</span>
+                </div>
+                <Progress value={completeness} className="h-2" />
+                {completeness < 100 && (
+                  <p className="text-xs text-slate-500 mt-2">
+                    Complete your profile to increase visibility and build trust with other leaders
+                  </p>
+                )}
+              </div>
+              
+              <form onSubmit={handleSubmit} className="p-6 space-y-8">
+                {/* Cover Photo Section */}
+                <div>
+                  <Label className="text-base font-semibold mb-3 block">{t('settings.coverPhoto')}</Label>
+                  <div 
+                    className="relative h-48 rounded-xl overflow-hidden cursor-pointer group"
+                    onClick={() => coverInputRef.current?.click()}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        coverInputRef.current?.click();
+                      }
+                    }}
+                    aria-label="Change cover photo"
+                  >
+                    {coverPreview ? (
+                      <img 
+                        src={coverPreview} 
+                        alt={t('settings.coverPhotoAlt')} 
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div 
+                        className="w-full h-full"
+                        style={{ 
+                          backgroundColor: SECTORS[formData.sector]?.color || '#0F2C59',
+                          backgroundImage: 'linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.2) 100%)'
+                        }}
+                      />
+                    )}
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      {uploadingCover ? (
+                        <div className="w-8 h-8 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      ) : (
+                        <div className="text-white text-center">
+                          <Camera size={32} className="mx-auto mb-2" />
+                          <span className="text-sm">{t('settings.changeCoverPhoto')}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <input
+                    ref={coverInputRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    className="hidden"
+                    onChange={handleCoverUpload}
+                    aria-label="Upload cover photo"
+                  />
+                  <p className="text-xs text-slate-500 mt-2">{t('settings.coverPhotoRecommendation')}</p>
+                </div>
+                
+                {/* Avatar Section */}
+                <div className="flex items-start gap-6">
+                  <div 
+                    className="relative cursor-pointer group"
+                    onClick={() => avatarInputRef.current?.click()}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        avatarInputRef.current?.click();
+                      }
+                    }}
+                    aria-label="Change avatar"
+                  >
+                    <div className="w-28 h-28 rounded-2xl overflow-hidden border-4 border-white shadow-lg">
+                      {avatarPreview ? (
+                        <img src={avatarPreview} alt="Avatar" className="w-full h-full object-cover" />
+                      ) : (
+                        <UserAvatar user={{ ...user, avatar_url: formData.avatar_url }} size="xl" />
+                      )}
+                    </div>
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity rounded-2xl flex items-center justify-center">
+                      {uploadingAvatar ? (
+                        <div className="w-6 h-6 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                      ) : (
+                        <Camera size={24} className="text-white" />
+                      )}
+                    </div>
+                    <input
+                      ref={avatarInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="hidden"
+                      onChange={handleAvatarUpload}
+                      aria-label="Upload avatar"
+                    />
+                  </div>
+                  <div className="flex-1 pt-2">
+                    <h3 className="font-semibold text-slate-900">Profile Photo</h3>
+                    <p className="text-sm text-slate-500 mt-1">
+                      Click the photo to upload a new one. Square images work best.
+                    </p>
+                    <p className="text-xs text-slate-400 mt-2">{t('settings.maxPhotoSize')}</p>
+                  </div>
+                </div>
+                
+                {/* Basic Info */}
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <User size={20} className="text-[var(--gcn-brand-primary)]" />
+                    {t('settings.basicInfo')}
+                  </h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <Label htmlFor="full_name">{t('forms.fullName')} *</Label>
+                      <Input
+                        id="full_name"
+                        placeholder={t('settings.yourFullName')}
+                        className="mt-1.5"
+                        value={formData.full_name}
+                        onChange={(e) => handleChange('full_name', e.target.value)}
+                        required
+                        data-testid="settings-full-name"
+                        aria-required="true"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="sector">{t('forms.sector')} *</Label>
+                      <Select 
+                        value={formData.sector} 
+                        onValueChange={(v) => handleChange('sector', v)}
+                      >
+                        <SelectTrigger className="mt-1.5" data-testid="settings-sector">
+                          <SelectValue placeholder={t('settings.selectSector')} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {Object.entries(SECTORS).map(([key, info]) => (
+                            <SelectItem key={key} value={key}>
+                              <div className="flex items-center gap-2">
+                                <div 
+                                  className="w-3 h-3 rounded-full" 
+                                  style={{ backgroundColor: info.color }}
+                                />
+                                {t(`sectors.${key}.name`, { defaultValue: info.name })}
+                              </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="headline">{t('forms.headline')} *</Label>
+                    <Input
+                      id="headline"
+                      placeholder={t('settings.headlinePlaceholder')}
+                      className="mt-1.5"
+                      value={formData.headline}
+                      onChange={(e) => handleChange('headline', e.target.value)}
+                      data-testid="settings-headline"
+                      aria-required="true"
+                    />
+                    <p className="text-xs text-slate-500 mt-1">{t('settings.headlineHint')}</p>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="bio">{t('forms.bio')}</Label>
+                    <Textarea
+                      id="bio"
+                      placeholder={t('settings.bioPlaceholder')}
+                      className="mt-1.5 min-h-[150px]"
+                      value={formData.bio}
+                      onChange={(e) => handleChange('bio', e.target.value)}
+                      maxLength={2000}
+                      data-testid="settings-bio"
+                      aria-describedby="bio-counter"
+                    />
+                    <div className="flex justify-between mt-1">
+                      <p 
+                        id="bio-counter"
+                        className={`text-xs ${
+                          debouncedBio.length > 1800 ? 'text-red-500' : 
+                          debouncedBio.length > 1400 ? 'text-amber-500' : 'text-slate-500'
+                        }`}
+                      >
+                        {debouncedBio.length}/2000 characters
+                      </p>
+                      {debouncedBio.length > 1800 && (
+                        <span className="text-xs text-red-500">Limit approaching</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Professional Details */}
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <Briefcase size={20} className="text-[var(--gcn-brand-primary)]" />
+                    {t('settings.professionalDetails')}
+                  </h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <Label htmlFor="organization">{t('forms.organization')}</Label>
+                      <div className="mt-1.5 relative">
+                        <Buildings size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Input
+                          id="organization"
+                          placeholder={t('settings.orgPlaceholder')}
+                          className="pl-10"
+                          value={formData.organization}
+                          onChange={(e) => handleChange('organization', e.target.value)}
+                        />
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="position">{t('forms.position')}</Label>
+                      <div className="mt-1.5 relative">
+                        <Briefcase size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Input
+                          id="position"
+                          placeholder={t('settings.titlePositionPlaceholder')}
+                          className="pl-10"
+                          value={formData.position}
+                          onChange={(e) => handleChange('position', e.target.value)}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="education">{t('forms.education')}</Label>
+                    <div className="mt-1.5 relative">
+                      <GraduationCap size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                      <Input
+                        id="education"
+                        placeholder={t('settings.educationPlaceholder')}
+                        className="pl-10"
+                        value={formData.education}
+                        onChange={(e) => handleChange('education', e.target.value)}
+                      />
+                    </div>
+                  </div>
+                  
+                  {/* Expertise Tags */}
+                  <div>
+                    <Label>{t('forms.expertise')}</Label>
+                    <div className="mt-1.5 flex flex-wrap gap-2 mb-2">
+                      {formData.expertise.map((item, index) => (
+                        <span 
+                          key={`${item}-${index}`}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-[var(--gcn-brand-primary)]/10 text-[var(--gcn-brand-primary)] rounded-full text-sm"
+                        >
+                          {item}
+                          <button 
+                            type="button"
+                            onClick={() => removeExpertise(item)}
+                            className="hover:bg-[var(--gcn-brand-primary)]/20 rounded-full p-0.5"
+                            aria-label={`Remove ${item}`}
+                          >
+                            <X size={14} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex gap-2">
+                      <Input
+                        placeholder={t('settings.addExpertise')}
+                        value={newExpertise}
+                        onChange={(e) => setNewExpertise(e.target.value)}
+                        onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addExpertise())}
+                        aria-label="Add expertise"
+                      />
+                      <Button type="button" variant="outline" onClick={addExpertise} aria-label="Add expertise button">
+                        <Plus size={18} />
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  {/* Languages */}
+                  <div>
+                    <Label>{t('forms.languages')}</Label>
+                    <div className="mt-1.5 flex flex-wrap gap-2 mb-2">
+                      {formData.languages.map((item, index) => (
+                        <span 
+                          key={`${item}-${index}`}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-amber-100 text-amber-800 rounded-full text-sm"
+                        >
+                          {item}
+                          <button 
+                            type="button"
+                            onClick={() => removeLanguage(item)}
+                            className="hover:bg-amber-200 rounded-full p-0.5"
+                            aria-label={`Remove ${item}`}
+                          >
+                            <X size={14} />
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                    <div className="flex gap-2">
+                      <Input
+                        placeholder={t('settings.addLanguage')}
+                        value={newLanguage}
+                        onChange={(e) => setNewLanguage(e.target.value)}
+                        onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addLanguage())}
+                        aria-label="Add language"
+                      />
+                      <Button type="button" variant="outline" onClick={addLanguage} aria-label="Add language button">
+                        <Plus size={18} />
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="achievements">{t('forms.achievements')}</Label>
+                    <Textarea
+                      id="achievements"
+                      placeholder={t('settings.achievementsPlaceholder')}
+                      className="mt-1.5 min-h-[100px]"
+                      value={formData.achievements}
+                      onChange={(e) => handleChange('achievements', e.target.value)}
+                      maxLength={1000}
+                    />
+                  </div>
+                </div>
+                
+                {/* Location */}
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <MapPin size={20} className="text-[var(--gcn-brand-primary)]" />
+                    {t('settings.location')}
+                  </h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <Label htmlFor="country">{t('forms.country')}</Label>
+                      <Input
+                        id="country"
+                        placeholder={t('settings.countryPlaceholder')}
+                        className="mt-1.5"
+                        value={formData.country}
+                        onChange={(e) => handleChange('country', e.target.value)}
+                        data-testid="settings-country"
+                      />
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="city">{t('forms.city')}</Label>
+                      <Input
+                        id="city"
+                        placeholder={t('settings.cityPlaceholder')}
+                        className="mt-1.5"
+                        value={formData.city}
+                        onChange={(e) => handleChange('city', e.target.value)}
+                        data-testid="settings-city"
+                      />
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Links */}
+                <div className="space-y-6">
+                  <h3 className="text-lg font-semibold text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <Globe size={20} className="text-[var(--gcn-brand-primary)]" />
+                    {t('settings.links')}
+                  </h3>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <Label htmlFor="linkedin_url">{t('common.linkedInProfile')}</Label>
+                      <div className="mt-1.5 relative">
+                        <LinkedinLogo size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Input
+                          id="linkedin_url"
+                          placeholder={t('settings.linkedInPlaceholder')}
+                          className="pl-10"
+                          value={formData.linkedin_url}
+                          onChange={(e) => handleChange('linkedin_url', e.target.value)}
+                          data-testid="settings-linkedin"
+                        />
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="website_url">{t('common.personalWebsite')}</Label>
+                      <div className="mt-1.5 relative">
+                        <Globe size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Input
+                          id="website_url"
+                          placeholder={t('settings.websitePlaceholder')}
+                          className="pl-10"
+                          value={formData.website_url}
+                          onChange={(e) => handleChange('website_url', e.target.value)}
+                          data-testid="settings-website"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Submit */}
+                <div className="flex justify-end gap-4 pt-6 border-t border-slate-100">
+                  <Button 
+                    type="button" 
+                    variant="outline"
+                    onClick={() => navigate(-1)}
+                  >
+                    <X size={18} className="mr-2" />
+                    {t('common.cancel')}
+                  </Button>
+                  <Button 
+                    type="submit" 
+                    className="btn-gold min-w-[140px]"
+                    disabled={isSubmitting || loading}
+                    data-testid="settings-save"
+                  >
+                    {isSubmitting || loading ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                        Saving...
+                      </>
+                    ) : (
+                      <>
+                        <Check size={18} className="mr-2" />
+                        Save Changes
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </form>
+            </>
+          )}
+          
+          {/* Other tabs remain the same */}
+          {activeTab === 'language' && (
+            <div className="p-6">
+              <div className="mb-6">
+                <h2 className="text-xl font-serif font-bold text-slate-900 flex items-center gap-2">
+                  <Translate size={24} weight="duotone" className="text-[var(--gcn-brand-primary)]" />
+                  {t('settings.language')}
+                </h2>
+                <p className="text-slate-600 mt-1">{t('settings.chooseLanguageDesc')}</p>
+              </div>
+              <LanguageSelector variant="settings" />
+            </div>
+          )}
+          
+          {activeTab === 'app' && (
+            <div className="p-6">
+              <div className="mb-6">
+                <h2 className="text-xl font-serif font-bold text-slate-900 flex items-center gap-2">
+                  <DeviceMobile size={24} weight="duotone" className="text-[var(--gcn-brand-primary)]" />
+                  {t('settings.app')}
+                </h2>
+                <p className="text-slate-600 mt-1">{t('settings.appDescription')}</p>
+              </div>
+              <PWASettings />
+            </div>
+          )}
+          
+          {activeTab === 'appearance' && (
+            <div className="p-6">
+              <div className="mb-6">
+                <h2 className="text-xl font-serif font-bold flex items-center gap-2 text-slate-900 dark:text-white">}

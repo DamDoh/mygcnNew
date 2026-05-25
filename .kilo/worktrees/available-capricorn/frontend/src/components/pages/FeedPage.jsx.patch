@@ -1,0 +1,396 @@
+--- a/frontend/src/components/pages/FeedPage.jsx
++++ b/frontend/src/components/pages/FeedPage.jsx
+@@ -21,6 +21,7 @@ import { toast } from 'sonner';
+ import {
+   ThumbsUp, Heart, Smiley, SmileyMelting, SmileySad, SmileyAngry,
+   ChatCircle, ChatCircleText, Share, PaperPlaneTilt, Lightning, Users,
+-  TrendUp, Sparkle, Article, Globe, UsersThree, ArrowRight, Calendar,
++  TrendUp, Sparkle, Article, Globe, UsersThree, ArrowRight, Calendar, Menu, ChevronLeft, ChevronRight,
+   MapPin, Video, Clock, CheckCircle, Ticket, X, Image, Trash, Crop,
+   Target, Chats, Star, Handshake, BookmarkSimple, Flag, EyeSlash,
+   ChartBar, Copy, DotsThree, Pencil, ArrowSquareOut, Link, Code,
+@@ -28,6 +29,7 @@ import {
+   ListBullets, Plus, Minus, Fire
+ } from '@phosphor-icons/react';
++import { useIsMobile } from '../../hooks/useIsMobile';
+ 
+ const FeedPage = () => {
+   const navigate = useNavigate();
+@@ -81,6 +83,10 @@ const FeedPage = () => {
+   const [showLightbox, setShowLightbox] = useState(false);
+   // Real-time SSE connection for live updates
+   const [sseConnected, setSseConnected] = useState(false);
++  // Mobile sidebar state
++  const [showLeftSidebar, setShowLeftSidebar] = useState(false);
++  const [showRightSidebar, setShowRightSidebar] = useState(false);
++  const [refreshing, setRefreshing] = useState(false);
+   const eventSourceRef = useRef(null);
+ 
+   // Connect to SSE for real-time updates
+@@ -88,6 +94,7 @@ const FeedPage = () => {
+     if (eventSourceRef.current || !user?.id) return;
+     
+     // Create EventSource connection
++    const isMobile = useIsMobile();
+     const token = localStorage.getItem("access_token");
+     if (!token) return;
+     
+@@ -542,6 +549,24 @@ const FeedPage = () => {
+     }
+   };
+   
++  // Pull-to-refresh handler
++  const handleRefresh = async () => {
++    setRefreshing(true);
++    try {
++      // Reset pagination
++      setFeedPage(0);
++      setHasMorePosts(true);
++      // Clear cache to force fresh fetch
++      setFeedCache(new Map());
++      // Refresh data
++      await Promise.all([
++        fetchFeedData(0, false),
++        fetchSidebarData()
++      ]);
++      toast.success(t("feed.refreshed"));
++    } catch (error) {
++      toast.error(t("feed.refreshFailed"));
++    } finally {
++      setRefreshing(false);
++    }
++  };
++
+   const getEventStatus = (eventTime) => {
+     const now = new Date();
+     const diff = eventTime - now;
+@@ -833,6 +858,68 @@ const FeedPage = () => {
+        <main className="max-w-7xl mx-auto px-2 sm:px-4 py-6 md:py-8">
+          <div className="feed-grid">
+            {/* Left Sidebar - Profile Summary - hidden on mobile */}
++           
++           {/* Mobile sidebar toggle buttons */}
++           {isMobile && (
++             <div className="fixed bottom-20 left-4 z-50 flex flex-col gap-2 md:hidden">
++               <button
++                 onClick={() => setShowLeftSidebar(true)}
++                 className="w-12 h-12 rounded-full bg-[var(--gcn-brand-primary)] text-white shadow-lg flex items-center justify-center"
++                 aria-label="Open profile menu"
++               >
++                 <Menu size={20} />
++               </button>
++               <button
++                 onClick={() => setShowRightSidebar(true)}
++                 className="w-12 h-12 rounded-full bg-[var(--gcn-brand-primary)] text-white shadow-lg flex items-center justify-center"
++                 aria-label="Open trending menu"
++               >
++                 <ChevronRight size={20} />
++               </button>
++             </div>
++           )}
++
++           {/* Pull-to-refresh indicator */}
++           {refreshing && (
++             <div className="pull-to-refresh">
++               <RefreshCw size={16} className="animate-spin" />
++               <span>{t("feed.refreshing")}</span>
++             </div>
++           )}
++
++           {/* Mobile sidebar overlay */}
++           {(showLeftSidebar || showRightSidebar) && isMobile && (
++             <div
++               className="mobile-sidebar-overlay open"
++               onClick={() => {
++                 setShowLeftSidebar(false);
++                 setShowRightSidebar(false);
++               }}
++             />
++           )}
++
++           {/* Mobile left sidebar */}
++           {isMobile && (
++             <aside
++               className={`mobile-sidebar ${showLeftSidebar ? "open" : ""}`}
++               style={{ gridColumn: 1 }}
++             >
++               <div className="p-4 border-b border-slate-100 flex items-center justify-between">
++                 <h3 className="font-semibold text-slate-900">{t("feed.profile")}</h3>
++                 <button
++                   onClick={() => setShowLeftSidebar(false)}
++                   className="p-1 hover:bg-slate-100 rounded"
++                   aria-label="Close menu"
++                 >
++                   <X size={20} />
++                 </button>
++               </div>
++               <div className="p-4">
+             <aside className="hidden lg:block space-y-4" style={{ gridColumn: 1 }}>
+               <div className="gcn-card p-4">
+                 <div className="text-center">
+@@ -1087,6 +1174,8 @@ const FeedPage = () => {
+                 ))}
+               </div>
+             </aside>
++
++            </div>
++          </aside>
+           {/* Main Feed */}
+           <section className="space-y-4" style={{ gridColumn: 2 }}>
+             {/* Create Post */}
+@@ -1431,6 +1520,48 @@ const FeedPage = () => {
+           </aside>
+ 
+           {/* Right Sidebar - Pulse & Suggestions */}
++          
++          {/* Mobile right sidebar */}
++          {isMobile && (
++            <aside
++              className={`mobile-sidebar right ${showRightSidebar ? "open" : ""}`}
++              style={{ gridColumn: 3 }}
++            >
++              <div className="p-4 border-b border-slate-100 flex items-center justify-between">
++                <h3 className="font-semibold text-slate-900">{t("feed.sidebar")}</h3>
++                <button
++                  onClick={() => setShowRightSidebar(false)}
++                  className="p-1 hover:bg-slate-100 rounded"
++                  aria-label="Close menu"
++                >
++                  <X size={20} />
++                </button>
++              </div>
++              <div className="p-4">
++            <aside className="hidden lg:block space-y-4" style={{ gridColumn: 3 }}>
++              {/* Events Sidebar Widget */}
++              <EventsSidebarWidget />
++              
++              {/* Trending Topics Widget */}
++              <TrendingTopicsWidget />
++              
++              {/* AI Pulse Alert */}
++              {pulseAlerts && (
++                <div className="gcn-card p-4">
++                  <div className="flex items-center gap-2 mb-3">
++                    <div className="pulse-alert w-2 h-2 rounded-full bg-red-500" />
++                    <h3 className="font-semibold text-slate-900 flex items-center gap-1">
++                      <Lightning size={16} weight="fill" className="text-amber-500" />
++                      {t('feed.pulseAI')}
++                    </h3>
++                  </div>
++                  <p className="text-sm text-slate-600 leading-relaxed">
++                    {typeof pulseAlerts.ai_alerts === 'string' 
++                      ? pulseAlerts.ai_alerts.slice(0, 200) + '...'
++                      : t('feed.aiUnavailable')}
++                  </p>
++                  <Button 
++                    variant="link" 
++                    className="mt-2 p-0 h-auto text-[var(--gcn-brand-primary)]"
++                    onClick={() => navigate('/pulse')}
++                    data-testid="view-pulse-btn"
++                  >
++                    {t('feed.viewFullAnalysis')}
++                  </Button>
++                </div>
++              )}
++              
++              {/* Skill-matched Peers Widget */}
++              <div className="gcn-card p-4">
++                <div className="flex items-center justify-between mb-3">
++                  <h3 className="font-semibold text-slate-900 flex items-center gap-2">
++                    <Handshake size={16} className="text-emerald-500" />
++                    {t('feed.skillMatchedPeers')}
++                  </h3>
++                  <span className="px-2 py-0.5 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded">
++                    {t('feed.new')}
++                  </span>
++                </div>
++                <div className="space-y-3">
++                  {skillMatchedPeers.map((peer) => (
++                    <div 
++                      key={peer.id} 
++                      className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer"
++                      onClick={() => navigate(`/profile/${peer.id}`)}
++                    >
++                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-slate-200 to-slate-300 flex items-center justify-center text-sm font-semibold text-slate-600">
++                        {peer.initials || peer.name?.slice(0, 2).toUpperCase()}
++                      </div>
++                      <div className="flex-1 min-w-0">
++                        <p className="text-sm font-medium text-slate-900 truncate">{peer.name}</p>
++                        <p className="text-xs text-slate-500 truncate">{peer.title}</p>
++                      </div>
++                      <div className="flex items-center gap-1">
++                        <span className={`text-sm font-bold ${
++                          peer.match >= 90 ? 'text-emerald-600' : 
++                          peer.match >= 75 ? 'text-blue-600' : 
++                          peer.match >= 60 ? 'text-amber-600' : 'text-slate-500'
++                        }`}>
++                          {peer.match}%
++                        </span>
++                      </div>
++                    </div>
++                  ))}
++                </div>
++                <div className="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between">
++                  <span className="text-xs text-emerald-600 font-medium">
++                    {skillMatchedPeers.length > 0 ? `${skillMatchedPeers.length} ${t('feed.missionsMatchSkills')}` : ''}
++                  </span>
++                  <Button 
++                    variant="link" 
++                    className="p-0 h-auto text-[var(--gcn-brand-primary)] text-sm"
++                    onClick={() => navigate('/network')}
++                  >
++                    {t('feed.viewAllSuggestions')}
++                  </Button>
++                </div>
++              </div>
++              
++              {/* Missions for You Widget */}
++              <div className="gcn-card p-4">
++                <div className="flex items-center justify-between mb-3">
++                  <h3 className="font-semibold text-slate-900 flex items-center gap-2">
++                    <Target size={16} className="text-red-500" />
++                    {t('feed.missionsForYou')}
++                  </h3>
++                  <span className="px-2 py-0.5 bg-red-100 text-red-700 text-xs font-semibold rounded">
++                    {t('feed.new')}
++                  </span>
++                </div>
++                <div className="space-y-3">
++                  {missionsForYou.map((mission) => (
++                    <div key={mission.id} className="p-3 rounded-lg border border-slate-100 hover:border-slate-200">
++                      <div className="flex items-start justify-between mb-2">
++                        <p className="text-sm font-medium text-slate-900 flex-1 pr-2">{mission.title}</p>
++                        {mission.status === 'urgent' && (
++                          <span className="px-2 py-0.5 bg-red-100 text-red-700 text-xs font-semibold rounded">
++                            {t('feed.statusUrgent')}
++                          </span>
++                        )}
++                        {mission.status === 'active' && !mission.joined && (
++                          <span className="px-2 py-0.5 bg-green-100 text-green-700 text-xs font-semibold rounded">
++                            {t('feed.statusActive')}
++                          </span>
++                        )}
++                      </div>
++                      <div className="flex items-center justify-between">
++                        <div className="flex flex-wrap gap-1">
++                          {mission.tags?.map((tag, idx) => (
++                            <span key={idx} className="px-2 py-0.5 bg-slate-100 text-slate-600 text-xs rounded">
++                              {tag}
++                            </span>
++                          ))}
++                        </div>
++                        <Button 
++                          variant={mission.joined ? "outline" : "default"}
++                          size="sm"
++                          className={mission.joined ? "text-green-600 border-green-200 text-xs" : "btn-primary text-xs"}
++                          onClick={() => navigate(`/war-rooms/${mission.id}`)}
++                        >
++                          {mission.joined ? (
++                            <>
++                              <CheckCircle size={12} className="mr-1" />
++                              {t('feed.joined')}
++                            </>
++                          ) : t('feed.joinMission')}
++                        </Button>
++                      </div>
++                    </div>
++                  ))}
++                </div>
++              </div>
++              
++              {/* Events → Missions Widget */}
++              {upcomingEvents.length > 0 && (
++                <div className="gcn-card p-4">
++                  <div className="flex items-center justify-between mb-3">
++                    <h3 className="font-semibold text-slate-900 flex items-center gap-2">
++                      <Calendar size={16} className="text-blue-500" />
++                      {t('feed.eventsMissions')}
++                    </h3>
++                    <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-xs font-semibold rounded">
++                      {t('feed.new')}
++                    </span>
++                  </div>
++                  <div className="space-y-3">
++                    {upcomingEvents.map((event) => (
++                      <div 
++                        key={event.id} 
++                        className="flex gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer"
++                        onClick={() => navigate(`/events/${event.id}`)}
++                      >
++                        <div className="text-center">
++                          <div className="text-lg font-bold text-slate-900">{event.day}</div>
++                          <div className="text-xs text-slate-500 uppercase">{event.month}</div>
++                        </div>
++                        <div className="flex-1 min-w-0">
++                          <p className="text-sm font-medium text-slate-900 truncate">{event.title}</p>
++                          <p className="text-xs text-slate-500 truncate">{event.location}</p>
++                          <div className="flex items-center gap-2 mt-1">
++                            <span className="text-xs text-slate-400">
++                              {event.attendees?.toLocaleString()} {t('events.attendees')}
++                            </span>
++                            <span className={`text-xs ${
++                              event.missionStatus === 'generating' ? 'text-amber-600' : 'text-emerald-600'
++                            }`}>
++                              {event.missionStatus === 'generating' 
++                                ? t('feed.willGenerateMissions') 
++                                : t('feed.openForMissions')}
++                            </span>
++                          </div>
++                        </div>
++                      </div>
++                    ))}
++                  </div>
++                </div>
++              )}
++              
++              {/* Active Discussions Widget */}
++              <div className="gcn-card p-4">
++                <div className="flex items-center justify-between mb-3">
++                  <h3 className="font-semibold text-slate-900 flex items-center gap-2">
++                    <Chats size={16} className="text-purple-500" />
++                    {t('feed.activeDiscussions')}
++                  </h3>
++                  <span className="px-2 py-0.5 bg-purple-100 text-purple-700 text-xs font-semibold rounded">
++                    {t('feed.new')}
++                  </span>
++                </div>
++                <div className="space-y-3">
++                  {activeDiscussions.map((discussion) => (
++                    <div 
++                      key={discussion.id} 
++                      className="p-3 rounded-lg border border-slate-100 hover:border-slate-200 cursor-pointer"
++                      onClick={() => navigate(`/discussions/${discussion.id}`)}
++                    >
++                      <p className="text-sm text-slate-900 line-clamp-2 mb-2">"{discussion.title}"</p>
++                      <div className="flex items-center justify-between">
++                        <span className={`px-2 py-0.5 text-xs rounded ${
++                          discussion.tag === 'Climate' ? 'bg-green-100 text-green-700' :
++                          discussion.tag === 'Governance' ? 'bg-blue-100 text-blue-700' :
++                          'bg-amber-100 text-amber-700'
++                        }`}>
++                          {discussion.tag}
++                        </span>
++                        <span className="text-xs text-slate-500 flex items-center gap-1">
++                          <ChatCircleText size={12} />
++                          {discussion.replies} {t('feed.replies')}
++                        </span>
++                      </div>
++                    </div>
++                  ))}
++                </div>
++                <Button 
++                  variant="link" 
++                  className="w-full mt-3 text-[var(--gcn-brand-primary)] text-sm"
++                  onClick={() => navigate('/discussions')}
++                >
++                  {t('feed.viewAllDiscussions')}
++                </Button>
++              </div>
++              
++            </aside>
++
++            </div>
++          </aside>
+           <aside className="hidden lg:block space-y-4" style={{ gridColumn: 3 }}>
+             {/* Events Sidebar Widget */}
+             <EventsSidebarWidget />

@@ -1,0 +1,1925 @@
+{
+  "metadata": {
+    "generated_at": "2026-05-01T11:30:48.795156",
+    "reference_source": "en.json",
+    "total_keys": 11,
+    "languages": [
+      "ar",
+      "bg",
+      "cs",
+      "de",
+      "es",
+      "fil",
+      "fr",
+      "ha",
+      "he",
+      "hi",
+      "hu",
+      "kk",
+      "km",
+      "ko",
+      "ky",
+      "mn",
+      "ms",
+      "ne",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sw",
+      "tg",
+      "th",
+      "tk",
+      "tr",
+      "uk",
+      "uz",
+      "vi",
+      "yo",
+      "zh",
+      "zu"
+    ]
+  },
+  "suggestions": {
+    "ar": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "تم وضع التعليق في قائمة الانتظار. سيتم النشر عند العودة.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "تم وضع المنشور في قائمة الانتظار. سيتم النشر عند العودة.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "فشل في وضع الإجراء في قائمة الانتظار. حاول مرة أخرى.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "الملف الشخصي",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "جاري التحديث...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "اسحب للتحديث",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "حرر للتحديث",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "فشل التحديث",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "تم تحديث التغذية",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "الشريط الجانبي",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "أنا",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "bg": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Коментарът е в опашка. Ще бъде публикуван при връщане онлайн.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Публикацията е в опашка. Ще бъде публикувана при връщане онлайн.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Неуспех при поставяне в опашка. Опитайте отново.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Профил",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Обновяване...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Изтеглете за обновяване",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Освободете за обновяване",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Неуспешно обновяване",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Лентата е обновена",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Странична лента",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Аз",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "cs": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Komentář zařazen do fronty. Publikuje se po opětovném připojení.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Příspěvek zařazen do fronty. Publikuje se po opětovném připojení.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Nepodařilo se zařadit do fronty. Zkuste to znovu.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Aktualizace...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Táhněte pro aktualizaci",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Pustěte pro aktualizaci",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Aktualizace selhala",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Informační kanál aktualizován",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Postranní panel",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Já",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "de": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Kommentar in Warteschlange. Wird bei Wiederherstellung der Verbindung gepostet.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Beitrag in Warteschlange. Wird bei Wiederherstellung der Verbindung veröffentlicht.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Aktion konnte nicht in Warteschlange eingereiht werden. Bitte versuchen Sie es erneut.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Aktualisierung...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Zum Aktualisieren ziehen",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Loslassen zum Aktualisieren",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Aktualisierung fehlgeschlagen",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Feed aktualisiert",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Seitenleiste",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Ich",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "es": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Comentario en cola. Se publicará cuando vuelvas a estar en línea.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Publicación en cola. Se publicará cuando vuelvas a estar en línea.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Error al poner en cola. Inténtalo de nuevo.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Perfil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Actualizando...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Tira para actualizar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Suelta para actualizar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Error al actualizar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Feed actualizado",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Barra lateral",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Yo",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "fil": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Na-queue ang komento. I-post kapag nag-online na.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Na-queue ang post. I-publish kapag nag-online na.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Nabigo ang pag-queue. Subukan muli.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profilo",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Naglo-load...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "I-drag para i-refresh",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "I-release para i-refresh",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Bigo ang pag-refresh",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Na-refresh ang Feed",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Sidebar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Ako",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "fr": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Commentaire mis en file d'attente. Sera publié lorsque vous serez en ligne.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Publication mise en file d'attente. Sera publiée lorsque vous serez en ligne.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Échec de la mise en file d'attente. Veuillez réessayer.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Actualisation...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Tirer pour actualiser",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Relâcher pour actualiser",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Échec de l'actualisation",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Fil d'actualité mis à jour",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Barre latérale",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Moi",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "ha": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "An gaishewar da comment. Za a buga idan anka ya dawo online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "An ajiye post a cikin layi. Za a buga idan anka ya dawo online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "An kasa ajiye a cikin layi. Sake gwadawa.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Bayanin mutum",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Ana sabawa...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Ja don sabawa",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Saki don sabawa",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Sabawa ta kasa",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "An sabawa Feed",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Sidebar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Ni",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "he": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "תגובה בתור. תפורסם כשתחובר לאינטרנט.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "פוסט בתור. יפורסם כשתחובר לאינטרנט.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "נכשל בהכנסה לתור. אנא נסה שוב.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "פרופיל",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "מרענן...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "משך לרענון",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "שחרר לרענון",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "הרענון נכשל",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "ההזנה עודכנה",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "סרגל צד",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "אני",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "hi": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "टिप्पणी कतार में। ऑनलाइन होने पर पोस्ट की जाएगी।",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "पोस्ट कतार में। ऑनलाइन होने पर प्रकाशित की जाएगी।",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "कतार में डालने में विफल। कृपया पुनः प्रयास करें।",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "प्रोफ़ाइल",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "ताज़ा कर रहे हैं...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "ताज़ा करने के लिए खींचें",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "ताज़ा करने के लिए छोड़ें",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "ताज़ा करने में विफल",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "फ़ीड ताज़ा हो गया",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "साइडबार",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "मैं",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "hu": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Hozzászólás sorba állítva. Közzé lesz téve, amikor visszatérsz online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Bejegyzés sorba állítva. Közzé lesz téve, amikor visszatérsz online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Nem sikerült sorba állítani. Próbáld újra.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Frissítés...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Húzd a frissítéshez",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Engedd el a frissítéshez",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Frissítés sikertelen",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Hírfolyam frissítve",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Oldalsáv",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Én",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "kk": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Түсініктеме кезекте. Онлайн қайтқанда жарияланады.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Жарияланым кезекте. Онлайн қайтқанда жарияланады.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Кезекке қою сәтсіз аяқталды. Қайталап көріңіз.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Профиль",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Жаңарту...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Жаңарту үшін сүйреңіз",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Жаңарту үшін босоңыз",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Жаңарту сәтсіз аяқталды",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Ақпарат ағыны жаңартылды",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Бүйір панелі",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Мен",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "km": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "ការអត្ថាធិប្បាយត្រូវបានដាក់នៅក្នុងជួរ។ នឹងត្រូវបានផ្សាយពេលការកំពុងតែមានអ៊ីនធឺណេត។",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "ការប្រការត្រូវបានដាក់នៅក្នុងជួរ។ នឹងត្រូវបានផ្សាយពេលការកំពុងតែមានអ៊ីនធឺណេត។",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "បរាជ័យក្នុងការដាក់នៅក្នុងជួរ។ សូមព្យាយាមម្តងទៀត។",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "ប្រវត្តិរូប",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "កំពុងផ្ទាមផ្ទាល់...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "ខ្ញុំទាញដើម្បីផ្ទាមផ្ទាល់",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "ដោះស្រាយដើម្បីផ្ទាមផ្ទាល់",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "ផ្ទាមផ្ទាល់បរាជ័យ",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "អត្ថបទត្រូវបានផ្ទាមផ្ទាល់",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "ស្ដារបង្អួច",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "ខ្ញុំ",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "ko": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "댓글이 대기열에 추가되었습니다. 다시 온라인 상태가 되면 게시됩니다.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "게시물이 대기열에 추가되었습니다. 다시 온라인 상태가 되면 게시됩니다.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "대기열에 추가하지 못했습니다. 다시 시도해 주세요.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "프로필",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "새로고치는 중...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "당겨서 새로고침",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "놓아서 새로고침",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "새로고침 실패",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "피드가 새로고침되었습니다",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "사이드바",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "나",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "ky": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Түсініктеме кезекке қойылды. Онлайн кайтқанда жарияланады.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Жарияланым кезекке қойылды. Онлайн кайтқанда жарияланады.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Кезекке қою сәтсіз аяқталды. Қайталап көріңіз.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Профиль",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Жаңарту...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Жаңарту үчін сүйреңіз",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Жаңарту үчін босоңуз",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Жаңарту сәтсіз аяқталды",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Ақпарат ағыны жаңартылды",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Бүйір панелі",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Мен",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "mn": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Сэтгэгдэл дарааллаар байрлууллаа. Интернетээр холбогдох үед нийтлэгдэнэ.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Нийтлэл дарааллаар байрлууллаа. Интернетээр холбогдох үед нийтлэгдэнэ.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Дарааллаар байрлуулах бүтэлгүйтэл. Дахин оролдоно уу.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Профайл",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Шинэчлэж байна...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Шинэчлэхээр татах",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Шинэчлэхээр чөлөөлөх",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Шинэчлэх бүтэлгүйтэл",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Мэдээний урсгал шинэчлэгдлээ",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Хажуугийн самбар",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Би",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "ms": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Komen diatur baris. Akan dipublikasikan apabila kembali dalam talian.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Pos diatur baris. Akan diterbitkan apabila kembali dalam talian.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Gagal mengatur baris. Sila cuba lagi.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Menyegarkan...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Tarik untuk menyegarkan",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Lepaskan untuk menyegarkan",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Gagal menyegarkan",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Suapan Disegarkan",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Sidebar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Saya",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "ne": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "टिप्पणी कतारमा राखिएको छ। अनलाइन हुँदा पोस्ट गरिनेछ।",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "पोस्ट कतारमा राखिएको छ। अनलाइन हुँदा प्रकाशित गरिनेछ।",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "कतारमा राख्न असफल। कृपया पुनः प्रयास गर्नुहोस्।",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "प्रोफाइल",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "ताजा गर्दै...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "ताजा गर्न तान्नुहोस्",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "ताजा गर्न छोड्नुहोस्",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "ताजा गर्न असफल",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "फीड ताजा भयो",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "साइडबार",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "म",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "pl": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Komentarz w kolejce. Zostanie opublikowany po ponownym połączeniu.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Post w kolejce. Zostanie opublikowany po ponownym połączeniu.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Nie udało się dodać do kolejki. Spróbuj ponownie.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Odświeżanie...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Przeciągnij, aby odświeżyć",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Puść, aby odświeżyć",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Odświeżanie nie powiodło się",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Kanał zaktualizowany",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Pasek boczny",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Ja",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "pt": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Comentário em fila. Será publicado quando voltar online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Post em fila. Será publicado quando voltar online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Falha ao colocar em fila. Tente novamente.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Perfil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Atualizando...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Puxe para atualizar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Solte para atualizar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Falha ao atualizar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Feed atualizado",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Barra lateral",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Eu",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "ro": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Comentariu pus în coadă. Va fi publicat când vei reveni online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Postare pusă în coadă. Va fi publicată când vei reveni online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Eroare la punerea în coadă. Încearcă din nou.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Se actualizează...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Trage pentru a actualiza",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Eliberează pentru a actualiza",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Actualizare eșuată",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Flux actualizat",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Bară laterală",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Eu",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "ru": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Комментарий поставлен в очередь. Будет опубликован при подключении к сети.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Пост поставлен в очередь. Будет опубликован при подключении к сети.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Не удалось поставить в очередь. Попробуйте снова.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Профиль",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Обновление...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Потяните для обновления",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Отпустите для обновления",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Ошибка обновления",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Лента обновлена",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Боковая панель",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Я",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "sw": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Maoni yamepangwa kwenye foleni. Itachapishwa unapokuja mtandaoni.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Chapisho limepangwa kwenye foleni. Litachapishwa unapokuja mtandaoni.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Imeshindwa kuweka kwenye foleni. Jaribu tena.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Wasifu",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Inasasaisha...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Vuta kusasaisha",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Acha kusasaisha",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Kusasaisha Kushindwa",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Mlo Ulisasishwa",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Upau wa upande",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Mimi",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "tg": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Шарҳ дар навбат. Ҳангоми пайдо шудани шабака нашр мешавад.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Матлаб дар навбат. Ҳангоми пайдо шудани шабака нашр мешавад.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Дар навбат гузоштан ноком шуд. Боз кӯшиш кунед.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Профиль",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Навсозӣ...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Барои навсозӣ кашонед",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Барои навсозӣ озод кунед",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Навсозӣ ноком шуд",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Хабари навсозӣ шуд",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Панҷаи бокӣ",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Ман",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "th": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "ความคิดเห็นอยู่ในคิว จะเผยแพร่เมื่อกลับมาออนไลน์",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "โพสต์อยู่ในคิว จะเผยแพร่เมื่อกลับมาออนไลน์",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "การเพิ่มเข้าคิวล้มเหลว โปรดลองอีกครั้ง",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "โปรไฟล์",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "กำลังรีเฟรช...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "ดึงเพื่อรีเฟรช",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "ปล่อยเพื่อรีเฟรช",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "รีเฟรชล้มเหลว",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "ฟีดได้รับการรีเฟรช",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "แถบด้านข้าง",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "ฉัน",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "tk": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Teswir gözbaşa goýuldy. Onlaýna dolananda neşir ediler.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Post gözbaşa goýuldy. Onlaýna dolananda neşir ediler.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Gözbaşa goýmak başartmady. Gaýtadan synanyşyň.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Täzelemek...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Täzelemek üçin çek",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Täzelemek üçin boşat",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Täzelemek başartmady",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Habarlar täzelendi",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Kenar panel",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Men",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "tr": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Yorum sıraya eklendi. Çevrimiçi olduğunuzda yayınlanacak.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Gönderi sıraya eklendi. Çevrimiçi olduğunuzda yayınlanacak.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Sıraya ekleme başarısız. Lütfen tekrar deneyin.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Yenileniyor...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Yenilemek için çek",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Yenilemek için bırak",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Yenileme başarısız",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Beslenme yenilendi",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Kenar çubuğu",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Ben",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "uk": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Коментар поставлено в чергу. Буде опубліковано після повторного підключення.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Пост поставлено в чергу. Буде опубліковано після повторного підключення.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Не вдалося поставити в чергу. Спробуйте ще раз.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Профіль",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Оновлення...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Потяніть для оновлення",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Відпустіть для оновлення",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Помилка оновлення",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Стрічку оновлено",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Бічна панель",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Я",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "uz": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Izoh navbatga qo'shildi. Onlaynga qaytganda nashr etiladi.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Post navbatga qo'shildi. Onlaynga qaytganda nashr etiladi.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Navbatga qo'shish muvaffaqiyatsiz tugadi. Qayta urinib ko'ring.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Profil",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Yangilanmoqda...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Yangilash uchun torting",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Yangilash uchun qo'ying",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Yangilash muvaffaqiyatsiz tugadi",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Tazjima yangilandi",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Yon panel",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Men",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "vi": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Bình luận đã được đưa vào hàng đợi. Sẽ được đăng khi bạn trực tuyến.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Bài đăng đã được đưa vào hàng đợi. Sẽ được đăng khi bạn trực tuyến.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Không thể đưa vào hàng đợi. Vui lòng thử lại.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Hồ sơ",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Đang làm mới...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Kéo để làm mới",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Thả để làm mới",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Làm mới thất bại",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Feed đã được làm mới",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Thanh bên",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Tôi",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "yo": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Asọtun liẹ̀ lọ́ sí àtẹ̀yìnwá. Yóò ṣàfihàn nígbà tí o bá tún bá ìlànà.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Ìpost lọ́ sí àtẹ̀yìnwá. Yóò ṣàfihàn nígbà tí o bá tún bá ìlànà.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Kò ṣéé láti fi sí àtẹ̀yìnwá. Gbìyìnjú lẹ́ẹ̀kansi.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Àwòrán ẹni",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Ṣàfihàn tuntun...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Fa láti ṣàfihàn tuntun",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Dá sílẹ̀ láti ṣàfihàn tuntun",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Ṣàfihàn tuntun kò ṣéé",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Àwọn ìròyìn ti ṣàfihàn tuntun",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "Ọ̀nà apá",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Emi",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "zh": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "评论已排队。恢复在线后将发布。",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "帖子已排队。恢复在线后将发布。",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "排队失败。请重试。",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "个人资料",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "正在刷新...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "下拉刷新",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "释放刷新",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "刷新失败",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "动态已刷新",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "侧边栏",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "我",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    },
+    "zu": {
+      "feed.commentQueuedOffline": {
+        "en": "Comment queued. Will post when back online.",
+        "suggested_translation": "Ukuphawula kukulindelwe. Kuzokushicilelwa lapho ubuyela online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.postQueuedOffline": {
+        "en": "Post queued. Will publish when back online.",
+        "suggested_translation": "Ukuphostwa kukulindelwe. Kuzokushicilelwa lapho ubuyela online.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.offlineQueueFailed": {
+        "en": "Failed to queue action. Please try again.",
+        "suggested_translation": "Kuhlulekile ukukulindela. Zama futhi.",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.profile": {
+        "en": "Profile",
+        "suggested_translation": "Iphrofayili",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshing": {
+        "en": "Refreshing...",
+        "suggested_translation": "Kuvuselela...",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.pullToRefresh": {
+        "en": "Pull to refresh",
+        "suggested_translation": "Donsa ukuze uvuselele",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.releaseToRefresh": {
+        "en": "Release to refresh",
+        "suggested_translation": "Khulula ukuze uvuselele",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshFailed": {
+        "en": "Refresh Failed",
+        "suggested_translation": "Kuvuselela kwehlulekile",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.refreshed": {
+        "en": "Feed Refreshed",
+        "suggested_translation": "Ukuphakelwa kuvuseleliwe",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "feed.sidebar": {
+        "en": "Sidebar",
+        "suggested_translation": "I-sidebar",
+        "note": "AI-generated suggestion - verify with native speaker"
+      },
+      "nav.me": {
+        "en": "Me",
+        "suggested_translation": "Mina",
+        "note": "AI-generated suggestion - verify with native speaker"
+      }
+    }
+  }
+}

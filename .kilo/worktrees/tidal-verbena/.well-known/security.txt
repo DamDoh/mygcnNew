@@ -1,0 +1,5 @@
+Contact: mailto:security@gcn-platform.com
+Expires: 2025-12-31T23:59:59.000Z
+Encryption: https://gcn-platform.com/pgp-key.asc
+Acknowledgments: https://gcn-platform.com/hall-of-fame
+Canonical: https://gcn-platform.com/.well-known/security.txt

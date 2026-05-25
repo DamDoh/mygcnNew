@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# GCN pre-commit hook — runs syntax checks on staged files only.
+# Installed via /app/scripts/install_hooks.sh
+#
+# To bypass (emergency): git commit --no-verify
+
+bash /app/scripts/lint_check.sh --staged
+exit $?

@@ -1,0 +1,101 @@
+{
+  "summary": "Tested @Mentions and Weekly Digest features for Council Rooms. Backend: 22/22 tests passed (100%). Frontend: All UI elements working - MentionInput with @ icon, suggestions dropdown, highlighted mentions in messages, Settings Notifications tab with Weekly Digest toggle and info.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "WebSocket Connection",
+        "issues": ["WebSocket connection errors in console - connection closes before established. Known issue from previous iterations, doesn't affect core functionality. Falls back to polling."]
+      }
+    ]
+  },
+  "passed_tests": {
+    "backend_api_tests": [
+      "GET /api/council-rooms/{id}/mentionable-users - Returns users with mention_hints - PASS",
+      "GET /api/council-rooms/{id}/mentionable-users - Invalid room returns 404 - PASS",
+      "GET /api/council-rooms/{id}/mentionable-users - Unauthorized returns 401 - PASS",
+      "POST /api/council-rooms/{id}/messages/with-mentions - Post with @mention - PASS",
+      "POST /api/council-rooms/{id}/messages/with-mentions - Post with quoted @\"Full Name\" - PASS",
+      "POST /api/council-rooms/{id}/messages/with-mentions - Post without mentions - PASS",
+      "POST /api/council-rooms/{id}/messages/with-mentions - Invalid room returns 404 - PASS",
+      "GET /api/council-rooms/{id}/mentions/my - Get messages mentioning current user - PASS",
+      "GET /api/council-rooms/{id}/mentions/my - Limit parameter works - PASS",
+      "GET /api/council-rooms/{id}/mentions/my - Invalid room returns 404 - PASS",
+      "GET /api/council-rooms/{id}/digest/preview - Returns weekly digest with stats - PASS",
+      "GET /api/council-rooms/{id}/digest/preview - Invalid room returns 404 - PASS",
+      "POST /api/council-rooms/{id}/digest/send-now - Sends digest to members (leaders only) - PASS",
+      "POST /api/council-rooms/{id}/digest/send-now - Invalid room returns 404 - PASS",
+      "GET /api/users/me/digest-preferences - Returns user preferences - PASS",
+      "PATCH /api/users/me/digest-preferences - Disable digests - PASS",
+      "PATCH /api/users/me/digest-preferences - Enable digests - PASS",
+      "PATCH /api/users/me/digest-preferences - Update frequency - PASS",
+      "PATCH /api/users/me/digest-preferences - Unauthorized returns 401 - PASS",
+      "Multiple @mentions in single message - PASS",
+      "Mention at start of message - PASS",
+      "Mention at end of message - PASS"
+    ],
+    "frontend_ui_tests": [
+      "MentionInput component renders with data-testid='mention-input' - PASS",
+      "@ icon visible in MentionInput - PASS",
+      "Typing @ shows suggestions dropdown - PASS",
+      "Suggestion items show user name and mention hints - PASS",
+      "Clicking suggestion inserts @\"Full Name\" format - PASS",
+      "Messages with @mentions display highlighted badges (blue for others, amber for self) - PASS",
+      "Settings page has Notifications tab - PASS",
+      "Notifications tab shows 'Weekly Digest Emails' section - PASS",
+      "Council Room Digests toggle (Enable/Enabled button) - PASS",
+      "What's included list shows: Messages, Tasks, Meetings, Contributors - PASS"
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_mentions_digest.py",
+    "/app/test_reports/pytest/pytest_mentions_digest.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "MentionInput properly parses @username and @\"Full Name\" patterns",
+    "HighlightedMessage component correctly highlights mentions with different colors for self vs others",
+    "Digest preview includes all required stats: messages, tasks_completed, decisions, resources",
+    "Digest email HTML template is well-formatted with GCN branding",
+    "Digest preferences properly stored in user document with council_rooms_disabled and frequency fields",
+    "Mention notifications use create_notification() correctly"
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_mentions_digest.py"
+  ],
+  "success_rate": {
+    "backend": "100% (22/22 tests passed)",
+    "frontend": "100% (all UI elements working)"
+  },
+  "test_credentials": {
+    "user": {
+      "email": "alexandra.chen@gcnleader.com",
+      "password": "GCNDemo123!"
+    },
+    "test_council_room_id": "269f76c2-9cb9-4410-a2b2-ab7f9dee1c4f"
+  },
+  "seed_data_creation": "Created test messages (TEST_MENTION_*) during testing - these remain in the room as test data",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "@Mentions and Weekly Digest features fully tested. All endpoints working: /api/council-rooms/{id}/mentionable-users, /api/council-rooms/{id}/messages/with-mentions, /api/council-rooms/{id}/mentions/my, /api/council-rooms/{id}/digest/preview, /api/council-rooms/{id}/digest/send-now, /api/users/me/digest-preferences. Frontend MentionInput component works with @ autocomplete. Settings Notifications tab shows digest preferences. Email sending uses Resend API.",
+  "features_verified": {
+    "mentionable_users_endpoint": "PASS - Returns users with user_id, full_name, sector, mention_hints",
+    "post_message_with_mentions": "PASS - Parses @mentions, creates notifications, returns mention_notifications count",
+    "my_mentions_endpoint": "PASS - Returns messages where current user was mentioned",
+    "digest_preview_endpoint": "PASS - Returns stats (messages, tasks_completed, decisions, resources), highlights, upcoming_meetings",
+    "send_digest_now_endpoint": "PASS - Triggers digest email to all room members (leaders only)",
+    "digest_preferences_get": "PASS - Returns council_rooms_disabled and frequency",
+    "digest_preferences_update": "PASS - Updates preferences correctly",
+    "mention_input_ui": "PASS - Input with @ icon, suggestions dropdown on typing @",
+    "highlighted_mentions_ui": "PASS - Blue badges for others, amber for self mentions",
+    "notifications_tab_ui": "PASS - Weekly Digest toggle and info list"
+  },
+  "mocked_apis": {
+    "none": "All features use real APIs. Email uses Resend with real API key."
+  }
+}

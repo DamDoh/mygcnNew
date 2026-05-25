@@ -1,0 +1,272 @@
+{
+  "generated_at": "2026-04-12T10:15:48.448Z",
+  "source_of_truth": "en.json",
+  "total_keys_in_en": 1958,
+  "languages_audited": 33,
+  "summary": {
+    "ar": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "bg": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "cs": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "de": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "es": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "fil": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "fr": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "ha": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "he": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "hi": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "hu": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "kk": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "km": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "ko": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "ky": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "mn": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "ms": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "ne": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "pl": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "pt": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "ro": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "ru": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "sw": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "tg": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "th": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "tk": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "tr": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "uk": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "uz": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "vi": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "yo": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "zh": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    },
+    "zu": {
+      "missing_keys": [],
+      "orphaned_keys": [],
+      "untranslated_values": [],
+      "placeholder_mismatches": [],
+      "structural_fixes": [],
+      "status": "complete"
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "theme": "light",
+  "archetype": "The Swiss & High-Contrast meets Jewel & Luxury",
+  "typography": {
+    "headings": {
+      "family": "Playfair Display",
+      "import": "@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');",
+      "weights": ["400", "700", "900"],
+      "usage": "Use tight tracking (tracking-tight) for large headers. Never use generic sans-serif for H1/H2."
+    },
+    "body": {
+      "family": "Manrope",
+      "import": "@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap');",
+      "weights": ["300", "400", "500", "600"],
+      "usage": "Use leading-relaxed for Living Solutions articles and feed posts."
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "import": "@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');",
+      "weights": ["400", "500", "600"],
+      "usage": "Use for Trust Scores, Consensus Engine stats, and Legacy Dashboard metrics. tracking-[0.2em] uppercase for overlines."
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#F9F9F8",
+      "surface": "#FFFFFF",
+      "war_room_base": "#0B1120",
+      "war_room_surface": "#1E293B"
+    },
+    "text": {
+      "primary": "#0A0F1C",
+      "secondary": "#4B5563",
+      "war_room_primary": "#F8FAFC"
+    },
+    "brand": {
+      "primary": "#0F2C59",
+      "gold_accent": "#D4AF37",
+      "alert_pulse": "#C92A2A"
+    },
+    "sectors": {
+      "arts": "#6B4C9A",
+      "business": "#2A4B7C",
+      "church": "#B8860B",
+      "doctors": "#2E8B57",
+      "education": "#B05B3B",
+      "family": "#9F5F80",
+      "government": "#4A5568"
+    }
+  },
+  "visual_enhancers": {
+    "surface_strategy": "Grid Borders",
+    "borders": "1px solid border-slate-200. No heavy shadows for cards. War Rooms use Glassmorphism (bg-white/10 backdrop-blur-xl border-white/10).",
+    "glassmorphism": "Only use for sticky headers, modal overlays, and War Room entry. Ensure backdrop-saturate-150 and border-b border-border/40."
+  },
+  "grids": {
+    "bento": "MODE B: High Density Grid (For Dashboards/Analytics). Use sharp edges, cardless or 4px max border-radius. Every pixel utilised.",
+    "feed": "Asymmetrical column layout. grid-cols-1 lg:grid-cols-12. Left Nav: col-span-3, Feed: col-span-6, Right Pulse: col-span-3."
+  },
+  "layouts": {
+    "padding": "Generous Spacing Philosophy. Use p-8 or p-12 for containers.",
+    "alignment": "Optical alignment over geometrical. Center only hero headings; left-align paragraphs, inputs, dense content."
+  },
+  "motion": {
+    "scroll": "Smooth scrolling via Lenis for a premium, heavy feel.",
+    "interactions": "Hover states on cards: slight lift (-translate-y-1) and subtle shadow. Consensus Engine: scale up the active slice.",
+    "pulse": "AI Pulse alerts should have an infinite ping animation via Tailwind (animate-pulse)."
+  },
+  "accessibility": {
+    "contrast": "Minimum 4.5:1 ratio for standard text. Trust scores and badges must have proper contrast.",
+    "testing": "All interactive and key informational elements MUST include a data-testid attribute in kebab-case."
+  },
+  "media": {
+    "icons": "@phosphor-icons/react, weight: 'duotone' or 'light'. Ensure size 24 for main actions, 16 for micro-copy."
+  },
+  "3d_libraries": {
+    "globe": "Optional: Use react-globe.gl for the Global Pulse landing page visual to represent global connection.",
+    "charts": "Use recharts for the Consensus Engine donut charts."
+  },
+  "image_urls": [
+    {
+      "url": "https://images.unsplash.com/photo-1713930517076-18a9fd284cfb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwyfHxnbG9iYWwlMjBzdW1taXQlMjBtZWV0aW5nJTIwcm9vbXxlbnwwfHx8fDE3NzQwNDM0NjZ8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Hero / War Room",
+      "description": "A dark, prestigious conference room with a round table. Perfect for 'War Room' backgrounds or landing page hero section."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1767175620484-1ed37931a0d1?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwxfHx0aG91Z2h0JTIwbGVhZGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc0MDQzNDcxfDA&ixlib=rb-4.1.0&q=85",
+      "category": "User Profile / Avatar",
+      "description": "Man in a dark suit jacket and shirt. Ideal for male thought leader avatar."
+    },
+    {
+      "url": "https://images.pexels.com/photos/5905895/pexels-photo-5905895.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "User Profile / Avatar",
+      "description": "Portrait of a confident businesswoman in formal attire. Ideal for female thought leader avatar."
+    },
+    {
+      "url": "https://images.pexels.com/photos/5905901/pexels-photo-5905901.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "category": "User Profile / Avatar",
+      "description": "Portrait of a contemplative black woman in a professional setting. Excellent for diverse leadership representation."
+    },
+    {
+      "url": "https://images.unsplash.com/photo-1748200100142-e8d4f689acd4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NjZ8MHwxfHNlYXJjaHwzfHx0aG91Z2h0JTIwbGVhZGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc0MDQzNDcxfDA&ixlib=rb-4.1.0&q=85",
+      "category": "User Profile / Avatar",
+      "description": "Expressive portrait of an elderly man. Represents seasoned expertise/legacy."
+    }
+  ],
+  "component_path": "/app/frontend/src/components/ui/",
+  "instructions_to_main_agent": "1. Render the landing page with 'Old Money Tech' elegance: minimal, sharp typography, ample whitespace. 2. Use 'Grid Borders' layout for the LinkedIn-style feed (border-collapse look). 3. War Rooms MUST switch to dark mode with glassmorphic overlays. 4. Implement Sector Badges using distinctive metallic/jewel-tone accents. 5. Living Solutions should look like an authoritative editorial page (like The Economist). 6. For Consensus Engine, implement Recharts with a sleek, minimal donut chart. 7. Do NOT use standard Shadcn card box-shadows. Use 1px borders instead.",
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur) only where mandated (e.g. sticky headers, War Rooms).",
+    "You MUST NOT apply universal transition (e.g., transition: all). This results in breaking transforms. Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container, i.e., do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like sharp buttons with interaction animations & color relevant to the app style.",
+    "NEVER use AI assistant Emoji characters (like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇) for icons. Use @phosphor-icons/react.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Prioritize using pre-existing components from src/components/ui when applicable.",
+    "Components MUST use named exports (export const ComponentName = ...). Pages MUST use default exports.",
+    "Use 'sonner' for toasts.",
+    "All interactive and key informational elements MUST include a 'data-testid' attribute to facilitate robust automated testing. Format: kebab-case, role-based."
+  ]
+}

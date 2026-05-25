@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#0F2C59" />
+        <meta name="description" content="GCN - Global Council of Nations: Professional action-network for global transformation leaders" />
+        
+        <!-- PWA Meta Tags -->
+        <meta name="application-name" content="GCN" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-title" content="GCN" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="msapplication-TileColor" content="#0F2C59" />
+        <meta name="msapplication-tap-highlight" content="no" />
+        
+        <!-- Manifest -->
+        <link rel="manifest" href="/manifest.json" />
+        
+        <!-- Apple Touch Icons -->
+        <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+        <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152x152.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192x192.png" />
+        <link rel="apple-touch-icon" sizes="167x167" href="/icons/icon-192x192.png" />
+        
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-96x96.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-72x72.png" />
+        
+        <!-- Splash Screens for iOS -->
+        <link rel="apple-touch-startup-image" href="/icons/icon-512x512.png" />
+        
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+        
+        <title>GCN - Global Council of Nations</title>
+        
+        <!-- External CSP-compliant initialization scripts -->
+        <script src="/csp-init.js"></script>
+        <script src="/pwa-install-handler.js"></script>
+
+        <!--
+          Boot Recovery Script — runs BEFORE the React bundle.
+          Listens for any uncaught error/promise rejection during the first 8s of boot.
+          If detected, auto-unregisters all Service Workers + clears all caches + reloads
+          with cache-bypass. Uses sessionStorage to avoid infinite recovery loops.
+          This is a one-time safety net for users stuck on a stale cached JS bundle
+          from a previous broken deploy.
+        -->
+        <script>
+          (function () {
+            try {
+              var KEY = 'gcn_boot_recover_v1';
+              var attempts = parseInt(sessionStorage.getItem(KEY) || '0', 10);
+              var BOOT_WINDOW_MS = 8000;
+              var bootStart = Date.now();
+
+              function recover(reason) {
+                if (attempts >= 2) {
+                  // Already tried twice; stop to avoid loops.
+                  console.warn('[BootRecovery] Skipping; attempts =', attempts);
+                  return;
+                }
+                console.warn('[BootRecovery] Triggering recovery. Reason:', reason);
+                sessionStorage.setItem(KEY, String(attempts + 1));
+                Promise.resolve()
+                  .then(function () {
+                    if ('serviceWorker' in navigator) {
+                      return navigator.serviceWorker.getRegistrations().then(function (regs) {
+                        return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                      });
+                    }
+                  })
+                  .then(function () {
+                    if ('caches' in window) {
+                      return caches.keys().then(function (keys) {
+                        return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                      });
+                    }
+                  })
+                  .catch(function (e) { console.warn('[BootRecovery] Cleanup error:', e); })
+                  .then(function () {
+                    // Cache-bust the URL so the browser does NOT serve the cached HTML.
+                    var u = new URL(window.location.href);
+                    u.searchParams.set('_bust', Date.now().toString(36));
+                    window.location.replace(u.toString());
+                  });
+              }
+
+              window.addEventListener('error', function (e) {
+                if (Date.now() - bootStart > BOOT_WINDOW_MS) return;
+                var msg = e && e.message ? String(e.message) : '';
+                // Common stale-bundle signatures
+                if (
+                  msg.indexOf('is not defined') !== -1 ||
+                  msg.indexOf("Can't find variable") !== -1 ||
+                  msg.indexOf('Loading chunk') !== -1 ||
+                  msg.indexOf('ChunkLoadError') !== -1 ||
+                  msg.indexOf('Unexpected token') !== -1
+                ) {
+                  recover(msg);
+                }
+              }, true);
+
+              window.addEventListener('unhandledrejection', function (e) {
+                if (Date.now() - bootStart > BOOT_WINDOW_MS) return;
+                var msg = e && e.reason ? String(e.reason.message || e.reason) : '';
+                if (
+                  msg.indexOf('Loading chunk') !== -1 ||
+                  msg.indexOf('ChunkLoadError') !== -1 ||
+                  msg.indexOf('is not defined') !== -1
+                ) {
+                  recover(msg);
+                }
+              });
+
+              // If the bundle boots successfully past BOOT_WINDOW_MS, reset the counter so
+              // future legitimate errors trigger one fresh recovery attempt instead of being
+              // suppressed by a stale flag.
+              setTimeout(function () { sessionStorage.removeItem(KEY); }, BOOT_WINDOW_MS + 500);
+            } catch (e) {
+              // Recovery script itself must never break boot.
+              console.warn('[BootRecovery] init failed:', e);
+            }
+          })();
+        </script>
+        
+        <!-- Remove any externally-injected "Made with Emergent" badge/branding -->
+        <style>
+          #emergent-badge,
+          a[href*="app.emergent.sh"],
+          a[href*="emergent.sh/?utm_source=emergent-badge"],
+          a[href*="emergentagent.com"],
+          [data-emergent-badge],
+          [class*="emergent-badge"],
+          [id*="emergent-badge"],
+          div[style*="position: fixed"][style*="bottom"][style*="right"] > a[href*="emergent"],
+          div[style*="position:fixed"][style*="bottom"][style*="right"] > a[href*="emergent"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            overflow: hidden !important;
+            position: absolute !important;
+            top: -9999px !important;
+            left: -9999px !important;
+            z-index: -9999 !important;
+            clip: rect(0,0,0,0) !important;
+            clip-path: inset(100%) !important;
+            max-width: 0 !important;
+            max-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            font-size: 0 !important;
+            line-height: 0 !important;
+          }
+        </style>
+    </head>
+    <body>
+        <noscript>You need to enable JavaScript to run this app.</noscript>
+        <div id="root"></div>
+        <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+    </body>
+</html>

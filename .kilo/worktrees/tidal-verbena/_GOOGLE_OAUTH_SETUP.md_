@@ -1,0 +1,206 @@
+
+# Google OAuth 2.0 Setup Guide
+
+This guide explains how to set up Google OAuth 2.0 for the GCN application, replacing the Emergent OAuth proxy with Google's native consent screen.
+
+## Overview
+
+The application now uses Google's native OAuth 2.0 consent screen directly instead of routing through Emergent's authentication proxy. This provides:
+- Direct Google authentication without third-party intermediaries
+- Native Google consent screen with Google branding
+- Standard OAuth 2.0 authorization code flow
+- Better user trust and recognition
+
+## Setup Steps
+
+### 1. Create Google Cloud OAuth 2.0 Credentials
+
+1. Go to the [Google Cloud Console](https://console.cloud.google.com/)
+2. Select or create a project
+3. Navigate to **APIs & Services** → **Credentials**
+4. Click **Create Credentials** → **OAuth client ID**
+5. Configure the consent screen:
+   - Choose **External** (for production) or **Internal** (for GCP organization only)
+   - Fill in required app information
+   - Add authorized domains (e.g., `gcn-leaders-1.preview.emergentagent.com`, `localhost`)
+   - Add scopes: `openid`, `email`, `profile`
+6. Create OAuth 2.0 Client ID:
+   - Application type: **Web application**
+   - Name: "GCN Web Application"
+   - Authorized redirect URIs: 
+     - Development: `http://localhost:3000/auth/google/callback`
+     - Production: `https://gcn-leaders-1.preview.emergentagent.com/auth/google/callback`
+7. Click **Create** and note the **Client ID** and **Client Secret**
+
+### 2. Configure Environment Variables
+
+Add the following to your `.env` file:
+
+```bash
+# Google OAuth Configuration
+GOOGLE_OAUTH_CLIENT_ID=your-google-client-id-here
+GOOGLE_OAUTH_CLIENT_SECRET=your-google-client-secret-here
+GOOGLE_OAUTH_REDIRECT_URI=http://localhost:3000/auth/google/callback
+```
+
+For production:
+```bash
+GOOGLE_OAUTH_REDIRECT_URI=https://gcn-leaders-1.preview.emergentagent.com/auth/google/callback
+```
+
+### 3. Backend Implementation
+
+The backend (`backend/routes/auth.py`) includes:
+
+- **`/auth/google/callback`** (POST): Handles Google OAuth callback
+  - Exchanges authorization code for access token
+  - Fetches user info from Google
+  - Creates or updates user in database
+  - Sets JWT token in httpOnly cookie
+  - Returns user data and CSRF token
+
+Key features:
+- Uses Google's OAuth 2.0 token endpoint: `https://oauth2.googleapis.com/token`
+- Fetches user info from: `https://www.googleapis.com/oauth2/v3/userinfo`
+- Stores `google_id` in user document for future lookups
+- Sets `oauth_provider: "google"` for OAuth users
+- Email is automatically verified via Google OAuth
+
+### 4. Frontend Implementation
+
+The frontend (`frontend/src/components/pages/AuthPages.jsx`) includes:
+
+- **Google Sign-In Button**: Triggers Google OAuth flow
+- **`handleGoogleLogin()`**: Constructs Google OAuth URL with parameters:
+  - `client_id`: From environment variable
+  - `redirect_uri`: Callback URL
+  - `response_type`: `code`
+  - `scope`: `openid email profile`
+  - `access_type`: `online`
+  - `prompt`: `select_account`
+
+- **`GoogleOAuthCallback` component**: Handles redirect from Google
+  - Extracts `code` from URL query parameters
+  - Sends code to backend `/auth/google/callback`
+  - Redirects to feed or profile completion page
+
+### 5. Database Schema
+
+User documents include the following fields for OAuth users:
+
+```javascript
+{
+  "id": "uuid",
+  "email": "user@example.com",
+  "password_hash": null,  // OAuth users don't have passwords
+  "full_name": "User Name",
+  "avatar_url": "https://...",  // From Google
+  "oauth_provider": "google",
+  "google_id": "google-sub-id",  // Google's unique user ID
+  "is_verified": true,  // Email verified via Google
+  "email_verified": true,
+  // ... other fields
+}
+```
+
+## OAuth Flow
+
+1. **User clicks "Sign in with Google"**
+   - Frontend redirects to Google's OAuth consent screen
+   - URL: `https://accounts.google.com/o/oauth2/v2/auth?...`
+
+2. **User authenticates and consents**
+   - Google authenticates user
+   - User grants permission to access email and profile
+   - Google redirects to `redirect_uri` with `code` parameter
+
+3. **Frontend receives authorization code**
+   - `GoogleOAuthCallback` component extracts `code` from URL
+   - Sends POST request to `/auth/google/callback` with `{ code }`
+
+4. **Backend exchanges code for tokens**
+   - POST to `https://oauth2.googleapis.com/token` with:
+     - `code`: Authorization code
+     - `client_id`: Google OAuth client ID
+     - `client_secret`: Google OAuth client secret
+     - `redirect_uri`: Must match the one used in step 1
+     - `grant_type`: `authorization_code`
+   - Google returns `access_token` and optionally `refresh_token`
+
+5. **Backend fetches user info**
+   - GET to `https://www.googleapis.com/oauth2/v3/userinfo`
+   - Authorization header: `Bearer <access_token>`
+   - Google returns user info: `email`, `name`, `picture`, `sub` (Google ID)
+
+6. **Backend creates/updates user**
+   - Checks if user exists by email
+   - If exists: Updates last login, returns existing user
+   - If new: Creates user with `is_verified: true`, awards 50 points
+   - Generates JWT token and CSRF token
+   - Sets httpOnly cookie with JWT
+
+7. **Frontend receives response**
+   - User data and CSRF token
+   - Redirects to feed (existing user) or profile completion (new user)
+
+## Security Considerations
+
+- **State parameter**: Consider adding `state` parameter for CSRF protection in OAuth flow
+- **PKCE**: For enhanced security, implement PKCE (Proof Key for Code Exchange)
+- **Token validation**: Backend validates Google's ID token (optional but recommended)
+- **HTTPS**: Always use HTTPS in production
+- **Cookie security**: JWT stored in httpOnly, Secure cookies
+- **CSRF protection**: Separate CSRF token for state-changing requests
+
+## Testing
+
+### Local Development
+
+1. Add `http://localhost:3000` to authorized redirect URIs in Google Cloud Console
+2. Set `GOOGLE_OAUTH_REDIRECT_URI=http://localhost:3000/auth/google/callback` in `.env`
+3. Start the application
+4. Click "Sign in with Google" on login page
+5. Complete Google authentication flow
+
+### Production
+
+1. Add production URL to authorized redirect URIs
+2. Update `GOOGLE_OAUTH_REDIRECT_URI` in production environment
+3. Ensure HTTPS is configured
+4. Test with real Google accounts
+
+## Troubleshooting
+
+### Common Issues
+
+1. **"Invalid authorization code"**
+   - Check that `GOOGLE_OAUTH_CLIENT_ID` and `GOOGLE_OAUTH_CLIENT_SECRET` are correct
+   - Verify `GOOGLE_OAUTH_REDIRECT_URI` matches exactly what's in Google Cloud Console
+   - Ensure authorization code hasn't expired (codes are single-use and expire quickly)
+
+2. **"Redirect URI mismatch"**
+   - Verify the redirect URI in Google Cloud Console matches exactly
+   - Include protocol (http/https) and trailing slashes consistently
+
+3. **"User info not found"**
+   - Check that `email` scope is included
+   - Verify user has a Google account with email address
+
+4. **CORS issues**
+   - Ensure frontend and backend are on same domain or CORS is configured
+   - Check `CORS_ORIGINS` in configuration
+
+## Migration from Emergent OAuth
+
+Existing users who signed up via Emergent OAuth:
+- Already have `oauth_provider: "google"` in their documents
+- Can continue using Google OAuth with the same email
+- Will be matched by email address during login
+- No migration needed
+
+## References
+
+- [Google OAuth 2.0 Documentation](https://developers.google.com/identity/protocols/oauth2)
+- [OpenID Connect with Google](https://developers.google.com/identity/openid-connect/openid-connect)
+- [Google API Client Libraries](https://developers.google.com/api-client-library)
+

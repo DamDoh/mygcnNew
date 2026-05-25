@@ -1,0 +1,59 @@
+{
+  "summary": "Phase 1 production readiness audit. Backend: 20/21 pytest tests pass (auth email+phone+me, gamification my-progress/leaderboard/points-history, feed trending-hashtags, bookmarks, referrals stats, solutions list+create, events, war-rooms, council-rooms, connections, profile, notifications, search). Frontend: login (email+phone) works, all 12 tested pages load without crash, solutions list->detail navigation works, feed shows profile card + sidebar widgets (My Events / Trending Topics / Skill Matched Peers), notifications bell shows count. Found one CRITICAL backend/frontend contract bug (create-post 405), a SearchPage pageerror, several missing API helpers, and WebSocket 403.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/feed", "issue": "Returns 405 Method Not Allowed. Backend only exposes POST /api/feed/posts (feed.py:73). Frontend feedAPI.create() calls '/feed' so 'Create Post' from the UI is completely broken (confirmed in browser: POST /api/feed -> 405).", "priority": "CRITICAL"}
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "CreatePost (feed share box)", "issue": "Clicking 'Share' hits POST /api/feed -> 405. Posts cannot be created from the UI. Root cause: feedAPI.create in /app/frontend/src/lib/api.js uses '/feed' but backend route is '/feed/posts'.", "selector": "button:has-text('Share')", "priority": "CRITICAL"},
+      {"component": "SearchPage", "issue": "PAGEERROR: searchAPI.saveSearch is not a function (unhandled). Also: searchAPI.search and searchAPI.getSuggestions are not functions. Typing a query submits but results don't render.", "selector": "/search page", "priority": "HIGH"},
+      {"component": "Feed / Events widgets", "issue": "eventsAPI.getUpcomingEvents is not a function and feedAPI.getTrending is not a function - logged as console errors on /feed and other pages.", "selector": "My Events / Trending feed tab", "priority": "HIGH"},
+      {"component": "Routing", "issue": "/notifications navigates back to /feed - no NotificationsPage route registered in App.js. Only the bell popover works.", "selector": "/notifications", "priority": "MEDIUM"},
+      {"component": "WebSocketContext", "issue": "wss://.../api/ws handshake returns 403 - realtime features (live notifications, presence, room chat) cannot connect.", "selector": "WebSocket /api/ws", "priority": "HIGH"},
+      {"component": "One page (hit during nav sweep)", "issue": "PAGEERROR: Globe is not defined - missing lucide-react Globe icon import on one page (did not crash but threw uncaught reference).", "selector": "unknown - captured during /admin or /certificates nav", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Feed post CRUD", "issue": "feedAPI in api.js uses '/feed', '/feed/{id}', '/feed/{id}/reactions', '/feed/{id}/comments' but backend exposes '/feed/posts', '/feed/posts/{id}', '/feed/posts/{id}/react', '/feed/posts/{id}/comment'. Create/update/delete/like/comment flows from UI are all broken until paths are aligned.", "affected_selectors": ["Share", "Like", "Comment", "Delete post"]},
+      {"flow": "Search", "issue": "SearchPage expects searchAPI.search / saveSearch / getSuggestions but /app/frontend/src/lib/api.js exports universal/autocomplete/advanced only.", "affected_selectors": ["input[type=search]", "search results list"]},
+      {"flow": "Events sidebar widget", "issue": "Component calls eventsAPI.getUpcomingEvents which is not exported.", "affected_selectors": ["My Events widget"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_production_audit.py",
+    "/app/test_reports/pytest/pytest_production_audit.xml"
+  ],
+  "action_items": [
+    "ALIGN FEED API CONTRACT: Either (a) add POST /api/feed in backend/routes/feed.py as alias for /feed/posts and same for PUT/DELETE/reactions/comments, OR (b) update /app/frontend/src/lib/api.js feedAPI to call '/feed/posts', '/feed/posts/{id}', '/feed/posts/{id}/react', '/feed/posts/{id}/comment', etc. Option (b) is less invasive and matches current backend.",
+    "FIX SearchPage crash: add searchAPI.search, searchAPI.saveSearch, searchAPI.getSuggestions in /app/frontend/src/lib/api.js (or rename to universal/autocomplete). Currently a pageerror.",
+    "ADD missing frontend API helpers: eventsAPI.getUpcomingEvents, feedAPI.getTrending. These are called by mounted components and log red console errors on /feed.",
+    "REGISTER /notifications route in App.js (or remove NavLink if intentional).",
+    "INVESTIGATE WebSocket /api/ws 403 (likely CSRF/auth header not forwarded on upgrade request). Realtime features unusable.",
+    "FIND 'Globe is not defined' pageerror - grep for <Globe> without `import { Globe } from 'lucide-react'`."
+  ],
+  "critical_code_review_comments": [
+    "feedAPI in frontend/src/lib/api.js diverges from backend/routes/feed.py path scheme - whole post interaction surface is broken at runtime.",
+    "Many pages defensively try multiple API helpers but still log errors - consider a single helper existence check.",
+    "WebSocket authentication over wss upgrade likely needs the cookie/CSRF contract that /api uses; current setup returns 403 which kills realtime UX."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_production_audit.py"
+  ],
+  "success_rate": {
+    "backend": "95% (20/21 pytest tests passed; only documented POST /api/feed failed due to missing route)",
+    "frontend": "~75% - all pages render and navigation works, but create-post, search and several sidebar widgets error at runtime"
+  },
+  "test_credentials": {
+    "email": "leader1@gcn-council.org",
+    "password": "GCNDemo123!",
+    "phone": "+6512345678"
+  },
+  "seed_data_creation": "Created 1 TEST_ solution (id 2aae9989-...) and 1 TEST_ feed post (id cf98cb4d-...) via API as part of CRUD validation.",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Core auth + page loads are GREEN. The most impactful bug to retest after main agent fix is POST /api/feed (UI Share button). Frontend /app/frontend/src/lib/api.js feedAPI and searchAPI objects do not match backend paths and need audit. Cookie banner 'Accept All' + 'Log in with Email' toggle still required when driving login via Playwright. User id is NOT stored in localStorage (auth is cookie+AuthContext only) - to test /profile/{userId}, read id via window.__AUTH_USER__ if exposed, or parse from /api/auth/me response.",
+  "rca of the issue": "POST /api/feed -> 405: feed.py only registers POST /feed/posts (line 73) and GET /feed (line 235). Frontend api.js line 274 calls api.post('/feed', data). Either add an alias route in backend or change the frontend path. Reproduce: login, type into the feed composer, click Share - network tab shows 405 on /api/feed."
+}

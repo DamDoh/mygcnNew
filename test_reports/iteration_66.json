@@ -1,0 +1,40 @@
+{
+  "summary": "Auth module overhaul backend verification (iteration 66). Created /app/backend/tests/test_auth_module_overhaul.py with 22 tests covering email/phone login, register, refresh, logout, /me, /session, forgot/reset/change password, 2FA setup + backup-codes, Passkey start (verified no hardcoded gcn-leaders.com), Google/Apple missing-credential 400s, country lists, and rate-limit fail-open behavior when Redis is down. 21/22 PASSED. 1 critical bug found in POST /api/auth/phone/register: duplicate key error on unique non-sparse email_1 index when email is null, AND the exception is swallowed by middleware producing 'No response returned' which causes 502/timeout. Public preview URL (https://mobile-compose-hub.preview.emergentagent.com) used so Secure cookies are accepted. Verified login response returns {user, csrf_token, access_token, refresh_token, token_type} + sets gcn_token/refresh_token/gcn_csrf_token cookies. Refresh rotates the cookie's access token. Logout returns 200. Wrong password returns 401 (no 500 even with Redis down). 2FA setup returns secret+provisioning_uri+qr_code_data. Backup-codes GET returns {remaining:int}. Passkey login/start contains NO 'gcn-leaders.com' string (deleted py_webauthn impl confirmed gone). 8 rapid wrong-password logins produced 0x429 (fail-open confirmed). country-codes returns 200+ entries.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/auth/phone/register", "issue": "Fails with 502/no-response when a user with email=null already exists. MongoDB E11000 duplicate key on email_1 index (unique but NOT sparse). Phone-only registrations write email:None, so only one such user can ever exist. Exception is not handled in the route, and BaseHTTPMiddleware swallows the resulting exception producing 'RuntimeError: No response returned.' instead of a 400/500. Reproduce: hit phone/register twice with different phones; second call hangs and returns 502 via ingress. Backend log shows: `E11000 duplicate key error collection: gcn_database.users index: email_1 dup key: { email: null }`.", "priority": "CRITICAL"}
+    ],
+    "minor": [
+      {"endpoint": "global middleware", "issue": "Unhandled exceptions in any route (e.g. DuplicateKeyError from Mongo) propagate up and cause Starlette BaseHTTPMiddleware to raise 'No response returned.' instead of converting to a JSON 500. GlobalExceptionMiddleware appears to be present but does not catch this path. Recommend wrapping db.users.insert_one in try/except DuplicateKeyError -> HTTPException(400) in register/phone/register/oauth-create-user paths."},
+      {"endpoint": "/api/auth/refresh", "issue": "Response body only contains {csrf_token, message} — the rotated access_token is set only as httpOnly cookie. For mobile/PWA token-bundle parity (per design intent in this task) consider also returning access_token in body so SPAs/mobile clients can persist it."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_auth_module_overhaul.py",
+    "/app/test_reports/pytest/pytest_auth_overhaul.xml"
+  ],
+  "action_items": [
+    "Fix unique index on users.email: drop and recreate as `unique:true, sparse:true` (or partialFilterExpression: {email: {$type: 'string'}}) so multiple phone-only users with email:null are allowed. This must be done in /app/backend/server.py or seed/index-creation script.",
+    "Catch DuplicateKeyError in POST /api/auth/register and POST /api/auth/phone/register, return HTTPException(400, 'Already registered'). Apply same pattern in OAuth account-create branches.",
+    "Audit GlobalExceptionMiddleware ordering — it should be the outermost middleware so unhandled exceptions in inner middleware/routes produce a JSON 500 instead of starlette's 'No response returned'.",
+    "Consider including access_token (and refresh_token) in /api/auth/refresh response body for parity with /login and /register bundles (mobile/PWA already get them on login)."
+  ],
+  "critical_code_review_comments": [
+    "Phone register/email register write `email: None` against a non-sparse unique index — design/index mismatch.",
+    "auth.py is 2300 lines — exceeds the recommended 700-line cap. Consider splitting into routes/auth/email.py, routes/auth/phone.py, routes/auth/oauth.py, routes/auth/passkey.py, routes/auth/twofactor.py.",
+    "/refresh returns only csrf_token+message; inconsistent with the login response contract documented in /app/memory/test_credentials.md ('Response Shape (all login endpoints)').",
+    "REACT_APP_BACKEND_URL is not exported into the pytest env, so tests that fall back to http://localhost:8001 silently drop Secure cookies. Suggest tests read from /app/frontend/.env (the new test file already does this).",
+    "Confirmed deleted: duplicate passkey block with hardcoded gcn-leaders.com (no occurrences in passkey login/start response). Confirmed: backup codes endpoint returns plain codes on verify/regenerate, and only {remaining:int} on GET. Confirmed: reset-password takes JSON body {token,new_password} and returns 400 for invalid token."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_auth_module_overhaul.py (new file)"
+  ],
+  "success_rate": {"backend": "95% (21/22)", "frontend": "skipped per request"},
+  "test_credentials": "leader1@gcn-council.org / GCNDemo123! (email) and +6512345678 / GCNDemo123! (phone). Both verified working.",
+  "seed_data_creation": "Test creates ephemeral TEST_<uuid>@example.com users via /register; phone/register attempted to create +65 9XXXXXXX users but currently fails due to the index bug.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Re-run pytest backend/tests/test_auth_module_overhaul.py after E1 fixes the email_1 index (sparse) and adds DuplicateKeyError handling in phone/register. All other auth flows pass on the public preview URL. Note: the env var REACT_APP_BACKEND_URL is NOT exported for pytest — the test file reads /app/frontend/.env directly. Redis is unavailable (redis_ok:false); rate-limit fail-open is confirmed (no 429s even after 8 rapid invalid logins).",
+  "rca of the issue": "Root cause: Users collection has a unique index on `email` without sparse/partial filter. Phone-only registration inserts a user document with email=None. After the first such insert, every subsequent phone-only registration triggers a MongoDB DuplicateKeyError (`E11000 duplicate key error ... email_1 dup key: { email: null }`). The route does not catch this exception, so it propagates into the Starlette BaseHTTPMiddleware chain, which then raises `RuntimeError: No response returned.` The ingress returns 502 after timing out waiting for a response. Reproduction: 1) curl -X POST http://localhost:8001/api/auth/phone/register -d '{\"phone\":\"91234567\",\"country_code\":\"+65\",\"password\":\"Sup3rSecure!1\",\"full_name\":\"X\"}' (succeeds first time) 2) repeat with a different phone → hangs ~30s → 502. Mitigation: (a) `await db.users.drop_index('email_1'); await db.users.create_index('email', unique=True, sparse=True)` (or partial filter `{email:{$type:'string'}}`), (b) wrap insert in try/except DuplicateKeyError → HTTPException(400)."
+}

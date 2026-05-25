@@ -1,0 +1,13 @@
+{
+  "instructions": {
+    "overview": "This file is for human translators to fill in translations.",
+    "format": "Each key maps to a translation string. Preserve the JSON structure.",
+    "important": "Do not modify the key names, only replace the translation values.",
+    "googleTranslate": "You can use Google Translate as a starting point, then refine manually."
+  },
+  "example": {
+    "common.save": "Guardar (Spanish)",
+    "common.cancel": "Cancelar",
+    "nav.home": "Inicio"
+  }
+}

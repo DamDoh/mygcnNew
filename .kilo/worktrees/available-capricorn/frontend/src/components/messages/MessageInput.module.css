@@ -1,0 +1,423 @@
+.container {
+  padding: 1rem;
+  border-top: 1px solid hsl(var(--border));
+  background: hsl(var(--surface));
+}
+
+.mediaPreviews {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.mediaPreview {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mediaPreview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.removeMedia {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: hsl(0 0% 0% / 0.6);
+  color: hsl(1 0% 100%);
+  border: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.filePreview {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: hsl(var(--surface));
+  border-radius: 8px;
+  border: 1px solid hsl(var(--border));
+  font-size: 0.85rem;
+}
+
+.fileIcon {
+  font-size: 1.2rem;
+}
+
+.fileName {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progressBar {
+  height: 4px;
+  background: hsl(var(--border));
+  border-radius: 2px;
+  margin-bottom: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: hsl(var(--primary));
+  transition: width 0.3s ease;
+}
+
+.progressText {
+  position: absolute;
+  right: 0;
+  top: -18px;
+  font-size: 0.75rem;
+  color: hsl(var(--foreground-secondary));
+}
+
+.error {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  background: hsl(var(--error) / 0.1);
+  color: hsl(var(--error));
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.error button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: hsl(var(--error));
+  line-height: 1;
+}
+
+.inputArea {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.fileInput {
+  display: none;
+}
+
+.attachBtn {
+  padding: 0.5rem;
+  background: hsl(var(--surface));
+  border: 1px solid hsl(var(--border));
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.attachBtn:hover {
+  background: hsl(var(--surface-elevated));
+}
+
+.textarea {
+  flex: 1;
+  border: 1px solid hsl(var(--border));
+  border-radius: 20px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  max-height: 150px;
+  min-height: 44px;
+  line-height: 1.4;
+  transition: border-color 0.2s;
+}
+
+.textarea:focus {
+  border-color: hsl(var(--primary));
+}
+
+.textarea:disabled {
+  background: hsl(var(--surface));
+  cursor: not-allowed;
+}
+
+.sendBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.sendBtn:hover:not(:disabled) {
+  background: hsl(var(--primary-hover));
+}
+
+.sendBtn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.sendBtn:disabled {
+  background: hsl(var(--border));
+  color: hsl(var(--foreground-muted));
+  cursor: not-allowed;
+}
+
+/* ============== ENHANCED STYLES ============== */
+
+/* Reply preview */
+.replyPreview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  background: hsl(var(--background-secondary));
+  border-left: 3px solid hsl(var(--primary));
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.replyPreviewContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.replyPreviewLabel {
+  font-size: 0.75rem;
+  color: hsl(var(--foreground-secondary));
+  font-weight: 500;
+}
+
+.replyPreviewText {
+  color: hsl(var(--foreground));
+  font-style: italic;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cancelReply {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: hsl(var(--foreground-secondary));
+  padding: 0 0.5rem;
+  line-height: 1;
+}
+
+.cancelReply:hover {
+  color: hsl(var(--error));
+}
+
+/* Edit mode */
+.editMode {
+  padding: 0.75rem;
+  background: hsl(var(--background-secondary));
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.editHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: hsl(var(--foreground-secondary));
+}
+
+.editHeader button {
+  background: none;
+  border: none;
+  color: hsl(var(--error));
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.editTextarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  font-size: 0.95rem;
+  resize: vertical;
+  font-family: inherit;
+  margin-bottom: 0.5rem;
+}
+
+.saveEditBtn {
+  padding: 0.5rem 1rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.saveEditBtn:hover:not(:disabled) {
+  background: hsl(var(--primary-hover));
+}
+
+.saveEditBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Forward dialog */
+.forwardDialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: hsl(0 0% 0% / 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.forwardDialogContent {
+  background: hsl(var(--surface));
+  padding: 1.5rem;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 4px 20px hsl(0 0% 0% / 0.15);
+}
+
+.forwardDialogContent h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1.1rem;
+}
+
+.forwardOriginal {
+  font-size: 0.9rem;
+  color: var(--text-secondary, #666);
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  background: hsl(var(--surface-elevated));
+  border-radius: 8px;
+  font-style: italic;
+}
+
+.forwardInput {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color, #ddd);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  box-sizing: border-box;
+}
+
+.forwardActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.forwardActions button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.forwardActions button:first-child {
+  background: hsl(var(--surface-elevated));
+  color: hsl(var(--foreground));
+}
+
+.forwardActions button:first-child:hover {
+  background: hsl(var(--background-tertiary));
+}
+
+.forwardSubmitBtn {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+
+.forwardSubmitBtn:hover:not(:disabled) {
+  background: hsl(var(--primary-hover)) !important;
+}
+
+.forwardSubmitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Cancel button in input area */
+.cancelBtn {
+  padding: 0.5rem 1rem;
+  background: hsl(var(--surface-elevated));
+  color: hsl(var(--foreground));
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  margin-right: 0.5rem;
+}
+
+.cancelBtn:hover {
+  background: hsl(var(--background-tertiary));
+}
+
+/* Save button in edit mode */
+.saveBtn {
+  padding: 0.5rem 1rem;
+  background: hsl(var(--success));
+  color: hsl(var(--success-foreground));
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.saveBtn:hover:not(:disabled) {
+  background: hsl(142 76% 45%);
+}
+
+.saveBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

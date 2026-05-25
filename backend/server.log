@@ -1,0 +1,112 @@
+2026-05-13 06:39:57,488 - core.realtime_manager - INFO - RealtimeManager initialized
+2026-05-13 06:39:59,427 - __main__ - INFO - All 19 modular route modules loaded successfully
+/app/backend/server.py:682: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+2026-05-13 06:39:59,804 - server - INFO - All 19 modular route modules loaded successfully
+INFO:     Started server process [10587]
+INFO:     Waiting for application startup.
+2026-05-13 06:39:59,805 - server - INFO - Starting GCN API server...
+2026-05-13 06:39:59,807 - core.cache - INFO - Redis unavailable (ConnectionError). Running without distributed cache.
+2026-05-13 06:39:59,807 - server - INFO - Redis cache initialized
+2026-05-13 06:39:59,807 - core.distributed_websocket - INFO - Distributed WebSocket manager started in local mode (no Redis)
+2026-05-13 06:39:59,807 - core.indexes - INFO - Creating MongoDB indexes...
+2026-05-13 06:39:59,813 - core.indexes - INFO -   - users indexes created
+2026-05-13 06:39:59,816 - core.indexes - INFO -   - connections indexes created
+2026-05-13 06:39:59,817 - core.indexes - INFO -   - feed_posts indexes created
+2026-05-13 06:39:59,820 - core.indexes - INFO -   - solutions indexes created
+2026-05-13 06:39:59,821 - core.indexes - INFO -   - events indexes created
+2026-05-13 06:39:59,822 - core.indexes - INFO -   - event_cohost_audit indexes created
+2026-05-13 06:39:59,824 - core.indexes - INFO -   - event_cohost_invites indexes created
+2026-05-13 06:39:59,826 - core.indexes - INFO -   - war_rooms indexes created
+2026-05-13 06:39:59,828 - core.indexes - INFO -   - vr_rooms indexes created
+2026-05-13 06:39:59,830 - core.indexes - INFO -   - vr_room_messages indexes created
+2026-05-13 06:39:59,832 - core.indexes - INFO -   - messages indexes created
+2026-05-13 06:39:59,834 - core.indexes - INFO -   - crisis_flags indexes created
+2026-05-13 06:39:59,835 - core.indexes - INFO -   - crisis_resources indexes created
+2026-05-13 06:39:59,836 - core.indexes - INFO -   - crisis_audit_logs indexes created
+2026-05-13 06:39:59,837 - core.indexes - INFO -   - crisis_playbooks indexes created
+2026-05-13 06:39:59,838 - core.indexes - INFO -   - pulse_briefings indexes created
+2026-05-13 06:39:59,840 - core.indexes - INFO -   - pulse_conversations indexes created
+2026-05-13 06:39:59,840 - core.indexes - INFO -   - pulse_memory indexes created
+2026-05-13 06:39:59,841 - core.indexes - INFO -   - pulse_action_log indexes created
+2026-05-13 06:39:59,842 - core.indexes - INFO -   - pulse_quota indexes created
+2026-05-13 06:39:59,843 - core.indexes - INFO -   - notifications indexes created
+2026-05-13 06:39:59,844 - core.indexes - INFO -   - reports indexes created
+2026-05-13 06:39:59,844 - core.indexes - INFO -   - impact_receipts indexes created
+2026-05-13 06:39:59,845 - core.indexes - INFO -   - email_logs indexes created
+2026-05-13 06:39:59,846 - core.indexes - INFO -   - sessions indexes created
+2026-05-13 06:39:59,846 - core.indexes - INFO -   - phone_otps indexes created
+2026-05-13 06:39:59,847 - core.indexes - INFO -   - api_configs indexes created
+2026-05-13 06:39:59,848 - core.indexes - INFO -   - compliance_documents indexes created
+2026-05-13 06:39:59,849 - core.indexes - INFO -   - user_consents indexes created
+2026-05-13 06:39:59,849 - core.indexes - INFO -   - footer_links indexes created
+2026-05-13 06:39:59,850 - core.indexes - INFO -   - compliance_badges indexes created
+2026-05-13 06:39:59,850 - core.indexes - INFO -   - compliance_exports indexes created
+2026-05-13 06:39:59,851 - core.indexes - INFO -   - password_resets indexes created
+2026-05-13 06:39:59,851 - core.indexes - INFO -   - passkey_challenges indexes created
+2026-05-13 06:39:59,852 - core.indexes - INFO -   - passkeys indexes created
+2026-05-13 06:39:59,853 - core.indexes - INFO -   - token_blacklist indexes created
+2026-05-13 06:39:59,853 - core.indexes - INFO -   - security_events indexes created
+2026-05-13 06:39:59,854 - core.indexes - INFO -   - payouts indexes created
+2026-05-13 06:39:59,855 - core.indexes - INFO -   - refunds indexes created
+2026-05-13 06:39:59,856 - core.indexes - INFO -   - war_rooms_milestones indexes created
+2026-05-13 06:39:59,857 - core.indexes - INFO -   - privacy_settings indexes created
+2026-05-13 06:39:59,857 - core.indexes - INFO -   - push_subscriptions indexes created
+2026-05-13 06:39:59,858 - core.indexes - INFO -   - data_export_requests indexes created
+2026-05-13 06:39:59,859 - core.indexes - INFO -   - data_deletion_requests indexes created
+2026-05-13 06:39:59,860 - core.indexes - INFO -   - compliance_audit_logs indexes created
+2026-05-13 06:39:59,861 - core.indexes - INFO -   - tickets indexes created
+2026-05-13 06:39:59,862 - core.indexes - INFO -   - public_keys indexes created
+2026-05-13 06:39:59,862 - core.indexes - INFO -   - notification_preferences indexes created
+2026-05-13 06:39:59,864 - core.indexes - INFO -   - digest_items indexes created
+2026-05-13 06:39:59,864 - core.indexes - INFO -   - admin_roles indexes created
+2026-05-13 06:39:59,866 - core.indexes - INFO -   - admin_accounts indexes created
+2026-05-13 06:39:59,867 - core.indexes - INFO -   - admin_activity_log indexes created
+2026-05-13 06:39:59,868 - core.indexes - INFO -   - admin_sessions indexes created
+2026-05-13 06:39:59,870 - core.indexes - INFO -   - messages enhanced indexes created
+2026-05-13 06:39:59,871 - core.indexes - INFO -   - group_invite_links indexes created
+2026-05-13 06:39:59,873 - core.indexes - INFO -   - conversation_settings indexes created
+2026-05-13 06:39:59,874 - core.indexes - INFO -   - message_drafts indexes created
+2026-05-13 06:39:59,875 - core.indexes - INFO -   - typing_indicators indexes created
+2026-05-13 06:39:59,875 - core.indexes - INFO - All MongoDB indexes created successfully!
+2026-05-13 06:39:59,875 - server - INFO - MongoDB indexes verified
+2026-05-13 06:39:59,884 - server - INFO - RBAC system initialized with default roles
+2026-05-13 06:39:59,884 - core.tracing - INFO - OpenTelemetry tracing disabled
+2026-05-13 06:39:59,884 - server - INFO - OpenTelemetry tracing initialized
+2026-05-13 06:39:59,885 - core.feature_flags - INFO - Feature flags initialized: {'ai_assistant': True, 'passkeys': False, 'vr_rooms': True, 'council_rooms_ai': True, 'push_notifications': True, 'real_time_feed': True, 'gamification': True, 'compliance_gdpr': True, 'advanced_search': True, 'offline_sync': False, 'beta_features': False}
+2026-05-13 06:39:59,885 - server - INFO - Feature flags initialized
+2026-05-13 06:39:59,885 - server - INFO - Audit logging initialized
+2026-05-13 06:39:59,885 - core.reminder_scheduler - INFO - Reminder scheduler background task created
+2026-05-13 06:39:59,885 - server - INFO - Event reminder scheduler started
+2026-05-13 06:39:59,886 - core.impact_report_scheduler - INFO - Impact report scheduler background task created
+2026-05-13 06:39:59,886 - server - INFO - Impact report scheduler started
+2026-05-13 06:39:59,886 - core.data_export_processor - INFO - Data export processor background task created
+2026-05-13 06:39:59,886 - server - INFO - GDPR data export processor started
+2026-05-13 06:39:59,886 - core.data_deletion_processor - INFO - Data deletion processor background task created
+2026-05-13 06:39:59,886 - server - INFO - GDPR data deletion processor started
+2026-05-13 06:39:59,886 - server - INFO - Intelligent push scheduler initialized
+2026-05-13 06:39:59,886 - server - INFO - Enhanced notification triggers initialized
+2026-05-13 06:39:59,886 - core.digest_notification_service - INFO - Digest scheduler background task created
+2026-05-13 06:39:59,886 - server - INFO - Digest notification service initialized
+2026-05-13 06:39:59,886 - server - INFO - Scheduled push broadcast loop started
+2026-05-13 06:39:59,886 - server - INFO - GCN API server started successfully!
+2026-05-13 06:39:59,886 - core.reminder_scheduler - INFO - Event reminder scheduler started
+2026-05-13 06:39:59,887 - core.impact_report_scheduler - INFO - Impact report scheduler started
+2026-05-13 06:39:59,887 - core.data_export_processor - INFO - Data export processor started
+2026-05-13 06:39:59,887 - core.data_deletion_processor - INFO - Data deletion processor started
+2026-05-13 06:39:59,888 - core.digest_notification_service - INFO - Digest scheduler started
+2026-05-13 06:39:59,888 - routes.push_schedule - INFO - Scheduled push background loop started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-05-13 06:41:57,312 - server - INFO - Shutting down GCN API server...
+2026-05-13 06:41:57,313 - routes.push_schedule - INFO - Scheduled push background loop stopped
+2026-05-13 06:41:57,316 - server - INFO - GCN API server shut down complete
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10587]

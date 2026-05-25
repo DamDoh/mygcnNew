@@ -1,0 +1,53 @@
+{
+  "worktrees": {
+    "wt-1777802695147-1": {
+      "branch": "tidal-verbena",
+      "path": "/app/.kilo/worktrees/tidal-verbena",
+      "parentBranch": "main",
+      "createdAt": "2026-05-03T10:04:55.147Z"
+    },
+    "wt-1778035882642-1": {
+      "branch": "available-capricorn",
+      "path": "/app/.kilo/worktrees/available-capricorn",
+      "parentBranch": "main",
+      "createdAt": "2026-05-06T02:51:22.642Z"
+    },
+    "wt-1778474606377-1": {
+      "branch": "almond-receipt",
+      "path": "/app/.kilo/worktrees/almond-receipt",
+      "parentBranch": "main",
+      "createdAt": "2026-05-11T04:43:26.377Z"
+    },
+    "wt-1779092133350-1": {
+      "branch": "polite-loaf",
+      "path": "/app/.kilo/worktrees/polite-loaf",
+      "parentBranch": "udom",
+      "createdAt": "2026-05-18T08:15:33.350Z"
+    }
+  },
+  "sessions": {
+    "ses_212b3adddffecxOL691sxI09KV": {
+      "worktreeId": "wt-1777802695147-1",
+      "createdAt": "2026-05-03T10:04:56.004Z"
+    },
+    "ses_1eaa7139bffeZIDdRjCvv0IJeB": {
+      "worktreeId": "wt-1778474606377-1",
+      "createdAt": "2026-05-11T04:43:31.457Z"
+    },
+    "ses_1c5d85a6dffey7Fal6hbjtBdov": {
+      "worktreeId": "wt-1779092133350-1",
+      "createdAt": "2026-05-18T08:15:38.603Z"
+    }
+  },
+  "tabOrder": {
+    "local": [
+      "pending:1"
+    ]
+  },
+  "worktreeOrder": [
+    "wt-1777802695147-1",
+    "wt-1778035882642-1",
+    "wt-1778474606377-1",
+    "wt-1779092133350-1"
+  ]
+}

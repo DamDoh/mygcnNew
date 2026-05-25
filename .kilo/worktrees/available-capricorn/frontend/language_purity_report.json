@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-04-10T04:40:59.347Z",
+  "sourceFile": "/app/frontend/src/locales/en.json",
+  "totalLanguages": 33,
+  "summary": {
+    "totalIssues": 0,
+    "averagePurity": 100
+  },
+  "languages": [
+    {
+      "langCode": "km",
+      "langName": "Khmer",
+      "nativeName": "ខ្មែរ",
+      "script": "Khmer",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "ar",
+      "langName": "Arabic",
+      "nativeName": "العربية",
+      "script": "Arabic",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "he",
+      "langName": "Hebrew",
+      "nativeName": "עברית",
+      "script": "Hebrew",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "th",
+      "langName": "Thai",
+      "nativeName": "ไทย",
+      "script": "Thai",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "zh",
+      "langName": "Chinese",
+      "nativeName": "中文",
+      "script": "Chinese",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "ko",
+      "langName": "Korean",
+      "nativeName": "한국어",
+      "script": "Hangul",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "hi",
+      "langName": "Hindi",
+      "nativeName": "हिन्दी",
+      "script": "Devanagari",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "ru",
+      "langName": "Russian",
+      "nativeName": "Русский",
+      "script": "Cyrillic",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "uk",
+      "langName": "Ukrainian",
+      "nativeName": "Українська",
+      "script": "Cyrillic",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "bg",
+      "langName": "Bulgarian",
+      "nativeName": "Български",
+      "script": "Cyrillic",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "kk",
+      "langName": "Kazakh",
+      "nativeName": "Қазақша",
+      "script": "Cyrillic",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "ky",
+      "langName": "Kyrgyz",
+      "nativeName": "Кыргызча",
+      "script": "Cyrillic",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "mn",
+      "langName": "Mongolian",
+      "nativeName": "Монгол",
+      "script": "Cyrillic",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "tg",
+      "langName": "Tajik",
+      "nativeName": "Тоҷикӣ",
+      "script": "Cyrillic",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "uz",
+      "langName": "Uzbek",
+      "nativeName": "Узбекча",
+      "script": "Cyrillic",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "fr",
+      "langName": "French",
+      "nativeName": "Français",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "es",
+      "langName": "Spanish",
+      "nativeName": "Español",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "de",
+      "langName": "German",
+      "nativeName": "Deutsch",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "pt",
+      "langName": "Portuguese",
+      "nativeName": "Português",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "pl",
+      "langName": "Polish",
+      "nativeName": "Polski",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "ro",
+      "langName": "Romanian",
+      "nativeName": "Română",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "cs",
+      "langName": "Czech",
+      "nativeName": "Čeština",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "hu",
+      "langName": "Hungarian",
+      "nativeName": "Magyar",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "sw",
+      "langName": "Swahili",
+      "nativeName": "Kiswahili",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "ha",
+      "langName": "Hausa",
+      "nativeName": "Hausa",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "yo",
+      "langName": "Yoruba",
+      "nativeName": "Yorùbá",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "zu",
+      "langName": "Zulu",
+      "nativeName": "Zulu",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "fil",
+      "langName": "Filipino",
+      "nativeName": "Filipino",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "ms",
+      "langName": "Malay",
+      "nativeName": "Bahasa Melayu",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "ne",
+      "langName": "Nepali",
+      "nativeName": "नेपाली",
+      "script": "Devanagari",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "vi",
+      "langName": "Vietnamese",
+      "nativeName": "Tiếng Việt",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "tr",
+      "langName": "Turkish",
+      "nativeName": "Türkçe",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    },
+    {
+      "langCode": "tk",
+      "langName": "Turkmen",
+      "nativeName": "Türkmençe",
+      "script": "Latin",
+      "totalKeys": 1875,
+      "issuesFound": 0,
+      "issues": [],
+      "statistics": {
+        "pure": 1875,
+        "mixed": 0,
+        "purityPercent": 100
+      }
+    }
+  ]
+}

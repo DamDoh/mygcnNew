@@ -1,0 +1,3134 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+@import url('https://unpkg.com/leaflet@1.9.4/dist/leaflet.css');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   DARK MODE CSS CUSTOM PROPERTIES
+   ======================================== */
+
+:root {
+  /* Light theme - WCAG 2.1 AA compliant */
+  /* Background colors - 60 9% 98% = #F5F5F3 */
+  --background: 0 0% 100%;
+  --background-primary: 0 0% 100%;
+  --background-secondary: 220 13% 96%;
+  --background-tertiary: 220 13% 91%;
+  
+  /* Surface colors */
+  --surface: 0 0% 100%;
+  --surface-elevated: 0 0% 100%;
+  --surface-overlay: 0 0% 98%;
+  
+  /* Foreground/text colors - ensuring 4.5:1 contrast ratio minimum */
+  --foreground: 222 47% 11%;
+  --foreground-primary: 222 47% 11%;
+  --foreground-secondary: 220 9% 46%;
+  --foreground-tertiary: 220 9% 35%;
+  --foreground-muted: 215 20% 65%;
+  
+  /* Primary brand colors */
+  --primary: 217 70% 21%;
+  --primary-foreground: 0 0% 98%;
+  --primary-hover: 217 70% 18%;
+  --primary-active: 217 70% 15%;
+  
+   /* Accent colors */
+   --accent: 45 93% 52%;
+   --accent-foreground: 222 47% 11%;
+   --accent-hover: 45 93% 47%;
+   --accent-muted: 45 93% 92%;
+  --accent-hover: 45 93% 47%;
+  --accent-muted: 45 93% 92%;
+  
+  /* Gold accent (GCN brand) */
+  --gold: 45 93% 52%;
+  --gold-light: 45 93% 92%;
+  --gold-dark: 45 93% 47%;
+  --gold-foreground: 222 47% 11%;
+  
+  /* Semantic colors */
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+  --warning: 45 93% 52%;
+  --warning-foreground: 222 47% 11%;
+  --error: 0 84% 60%;
+  --error-foreground: 0 0% 100%;
+  --info: 199 89% 48%;
+  --info-foreground: 0 0% 100%;
+  
+  /* Border colors */
+  --border: 220 13% 91%;
+  --border-strong: 220 13% 86%;
+  --border-subtle: 220 13% 96%;
+  
+  /* Input colors */
+  --input: 220 13% 91%;
+  --input-hover: 220 13% 86%;
+  --input-focus: 217 70% 21%;
+  
+  /* Ring colors */
+  --ring: 217 70% 21%;
+  --ring-muted: 217 70% 90%;
+  
+  /* Focus ring */
+  --focus-ring: 217 70% 21%;
+  
+  /* Shadow colors */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  
+  /* Overlay */
+  --overlay: 0 0% 0%;
+  --overlay-opacity: 0;
+  
+  /* GCN specific colors */
+  --gcn-bg-base: #F9F9F8;
+  --gcn-bg-surface: #FFFFFF;
+  --gcn-text-primary: #0A0F1C;
+  --gcn-text-secondary: #4B5563;
+  --gcn-brand-primary: #0F2C59;
+  --gcn-gold-accent: #D4AF37;
+  --gcn-alert-pulse: #C92A2A;
+  
+  /* Sector colors */
+  --sector-arts: #6B4C9A;
+  --sector-business: #2A4B7C;
+  --sector-church: #B8860B;
+  --sector-doctors: #2E8B57;
+  --sector-education: #B05B3B;
+  --sector-family: #9F5F80;
+  --sector-government: #4A5568;
+  
+  /* Scrollbar */
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #d1d5db;
+  --scrollbar-thumb-hover: #9ca3af;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  
+  /* Link colors */
+  --link: var(--primary);
+  --link-hover: var(--primary-hover);
+  
+  /* Code */
+  --code-bg: 220 13% 91%;
+  --code-foreground: 217 70% 21%;
+  
+  /* Chart colors */
+  --chart-1: 262 48% 44%;
+  --chart-2: 213 41% 32%;
+  --chart-3: 43 75% 38%;
+  --chart-4: 146 50% 36%;
+  --chart-5: 18 59% 46%;
+  
+  /* Popover colors - for select/dropdown backgrounds */
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  
+  /* Muted colors */
+  --muted: 220 13% 96%;
+  --muted-foreground: 220 9% 46%;
+  
+   /* Accent colors for hover states */
+   --accent-hover: 220 13% 96%;
+   --accent-foreground: 222 47% 11%;
+  
+  /* Card colors */
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+}
+
+/* ========================================
+   DARK MODE UTILITY LAYER
+   ======================================== */
+
+/* Global background for dark mode pages - only if no explicit bg class */
+.dark .min-h-screen:not([class*="bg-"]) {
+  background: hsl(var(--background));
+}
+
+/* Dark mode card backgrounds */
+.dark .bg-white {
+  background: hsl(var(--card));
+}
+
+/* Dark mode text colors - maps hardcoded slate to theme variables */
+.dark .text-slate-900,
+.dark .text-slate-800 {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark .text-slate-700 {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+
+.dark .text-slate-600 {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: hsl(var(--foreground-tertiary)) !important;
+}
+
+
+/* Dark mode border colors */
+.dark .border-slate-200,
+.dark .border-slate-100 {
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Dark mode backgrounds - light slates */
+.dark .bg-slate-50 {
+  background: hsl(var(--muted)) !important;
+}
+
+.dark .bg-slate-100 {
+  background: hsl(var(--background-secondary)) !important;
+}
+
+.dark .bg-slate-200 {
+  background: hsl(var(--background-tertiary)) !important;
+}
+
+/* Dark mode ring/border colors */
+.dark .ring-slate-200 {
+  --tw-ring-color: hsl(var(--ring));
+}
+
+/* Gradient backgrounds - Profile Completeness and similar amber gradients */
+.dark .from-amber-50.to-amber-100\/50 {
+  --tw-gradient-from: hsl(25 95% 30% / 0.3) !important;
+  --tw-gradient-to: hsl(25 95% 30% / 0.15) !important;
+}
+
+/* Pulse alert gradients */
+.dark .from-red-600.to-orange-600 {
+  --tw-gradient-from: hsl(0 84% 60% / 1) !important;
+  --tw-gradient-to: hsl(24 94% 54% / 1) !important;
+}
+.dark .from-purple-600.to-indigo-600 {
+  --tw-gradient-from: hsl(262 83% 58% / 1) !important;
+  --tw-gradient-to: hsl(238 84% 67% / 1) !important;
+}
+
+/* Event type gradients */
+.dark .from-red-900\/50.to-red-600 {
+  --tw-gradient-from: hsl(0 72% 40% / 0.5) !important;
+  --tw-gradient-to: hsl(0 84% 60% / 1) !important;
+}
+.dark .from-amber-900\/50.to-amber-600 {
+  --tw-gradient-from: hsl(25 95% 25% / 0.5) !important;
+  --tw-gradient-to: hsl(25 95% 54% / 1) !important;
+}
+.dark .from-purple-900\/50.to-purple-600 {
+  --tw-gradient-from: hsl(262 66% 25% / 0.5) !important;
+  --tw-gradient-to: hsl(262 83% 58% / 1) !important;
+}
+
+/* Amber to yellow gradients (Impact certificates, etc.) */
+.dark .from-amber-500.to-yellow-600 {
+  --tw-gradient-from: hsl(25 95% 52% / 1) !important;
+  --tw-gradient-to: hsl(42 96% 65% / 1) !important;
+}
+
+/* White backgrounds - comprehensive card/modal overrides */
+.dark .bg-white,
+.dark .bg-white\/10,
+.dark .bg-white\/20,
+.dark .bg-white\/30,
+.dark .bg-white\/40,
+.dark .bg-white\/50,
+.dark .bg-white\/60,
+.dark .bg-white\/70,
+.dark .bg-white\/80,
+.dark .bg-white\/90 {
+  background-color: hsl(var(--card)) !important;
+  background-image: none !important;
+}
+.dark .bg-white\/5 {
+  background-color: hsl(var(--card) / 0.05) !important;
+}
+.dark .bg-white\/10 {
+  background-color: hsl(var(--card) / 0.1) !important;
+}
+.dark .bg-white\/20 {
+  background-color: hsl(var(--card) / 0.2) !important;
+}
+.dark .bg-white\/30 {
+  background-color: hsl(var(--card) / 0.3) !important;
+}
+.dark .bg-white\/40 {
+  background-color: hsl(var(--card) / 0.4) !important;
+}
+.dark .bg-white\/50 {
+  background-color: hsl(var(--card) / 0.5) !important;
+}
+.dark .bg-white\/60 {
+  background-color: hsl(var(--card) / 0.6) !important;
+}
+.dark .bg-white\/70 {
+  background-color: hsl(var(--card) / 0.7) !important;
+}
+.dark .bg-white\/80 {
+  background-color: hsl(var(--card) / 0.8) !important;
+}
+.dark .bg-white\/90 {
+  background-color: hsl(var(--card) / 0.9) !important;
+}
+
+/* White text on dark backgrounds - ensure proper contrast */
+.dark .text-white {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .text-white\/70 {
+  color: hsl(var(--foreground) / 0.7) !important;
+}
+.dark .text-white\/80 {
+  color: hsl(var(--foreground) / 0.8) !important;
+}
+.dark .text-white\/90 {
+  color: hsl(var(--foreground) / 0.9) !important;
+}
+.dark .text-white\/30 {
+  color: hsl(var(--foreground) / 0.3) !important;
+}
+.dark .text-white\/20 {
+  color: hsl(var(--foreground) / 0.2) !important;
+}
+.dark .text-white\/10 {
+  color: hsl(var(--foreground) / 0.1) !important;
+}
+.dark .text-white\/5 {
+  color: hsl(var(--foreground) / 0.05) !important;
+}
+
+/* White borders */
+.dark .border-white,
+.dark .border-white\/10,
+.dark .border-white\/20,
+.dark .border-white\/30,
+.dark .border-white\/40,
+.dark .border-white\/50,
+.dark .border-white\/60,
+.dark .border-white\/70,
+.dark .border-white\/80,
+.dark .border-white\/90 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .border-white\/5 {
+  border-color: hsl(var(--border) / 0.05) !important;
+}
+.dark .border-white\/10 {
+  border-color: hsl(var(--border) / 0.1) !important;
+}
+.dark .border-white\/20 {
+  border-color: hsl(var(--border) / 0.2) !important;
+}
+.dark .border-white\/30 {
+  border-color: hsl(var(--border) / 0.3) !important;
+}
+.dark .border-white\/40 {
+  border-color: hsl(var(--border) / 0.4) !important;
+}
+.dark .border-white\/50 {
+  border-color: hsl(var(--border) / 0.5) !important;
+}
+.dark .border-white\/60 {
+  border-color: hsl(var(--border) / 0.6) !important;
+}
+.dark .border-white\/70 {
+  border-color: hsl(var(--border) / 0.7) !important;
+}
+.dark .border-white\/80 {
+  border-color: hsl(var(--border) / 0.8) !important;
+}
+.dark .border-white\/90 {
+  border-color: hsl(var(--border) / 0.9) !important;
+}
+
+/* White ring/focus outlines */
+.dark .focus-visible\:ring-white\/20:focus-visible {
+  --tw-ring-color: hsl(var(--foreground) / 0.2) !important;
+}
+.dark .focus-visible\:ring-white\/30:focus-visible {
+  --tw-ring-color: hsl(var(--foreground) / 0.3) !important;
+}
+.dark .focus-visible\:ring-white\/50:focus-visible {
+  --tw-ring-color: hsl(var(--foreground) / 0.5) !important;
+}
+
+/* Slate-50 to slate-200 light backgrounds */
+.dark .bg-slate-50,
+.dark .bg-slate-100,
+.dark .bg-slate-200 {
+  background-color: hsl(var(--muted)) !important;
+}
+.dark .bg-slate-50\/70,
+.dark .bg-slate-100\/70 {
+  background-color: hsl(var(--muted) / 0.7) !important;
+}
+
+/* Text colors - slate-900, slate-800, etc. */
+.dark .text-slate-900,
+.dark .text-slate-800,
+.dark .text-slate-700,
+.dark .text-slate-600 {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .text-slate-500 {
+  color: hsl(var(--foreground-muted)) !important;
+}
+.dark .text-slate-400 {
+  color: hsl(var(--foreground-tertiary)) !important;
+}
+.dark .text-slate-300 {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .text-slate-200 {
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+/* Green color variants (success states, etc.) */
+.dark .bg-green-50 { background-color: hsl(142 76% 15% / 0.3) !important; }
+.dark .bg-green-100 { background-color: hsl(142 76% 15% / 0.4) !important; }
+.dark .bg-green-200 { background-color: hsl(142 76% 15% / 0.5) !important; }
+.dark .bg-green-300 { background-color: hsl(142 76% 20% / 0.6) !important; }
+.dark .bg-green-400 { background-color: hsl(142 76% 30% / 0.7) !important; }
+.dark .bg-green-500 { background-color: hsl(142 76% 40% / 0.8) !important; }
+.dark .text-green-600 { color: hsl(142 76% 50%) !important; }
+.dark .text-green-700 { color: hsl(142 76% 45%) !important; }
+.dark .text-green-800 { color: hsl(142 76% 40%) !important; }
+.dark .border-green-200 { border-color: hsl(142 76% 30% / 0.5) !important; }
+.dark .border-green-300 { border-color: hsl(142 76% 35% / 0.6) !important; }
+
+/* Red/rose color variants (error, crisis, etc.) */
+.dark .bg-red-50 { background-color: hsl(0 91% 15% / 0.3) !important; }
+.dark .bg-red-100 { background-color: hsl(0 91% 15% / 0.4) !important; }
+.dark .bg-red-200 { background-color: hsl(0 91% 20% / 0.5) !important; }
+.dark .bg-red-300 { background-color: hsl(0 91% 25% / 0.6) !important; }
+.dark .bg-red-400 { background-color: hsl(0 91% 30% / 0.7) !important; }
+.dark .bg-red-500 { background-color: hsl(0 91% 40% / 0.8) !important; }
+.dark .bg-red-600 { background-color: hsl(0 91% 50% / 0.9) !important; }
+.dark .text-red-600 { color: hsl(0 91% 60%) !important; }
+.dark .text-red-700 { color: hsl(0 91% 55%) !important; }
+.dark .border-red-200 { border-color: hsl(0 91% 30% / 0.5) !important; }
+.dark .border-red-300 { border-color: hsl(0 91% 35% / 0.6) !important; }
+
+/* Blue color variants */
+.dark .bg-blue-50 { background-color: hsl(217 70% 15% / 0.3) !important; }
+.dark .bg-blue-100 { background-color: hsl(217 70% 15% / 0.4) !important; }
+.dark .bg-blue-200 { background-color: hsl(217 70% 20% / 0.5) !important; }
+.dark .bg-blue-600 { background-color: hsl(217 70% 40% / 0.8) !important; }
+.dark .text-blue-600 { color: hsl(217 70% 50%) !important; }
+.dark .border-blue-200 { border-color: hsl(217 70% 30% / 0.5) !important; }
+.dark .border-blue-300 { border-color: hsl(217 70% 35% / 0.6) !important; }
+
+/* Amber/Yellow variants */
+.dark .bg-amber-50 { background-color: hsl(25 95% 15% / 0.3) !important; }
+.dark .bg-amber-100 { background-color: hsl(25 95% 15% / 0.4) !important; }
+.dark .bg-amber-200 { background-color: hsl(25 95% 20% / 0.5) !important; }
+.dark .bg-amber-300 { background-color: hsl(25 95% 25% / 0.6) !important; }
+.dark .bg-amber-400 { background-color: hsl(25 95% 35% / 0.7) !important; }
+.dark .bg-amber-500 { background-color: hsl(25 95% 45% / 0.8) !important; }
+.dark .text-amber-400 { color: hsl(25 95% 60%) !important; }
+.dark .text-amber-500 { color: hsl(25 95% 52%) !important; }
+.dark .text-amber-600 { color: hsl(25 95% 48%) !important; }
+.dark .border-amber-200 { border-color: hsl(25 95% 30% / 0.5) !important; }
+.dark .border-amber-300 { border-color: hsl(25 95% 35% / 0.6) !important; }
+.dark .border-amber-500 { border-color: hsl(25 95% 45% / 0.7) !important; }
+
+/* Purple/Indigo variants */
+.dark .bg-purple-50 { background-color: hsl(262 66% 15% / 0.3) !important; }
+.dark .bg-purple-100 { background-color: hsl(262 66% 15% / 0.4) !important; }
+.dark .bg-purple-200 { background-color: hsl(262 66% 20% / 0.5) !important; }
+.dark .bg-purple-600 { background-color: hsl(262 66% 40% / 0.8) !important; }
+.dark .text-purple-600 { color: hsl(262 66% 58%) !important; }
+.dark .border-purple-200 { border-color: hsl(262 66% 30% / 0.5) !important; }
+.dark .border-purple-300 { border-color: hsl(262 66% 35% / 0.6) !important; }
+
+/* Emerald/Teal variants */
+.dark .bg-emerald-50 { background-color: hsl(142 76% 15% / 0.3) !important; }
+.dark .text-emerald-500 { color: hsl(142 76% 50%) !important; }
+
+/* Cyan variants */
+.dark .bg-cyan-50 { background-color: hsl(185 86% 20% / 0.3) !important; }
+.dark .text-cyan-500 { color: hsl(185 86% 45%) !important; }
+
+/* Orange variants */
+.dark .bg-orange-50 { background-color: hsl(24 94% 20% / 0.3) !important; }
+.dark .text-orange-600 { color: hsl(24 94% 54%) !important; }
+
+/* Pink variants */
+.dark .bg-pink-50 { background-color: hsl(330 81% 20% / 0.3) !important; }
+.dark .text-pink-500 { color: hsl(330 81% 55%) !important; }
+
+/* Rose variants */
+.dark .bg-rose-50 { background-color: hsl(0 91% 15% / 0.3) !important; }
+.dark .text-rose-500 { color: hsl(0 91% 60%) !important; }
+
+/* Indigo variants */
+.dark .bg-indigo-50 { background-color: hsl(238 84% 20% / 0.3) !important; }
+.dark .text-indigo-500 { color: hsl(238 84% 67%) !important; }
+
+/* Sky variants */
+.dark .bg-sky-50 { background-color: hsl(185 86% 20% / 0.3) !important; }
+.dark .text-sky-500 { color: hsl(185 86% 45%) !important; }
+
+/* Blue-200 variant (PWA install prompt, etc.) */
+/* Removed direct override of .text-blue-200 to avoid Tailwind circular dep
+   when @apply text-blue-200 is used elsewhere. Use Tailwind's built-in
+   text-blue-200 utility directly instead. */
+
+/* ========================================
+   BRAND-SPECIFIC COLOR OVERRIDES
+   ======================================== */
+
+/* GCN Gold accent - #D4AF37 and derivatives */
+.dark .text-\[#D4AF37\] {
+  color: hsl(var(--gold)) !important;
+}
+.dark .bg-\[#D4AF37\] {
+  background-color: hsl(var(--gold)) !important;
+}
+.dark .bg-\[#c9a430\] {
+  background-color: hsl(var(--gold-dark)) !important;
+}
+.dark .border-\[#D4AF37\] {
+  border-color: hsl(var(--gold)) !important;
+}
+.dark .from-\[#D4AF37\] {
+  --tw-gradient-from: hsl(var(--gold)) !important;
+}
+.dark .to-\[#D4AF37\] {
+  --tw-gradient-to: hsl(var(--gold)) !important;
+}
+
+/* GCN Primary Blue - #0F2C59, #1a4480 and derivatives */
+.dark .bg-\[#0F2C59\] {
+  background-color: hsl(var(--primary)) !important;
+}
+.dark .bg-\[#1a4480\] {
+  background-color: hsl(var(--primary)) !important;
+}
+.dark .text-\[#0F2C59\] {
+  color: hsl(var(--primary)) !important;
+}
+.dark .text-\[#1a4480\] {
+  color: hsl(var(--primary)) !important;
+}
+.dark .from-\[#0F2C59\] {
+  --tw-gradient-from: hsl(var(--primary)) !important;
+}
+.dark .from-\[#1a4480\] {
+  --tw-gradient-from: hsl(var(--primary)) !important;
+}
+.dark .to-\[#0F2C59\] {
+  --tw-gradient-to: hsl(var(--primary)) !important;
+}
+.dark .to-\[#1a4480\] {
+  --tw-gradient-to: hsl(var(--primary)) !important;
+}
+
+/* LinkedIn Blue - #0077B5 */
+.dark .text-\[#0077B5\] {
+  color: hsl(197 71% 45%) !important;
+}
+.dark .hover\:text-\[#0077B5\]:hover {
+  color: hsl(197 71% 45%) !important;
+}
+
+/* Facebook Blue - #1877F2 */
+.dark .text-\[#1877F2\] {
+  color: hsl(217 70% 50%) !important;
+}
+
+/* Emerald Green - #10b981, #22c55e */
+.dark .bg-\[#10b981\] {
+  background-color: hsl(142 76% 40%) !important;
+}
+.dark .bg-\[#22c55e\] {
+  background-color: hsl(142 76% 50%) !important;
+}
+.dark .text-\[#10b981\] {
+  color: hsl(142 76% 40%) !important;
+}
+.dark .text-\[#22c55e\] {
+  color: hsl(142 76% 50%) !important;
+}
+
+/* Default sector/fallback colors */
+.dark .bg-\[#64748b\] {
+  background-color: hsl(var(--muted)) !important;
+}
+.dark .text-\[#64748b\] {
+  color: hsl(var(--foreground-muted)) !important;
+}
+.dark .bg-\[#6B7280\] {
+  background-color: hsl(var(--muted)) !important;
+}
+.dark .text-\[#6B7280\] {
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+/* SearchPage embedded CSS dark mode overrides */
+.dark .search-input-wrapper {
+  background: hsl(var(--muted)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+.dark .search-input-wrapper:focus-within {
+  border-color: hsl(var(--primary)) !important;
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1) !important;
+}
+.dark .search-input-icon {
+  color: hsl(var(--foreground-muted)) !important;
+}
+.dark .search-clear-btn {
+  color: hsl(var(--foreground-muted)) !important;
+}
+.dark .search-clear-btn:hover {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .search-category-label {
+  color: hsl(var(--foreground-muted)) !important;
+  font-size: 11px !important;
+}
+.dark .search-category-badge {
+  background: hsl(var(--muted)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 16px !important;
+  font-size: 12px !important;
+  color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .search-category-badge:hover {
+  background: hsl(var(--accent) / 0.1) !important;
+  color: hsl(var(--accent)) !important;
+  border-color: hsl(var(--accent)) !important;
+}
+.dark .search-facet-item {
+  padding: 6px 12px !important;
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .search-facet-item:hover {
+  background: hsl(var(--accent) / 0.05) !important;
+  color: hsl(var(--accent)) !important;
+}
+.dark .search-facet-count {
+  color: hsl(var(--foreground-muted)) !important;
+}
+.dark .search-tab {
+  padding: 6px 12px !important;
+  border-bottom: 1px solid hsl(var(--border)) !important;
+  margin-bottom: 16px !important;
+  font-weight: 500 !important;
+  color: hsl(var(--foreground-secondary)) !important;
+  cursor: pointer !important;
+}
+.dark .search-tab:hover {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .search-tab.active {
+  color: hsl(var(--primary)) !important;
+  border-bottom-color: hsl(var(--primary)) !important;
+}
+.dark .search-result-meta {
+  font-size: 12px !important;
+  color: hsl(var(--foreground-muted)) !important;
+}
+.dark .search-result-type {
+  font-size: 14px !important;
+  color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .search-highlight {
+  background-color: hsl(45 93% 80% / 0.4) !important;
+  padding: 0 2px !important;
+}
+.dark .result-title .search-highlight {
+  background-color: hsl(45 93% 85% / 0.5) !important;
+}
+.dark .result-excerpt .search-highlight {
+  background-color: hsl(45 93% 90% / 0.4) !important;
+}
+.dark .search-pagination-btn {
+  padding: 6px 12px !important;
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 6px !important;
+  font-size: 13px !important;
+  color: hsl(var(--foreground-secondary)) !important;
+  cursor: pointer !important;
+}
+.dark .search-pagination-btn:hover {
+  background: hsl(var(--muted)) !important;
+}
+.dark .btn-action {
+  padding: 6px 12px !important;
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 4px !important;
+  font-size: 13px !important;
+  color: hsl(var(--foreground-secondary)) !important;
+  cursor: pointer !important;
+}
+.dark .btn-action:hover {
+  background: hsl(var(--muted)) !important;
+}
+.dark .search-page-divider {
+  padding-top: 24px !important;
+  border-top: 1px solid hsl(var(--border)) !important;
+}
+.dark .search-page-info {
+  padding: 8px 16px !important;
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 4px !important;
+}
+.dark .search-page-btn:hover {
+  background: hsl(var(--muted)) !important;
+}
+.dark .search-empty h3 {
+  color: hsl(var(--foreground)) !important;
+  margin-bottom: 8px !important;
+}
+.dark .search-empty p {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .search-result-card {
+  padding: 16px !important;
+  background: hsl(var(--card)) !important;
+  border: 1px solid hsl(var(--border)) !important;
+  border-radius: 8px !important;
+}
+.dark .search-result-card:hover {
+  box-shadow: 0 4px 12px hsl(0 0% 0% / 0.2) !important;
+}
+.dark .result-title {
+  font-weight: 600 !important;
+  color: hsl(var(--foreground)) !important;
+  text-decoration: none !important;
+}
+.dark .result-title:hover {
+  color: hsl(var(--primary)) !important;
+}
+.dark .result-excerpt {
+  font-size: 14px !important;
+  color: hsl(var(--foreground-secondary)) !important;
+  margin-bottom: 8px !important;
+}
+.dark .result-snippet {
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+.dark .search-filters-header {
+  font-size: 12px !important;
+  color: hsl(var(--foreground-muted)) !important;
+  display: flex !important;
+}
+.dark .search-filter-chip {
+  padding: 4px 10px !important;
+  background: hsl(var(--accent) / 0.1) !important;
+  border: 1px solid hsl(var(--accent) / 0.3) !important;
+  border-radius: 16px !important;
+  font-size: 12px !important;
+  color: hsl(var(--accent)) !important;
+}
+.dark .search-filter-chip:hover {
+  background: hsl(var(--accent) / 0.15) !important;
+}
+.dark .search-clear-filters {
+  color: hsl(var(--primary)) !important;
+  display: flex !important;
+}
+.dark .search-clear-filters:hover {
+  color: hsl(var(--primary-hover)) !important;
+}
+.dark .search-no-results {
+  color: hsl(220 91% 56%) !important;
+}
+
+/* ========================================
+   MOBILE-SPECIFIC DARK MODE OVERRIDES
+   ======================================== */
+
+/* MobileComposeModal - date picker and action buttons */
+.dark .mobile-compose-modal {
+  background: hsl(var(--gcn-bg-base)) !important;
+}
+.dark .mobile-compose-modal input[type="datetime-local"],
+.dark .mobile-compose-modal input[type="time"] {
+  background: hsl(var(--input)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-compose-modal .border-slate-200 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .mobile-compose-modal .bg-white {
+  background-color: hsl(var(--card)) !important;
+}
+.dark .mobile-compose-modal .text-slate-700 {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* MobileComposeFAB tooltip */
+.dark .mobile-compose-fab-tooltip {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  box-shadow: 0 10px 25px hsl(0 0% 0% / 0.4) !important;
+}
+.dark .mobile-compose-fab-tooltip span:last-child {
+  background: hsl(var(--card)) !important;
+}
+.dark .mobile-compose-fab-tooltip button:hover {
+  background: hsl(var(--accent) / 0.1) !important;
+}
+
+/* MobileBottomTabBar - ensure backdrop blur works in dark mode */
+.dark .mobile-bottom-tab-bar {
+  background: hsl(var(--gcn-bg-surface) / 0.95) !important;
+  border-top-color: hsl(var(--border)) !important;
+}
+
+/* MobileTopBar */
+.dark .mobile-top-bar {
+  background: hsl(var(--gcn-bg-surface) / 0.95) !important;
+  border-bottom-color: hsl(var(--border)) !important;
+}
+
+/* ProfileDrawer - mobile drawer backdrop and panel */
+.dark .profile-drawer-backdrop {
+  background: hsl(0 0% 0% / 0.5) !important;
+}
+.dark .profile-drawer {
+  background: hsl(var(--gcn-bg-surface)) !important;
+  border-left-color: hsl(var(--border)) !important;
+}
+
+/* Mobile sidebars (FeedPage left/right sidebars) */
+.dark .mobile-sidebar-overlay {
+  background: hsl(0 0% 0% / 0.5) !important;
+}
+.dark .mobile-sidebar {
+  background: hsl(var(--gcn-bg-surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Mobile navigation menu (Navigation.jsx) */
+.dark .mobile-menu-panel {
+  background: hsl(var(--card)) !important;
+  border-top-color: hsl(var(--border)) !important;
+}
+.dark .mobile-menu-header {
+  background: hsl(var(--card)) !important;
+  border-bottom-color: hsl(var(--border)) !important;
+}
+.dark .mobile-menu-close-btn {
+  color: hsl(var(--foreground-muted)) !important;
+}
+.dark .mobile-menu-close-btn:hover {
+  background: hsl(var(--accent) / 0.1) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-menu-item {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .mobile-menu-item:hover {
+  background: hsl(var(--muted)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-menu-item.active {
+  background: hsl(var(--accent) / 0.1) !important;
+  color: hsl(var(--gcn-brand-primary)) !important;
+}
+.dark .mobile-sidebar-toggle {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .mobile-sidebar-toggle:hover {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Mobile bottom sheet */
+.dark .mobile-bottom-sheet {
+  background: hsl(var(--card)) !important;
+  border-top-color: hsl(var(--border)) !important;
+}
+
+/* Mobile safe area insets - ensure transparency */
+.dark .h-safe-inset-bottom,
+.dark .h-safe-inset-top {
+  background: transparent !important;
+}
+
+/* Mobile compose modal textarea and inputs */
+.dark .mobile-compose-modal textarea,
+.dark .mobile-compose-modal input {
+  background: hsl(var(--input)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-compose-modal input::placeholder,
+.dark .mobile-compose-modal textarea::placeholder {
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+/* Mobile poll options (white background in light mode) */
+.dark .mobile-compose-modal .poll-option-input {
+  background: hsl(var(--muted)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Mobile image preview remove button */
+.dark .mobile-compose-modal .bg-red-500 {
+  background-color: hsl(0 91% 40%) !important;
+}
+.dark .mobile-compose-modal .text-white {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* MobileComposeModal - avatar placeholder */
+.dark .mobile-compose-modal .bg-slate-200 {
+  background-color: hsl(var(--muted)) !important;
+}
+.dark .mobile-compose-modal .text-slate-500 {
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+/* MobileComposeModal - poll creator section */
+.dark .mobile-compose-modal .border-amber-300 {
+  border-color: hsl(var(--gold) / 0.6) !important;
+}
+.dark .mobile-compose-modal .bg-amber-50\/50 {
+  background-color: hsl(var(--gold) / 0.15) !important;
+}
+.dark .mobile-compose-modal .text-slate-800 {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-compose-modal .text-amber-600 {
+  color: hsl(var(--gold)) !important;
+}
+.dark .mobile-compose-modal .text-amber-600:hover {
+  color: hsl(var(--gold-dark)) !important;
+}
+.dark .mobile-compose-modal .text-slate-400 {
+  color: hsl(var(--foreground-tertiary)) !important;
+}
+.dark .mobile-compose-modal .hover\:text-red-500:hover {
+  color: hsl(0 91% 60%) !important;
+}
+
+/* MobileComposeModal - action buttons section */
+.dark .mobile-compose-modal .border-t.border-slate-200 {
+  border-top-color: hsl(var(--border)) !important;
+}
+
+/* MobileComposeModal - button styles */
+.dark .mobile-compose-modal .btn-primary {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+.dark .mobile-compose-modal .btn-secondary {
+  background: hsl(var(--secondary)) !important;
+  color: hsl(var(--secondary-foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+.dark .mobile-compose-modal .text-slate-600 {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .mobile-compose-modal .hover\:bg-slate-100:hover {
+  background: hsl(var(--muted)) !important;
+}
+.dark .mobile-compose-modal .hover\:bg-slate-200:hover {
+  background: hsl(var(--background-secondary)) !important;
+}
+.dark .mobile-compose-modal .border-slate-300 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .mobile-compose-modal .text-slate-900 {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-compose-modal .bg-slate-50 {
+  background-color: hsl(var(--muted)) !important;
+}
+.dark .mobile-compose-modal .bg-amber-50 {
+  background-color: hsl(var(--gold) / 0.15) !important;
+}
+.dark .mobile-compose-modal .text-amber-600 {
+  color: hsl(var(--gold)) !important;
+}
+.dark .mobile-compose-modal .hover\:text-amber-700:hover {
+  color: hsl(var(--gold-dark)) !important;
+}
+.dark .mobile-compose-modal .border-amber-300 {
+  border-color: hsl(var(--gold) / 0.6) !important;
+}
+.dark .mobile-compose-modal .border-slate-300 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .mobile-compose-modal .border-slate-200 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .mobile-compose-modal .animate-spin {
+  border-color: hsl(var(--foreground-muted)) !important;
+  border-top-color: hsl(var(--gold)) !important;
+}
+
+/* MobileBottomSheet */
+.dark .mobile-bottom-sheet {
+  background: hsl(var(--card)) !important;
+  border-top-color: hsl(var(--border)) !important;
+}
+.dark .mobile-bottom-sheet .border-slate-100 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .mobile-bottom-sheet .text-slate-900 {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-bottom-sheet .dark\:text-slate-100 {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Mobile action buttons */
+.dark .mobile-compose-modal button.btn-primary {
+  background: hsl(var(--primary)) !important;
+  color: hsl(var(--primary-foreground)) !important;
+}
+.dark .mobile-compose-modal button.btn-secondary {
+  background: hsl(var(--secondary)) !important;
+  color: hsl(var(--secondary-foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* CookieConsentBanner - mobile & desktop */
+.dark .cookie-consent-banner {
+  background: hsl(var(--card)) !important;
+  border-top-color: hsl(var(--border)) !important;
+}
+.dark .cookie-consent-banner .text-amber-500 {
+  color: hsl(var(--gold)) !important;
+}
+.dark .cookie-consent-banner .text-slate-900 {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .cookie-consent-banner .text-slate-600 {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .cookie-consent-banner .text-slate-700 {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .cookie-consent-banner .bg-slate-100 {
+  background-color: hsl(var(--muted)) !important;
+}
+.dark .cookie-consent-banner .hover\:bg-slate-200:hover {
+  background-color: hsl(var(--background-secondary)) !important;
+}
+.dark .cookie-consent-banner .border-slate-300 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .cookie-consent-banner .border-slate-200 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .cookie-consent-banner .text-blue-600 {
+  color: hsl(var(--primary)) !important;
+}
+.dark .cookie-consent-banner .hover\:underline:hover {
+  text-decoration: underline;
+}
+
+/* ========================================
+   MOBILE NOTIFICATIONS & REMAINING OVERRIDES
+   ======================================== */
+
+/* MobileTopBar - Notifications dropdown */
+.dark .mobile-notifications-panel {
+  background: hsl(var(--card)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+.dark .mobile-notifications-header {
+  border-bottom-color: hsl(var(--border)) !important;
+}
+.dark .mobile-notifications-header .text-slate-900 {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-notification-item {
+  border-bottom-color: hsl(var(--border)) !important;
+}
+.dark .mobile-notification-item .text-slate-900 {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-notification-item .text-slate-500 {
+  color: hsl(var(--foreground-muted)) !important;
+}
+.dark .mobile-notification-item .hover\:bg-slate-50:hover {
+  background: hsl(var(--muted)) !important;
+}
+.dark .mobile-notification-item .border-slate-50 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .mobile-notifications-empty {
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+/* MobileComposeModal - remaining text color overrides */
+.dark .mobile-compose-modal .text-slate-800 {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-compose-modal .text-slate-400 {
+  color: hsl(var(--foreground-tertiary)) !important;
+}
+.dark .mobile-compose-modal .hover\:text-red-500:hover {
+  color: hsl(0 91% 60%) !important;
+}
+.dark .mobile-compose-modal .border-slate-300 {
+  border-color: hsl(var(--border)) !important;
+}
+.dark .mobile-compose-modal .animate-spin {
+  border-color: hsl(var(--foreground-muted)) !important;
+  border-top-color: hsl(var(--gold)) !important;
+}
+
+/* MobileBottomSheet - additional overrides for drag handle */
+.dark .mobile-bottom-sheet .bg-slate-300 {
+  background-color: hsl(var(--muted)) !important;
+}
+.dark .mobile-bottom-sheet .dark\:bg-slate-600 {
+  background-color: hsl(var(--foreground-secondary)) !important;
+}
+.dark .mobile-bottom-sheet button:hover {
+  background: hsl(var(--accent) / 0.05) !important;
+}
+
+/* PWA Install Prompt - mobile banner */
+.dark .pwa-install-prompt {
+  background: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+}
+.dark .pwa-install-prompt .bg-white {
+  background-color: hsl(var(--card)) !important;
+}
+.dark .pwa-install-prompt .text-\[#0F2C59\] {
+  color: hsl(var(--primary)) !important;
+}
+.dark .pwa-install-prompt .hover\:bg-white\/10:hover {
+  background: hsl(var(--card) / 0.1) !important;
+}
+
+/* ========================================
+   DARK MODE CLASSES FOR GCN COMPONENTS
+   ======================================== */
+
+/* Mobile character count */
+.dark .mobile-compose-modal .text-slate-500 {
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+/* Mobile tab bar active indicator */
+.dark .mobile-tab-active {
+  background: hsl(var(--gcn-brand-primary)) !important;
+  color: hsl(var(--gcn-bg-primary)) !important;
+}
+
+/* Mobile notification badge */
+.dark .mobile-notification-badge {
+  background: hsl(0 91% 40%) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Mobile FAB shadow in dark mode */
+.dark .mobile-compose-fab {
+  box-shadow: 0 4px 12px hsl(var(--gcn-brand-primary) / 0.4) !important;
+}
+
+/* Mobile drawer menu items */
+.dark .mobile-menu-item {
+  color: hsl(var(--foreground)) !important;
+}
+.dark .mobile-menu-item:hover {
+  background: hsl(var(--accent) / 0.05) !important;
+}
+
+/* Mobile search modal */
+.dark .mobile-search-modal {
+  background: hsl(var(--card)) !important;
+}
+.dark .mobile-search-input {
+  background: hsl(var(--input)) !important;
+  border-color: hsl(var(--border)) !important;
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Mobile loading skeletons */
+.dark .mobile-skeleton {
+  background: hsl(var(--muted)) !important;
+}
+
+/* Mobile toast notifications */
+.dark .mobile-toast {
+  background: hsl(var(--card)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* ========================================
+   DARK MODE CLASSES FOR GCN COMPONENTS
+   ======================================== */
+
+.dark .gcn-card {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+}
+
+
+.dark .gcn-card p-6,
+.dark .gcn-card.p-4,
+.dark .gcn-card.p-12 {
+  background: hsl(var(--card));
+}
+
+.dark .gcn-card.text-center {
+  background: hsl(var(--card));
+}
+
+/* Input dark mode */
+.dark input,
+.dark textarea,
+.dark select {
+  background: hsl(var(--input));
+  border-color: hsl(var(--border));
+}
+
+/* Dark mode table backgrounds */
+.dark table,
+.dark thead,
+.dark tbody,
+.dark tr,
+.dark th,
+.dark td {
+  background: hsl(var(--card));
+}
+
+.dark thead {
+  background: hsl(var(--muted));
+}
+
+/* Dark theme - Industry standard (Facebook, Google, LinkedIn style) */
+.dark {
+  /* Background - Pure black base with layered gray surfaces (matching major platforms) */
+  --background: 0 0% 5%;        /* Near-black (#0D0D0D) - primary background */
+  --background-primary: 0 0% 5%;
+  --background-secondary: 0 0% 10%;  /* Slightly lighter gray (#1A1A1A) - cards/panels */
+  --background-tertiary: 0 0% 14%;  /* (#242424) - elevated surfaces */
+  
+  /* Surface colors - Clear elevation hierarchy */
+  --surface: 0 0% 10%;           /* Card backgrounds */
+  --surface-elevated: 0 0% 14%;  /* Hover states, modals */
+  --surface-overlay: 0 0% 18%;   /* Dropdowns, popovers */
+  
+  /* Foreground - WCAG AA compliant contrast (4.5:1 minimum) */
+  --foreground: 0 0% 95%;        /* Primary text - near-white (#F2F2F2) */
+  --foreground-primary: 0 0% 95%;
+  --foreground-secondary: 0 0% 70%;  /* Secondary text - (#B3B3B3) - matches LinkedIn/Facebook */
+  --foreground-tertiary: 0 0% 55%;  /* Tertiary/hint text - (#8C8C8C) */
+  --foreground-muted: 0 0% 40%;    /* Disabled/muted text - (#666666) */
+  
+  /* Primary brand colors - Adjusted for dark mode visibility */
+  --primary: 217 70% 55%;        /* Brighter blue for better visibility on dark */
+  --primary-foreground: 0 0% 100%;
+  --primary-hover: 217 70% 65%;   /* Lighter on hover */
+  --primary-active: 217 70% 45%;   /* Darker when active */
+  
+   /* Accent colors */
+   --accent: 45 93% 55%;
+   --accent-foreground: 0 0% 5%;
+   --accent-hover: 45 93% 62%;
+   --accent-muted: 45 93% 25%;
+  
+  /* Gold accent (GCN brand) */
+  --gold: 45 93% 55%;
+  --gold-light: 45 93% 35%;
+  --gold-dark: 45 93% 45%;
+  --gold-foreground: 0 0% 5%;
+  
+  /* Semantic colors - More vibrant for dark mode */
+  --success: 142 76% 50%;         /* Brighter green */
+  --success-foreground: 0 0% 100%;
+  --warning: 45 100% 55%;         /* Brighter amber */
+  --warning-foreground: 0 0% 5%;
+  --error: 0 91% 62%;             /* Brighter red */
+  --error-foreground: 0 0% 100%;
+  --info: 199 100% 55%;           /* Brighter blue */
+  --info-foreground: 0 0% 100%;
+  
+  /* Border colors - Subtle, not distracting */
+  --border: 0 0% 18%;             /* (#2E2E2E) - subtle but visible */
+  --border-strong: 0 0% 25%;      /* (#404040) - for emphasis */
+  --border-subtle: 0 0% 12%;      /* (#1F1F1F) - very subtle */
+  
+  /* Input colors */
+  --input: 0 0% 14%;              /* (#242424) */
+  --input-hover: 0 0% 18%;        /* (#2E2E2E) */
+  --input-focus: 217 70% 55%;     /* Brighter blue */
+  
+  /* Ring colors */
+  --ring: 217 70% 55%;
+  --ring-muted: 217 70% 35%;
+  
+  /* Focus ring - High contrast for accessibility */
+  --focus-ring: 217 70% 55%;
+  
+  /* Shadow colors - Subtle elevation hints */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4), 0 1px 2px -2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+  
+  /* Overlay */
+  --overlay: 0 0% 0%;
+  --overlay-opacity: 70;
+  
+  /* GCN specific colors - Improved dark mode palette */
+  --gcn-bg-base: #0D0D0D;         /* Near-black */
+  --gcn-bg-surface: #1A1A1A;      /* Dark gray surface */
+  --gcn-text-primary: #F2F2F2;   /* Near-white primary text */
+  --gcn-text-secondary: #B3B3B3;  /* Gray secondary text */
+  --gcn-brand-primary: #4B8FE5;   /* Brighter blue for dark backgrounds */
+  --gcn-gold-accent: #E5C76B;      /* Brighter gold, more visible */
+  --gcn-alert-pulse: #F87171;     /* Brighter red */
+  
+  /* Sector colors - Adjusted for dark mode contrast */
+  --sector-arts: #A78BFA;         /* Brighter purple */
+  --sector-business: #60A5FA;     /* Brighter blue */
+  --sector-church: #FBBF24;       /* Brighter amber */
+  --sector-doctors: #34D399;      /* Brighter green */
+  --sector-education: #FB923C;    /* Brighter orange */
+  --sector-family: #F472B6;       /* Brighter pink */
+  --sector-government: #9CA3AF;   /* Brighter gray */
+  
+  /* Scrollbar - More visible but not distracting */
+  --scrollbar-track: transparent;
+  --scrollbar-thumb: #525252;     /* (#525252) - visible but subtle */
+  --scrollbar-thumb-hover: #737373; /* (#737373) */
+  
+  /* Glassmorphism - Dark mode compatible */
+  --glass-bg: rgba(13, 13, 13, 0.85);  /* Near-black with transparency */
+  --glass-border: rgba(255, 255, 255, 0.08);  /* Subtle white border */
+  
+  /* Link colors */
+  --link: var(--primary);
+  --link-hover: var(--primary-hover);
+  
+  /* Code */
+  --code-bg: 0 0% 14%;
+  --code-foreground: 0 0% 95%;
+  
+  /* Chart colors - High contrast for dark backgrounds */
+  --chart-1: 262 83% 58%;        /* Brighter purple */
+  --chart-2: 212 75% 53%;        /* Brighter blue */
+  --chart-3: 82 70% 50%;         /* Brighter amber */
+  --chart-4: 160 70% 45%;         /* Brighter green */
+  --chart-5: 0 72% 60%;           /* Brighter red */
+  
+  /* Popover colors - for select/dropdown backgrounds in dark mode */
+  --popover: 0 0% 10%;
+  --popover-foreground: 0 0% 95%;
+  
+  /* Muted colors */
+  --muted: 0 0% 14%;
+  --muted-foreground: 0 0% 70%;
+  
+  /* Accent colors for hover states */
+  --accent: 0 0% 14%;
+  --accent-foreground: 0 0% 95%;
+  
+  /* Card colors */
+  --card: 0 0% 10%;
+  --card-foreground: 0 0% 95%;
+}
+
+/* ========================================
+   SYSTEM PREFERENCE DETECTION
+   ======================================== */
+
+/* Automatic dark mode based on system preference */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    /* Background - Pure black base with layered gray surfaces */
+    --background: 0 0% 5%;
+    --background-primary: 0 0% 5%;
+    --background-secondary: 0 0% 10%;
+    --background-tertiary: 0 0% 14%;
+    
+    /* Surface */
+    --surface: 0 0% 10%;
+    --surface-elevated: 0 0% 14%;
+    --surface-overlay: 0 0% 18%;
+    
+    /* Foreground */
+    --foreground: 0 0% 95%;
+    --foreground-primary: 0 0% 95%;
+    --foreground-secondary: 0 0% 70%;
+    --foreground-tertiary: 0 0% 55%;
+    --foreground-muted: 0 0% 40%;
+    
+    /* Primary */
+    --primary: 217 70% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217 70% 65%;
+    --primary-active: 217 70% 45%;
+    
+    /* Accent */
+    --accent: 45 93% 55%;
+    --accent-foreground: 0 0% 5%;
+    --accent-hover: 45 93% 62%;
+    --accent-muted: 45 93% 25%;
+    
+    /* Gold */
+    --gold: 45 93% 55%;
+    --gold-light: 45 93% 35%;
+    --gold-dark: 45 93% 45%;
+    --gold-foreground: 0 0% 5%;
+    
+    /* Semantic */
+    --success: 142 76% 50%;
+    --error: 0 91% 62%;
+    --warning: 45 100% 55%;
+    --info: 199 100% 55%;
+    
+    /* Border */
+    --border: 0 0% 18%;
+    --border-strong: 0 0% 25%;
+    --border-subtle: 0 0% 12%;
+    
+    /* Input */
+    --input: 0 0% 14%;
+    --input-hover: 0 0% 18%;
+    --input-focus: 217 70% 55%;
+    
+    /* Ring */
+    --ring: 217 70% 55%;
+    --ring-muted: 217 70% 35%;
+    --focus-ring: 217 70% 55%;
+    
+    /* Shadow */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.5);
+    
+    /* GCN */
+    --gcn-bg-base: #0D0D0D;
+    --gcn-bg-surface: #1A1A1A;
+    --gcn-text-primary: #F2F2F2;
+    --gcn-text-secondary: #B3B3B3;
+    --gcn-brand-primary: #4B8FE5;
+    --gcn-gold-accent: #E5C76B;
+    --gcn-alert-pulse: #F87171;
+    
+    /* Scrollbar */
+    --scrollbar-thumb: #525252;
+    --scrollbar-thumb-hover: #737373;
+    
+    /* Glass */
+    --glass-bg: rgba(13, 13, 13, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    
+    /* Code */
+    --code-bg: 0 0% 14%;
+    
+    /* Charts */
+    --chart-1: 262 83% 58%;
+    --chart-2: 212 75% 53%;
+    --chart-3: 82 70% 50%;
+    --chart-4: 160 70% 45%;
+    --chart-5: 0 72% 60%;
+    
+    /* Popover/Muted/Card colors for dark mode */
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 95%;
+    --muted: 0 0% 14%;
+    --muted-foreground: 0 0% 70%;
+    --accent: 0 0% 14%;
+    --accent-foreground: 0 0% 95%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 95%;
+  }
+}
+
+/* ========================================
+   BASE LAYERS
+   ======================================== */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -0.02em;
+  }
+  
+  .font-mono, code, .stats, .trust-score {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+/* ========================================
+   THEME TRANSITIONS
+   ======================================== */
+
+@layer base {
+  /* Smooth theme transitions */
+  *, *::before, *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 0ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Active theme transition when theme changes */
+  body.theme-transitioning *, 
+  body.theme-transitioning *::before, 
+  body.theme-transitioning *::after {
+    transition-duration: 150ms;
+  }
+}
+
+/* Theme transition animation */
+.theme-transition-out {
+  transition: all 150ms ease-out;
+}
+
+.theme-transition-in {
+  transition: all 150ms ease-in;
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+   ======================================== */
+
+@layer utilities {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+  
+  /* Premium card reveal animation */
+  @keyframes card-reveal {
+    0% {
+      opacity: 0;
+      transform: translateY(30px) scale(0.98);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  
+  @keyframes scale-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes slide-up {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .animate-card-reveal {
+    animation: card-reveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+  
+  .animate-glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+  }
+  
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  
+  .animate-slide-up {
+    animation: slide-up 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  
+  /* Staggered reveal for list items */
+  .animate-stagger > * {
+    opacity: 0;
+    animation: slide-up 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+  
+  .animate-stagger > *:nth-child(1) { animation-delay: 0.1s; }
+  .animate-stagger > *:nth-child(2) { animation-delay: 0.2s; }
+  .animate-stagger > *:nth-child(3) { animation-delay: 0.3s; }
+  .animate-stagger > *:nth-child(4) { animation-delay: 0.4s; }
+  .animate-stagger > *:nth-child(5) { animation-delay: 0.5s; }
+}
+
+/* ========================================
+   SECTOR BADGE STYLES
+   ======================================== */
+
+.sector-badge {
+  @apply inline-flex items-center px-2.5 py-0.5 text-xs font-medium tracking-wider uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.sector-A { background: rgba(107, 76, 154, 0.1); color: var(--sector-arts); border: 1px solid rgba(107, 76, 154, 0.3); }
+.sector-B { background: rgba(42, 75, 124, 0.1); color: var(--sector-business); border: 1px solid rgba(42, 75, 124, 0.3); }
+.sector-C { background: rgba(184, 134, 11, 0.1); color: var(--sector-church); border: 1px solid rgba(184, 134, 11, 0.3); }
+.sector-D { background: rgba(46, 139, 87, 0.1); color: var(--sector-doctors); border: 1px solid rgba(46, 139, 87, 0.3); }
+.sector-E { background: rgba(176, 91, 59, 0.1); color: var(--sector-education); border: 1px solid rgba(176, 91, 59, 0.3); }
+.sector-F { background: rgba(159, 95, 128, 0.1); color: var(--sector-family); border: 1px solid rgba(159, 95, 128, 0.3); }
+.sector-G { background: rgba(74, 85, 104, 0.1); color: var(--sector-government); border: 1px solid rgba(74, 85, 104, 0.3); }
+
+/* Dark mode sector badges */
+.dark .sector-A { background: rgba(107, 76, 154, 0.2); }
+.dark .sector-B { background: rgba(42, 75, 124, 0.2); }
+.dark .sector-C { background: rgba(184, 134, 11, 0.2); }
+.dark .sector-D { background: rgba(46, 139, 87, 0.2); }
+.dark .sector-E { background: rgba(176, 91, 59, 0.2); }
+.dark .sector-F { background: rgba(159, 95, 128, 0.2); }
+.dark .sector-G { background: rgba(74, 85, 104, 0.2); }
+
+/* ========================================
+   TRUST TIER BADGES
+   ======================================== */
+
+.trust-bronze { 
+  @apply border;
+  background: hsl(var(--warning) / 0.1);
+  color: hsl(var(--warning));
+  border-color: hsl(var(--warning) / 0.4);
+}
+.trust-silver { 
+  @apply border;
+  background: hsl(215 20% 90%) / 0.1;
+  color: hsl(215 20% 55%);
+  border-color: hsl(215 20% 75%);
+}
+.trust-gold { 
+  @apply border;
+  background: hsl(45 93% 80%) / 0.1;
+  color: hsl(45 93% 45%);
+  border-color: hsl(45 93% 60%);
+}
+.trust-council { 
+  @apply border;
+  background: linear-gradient(to right, hsl(45 93% 85%), hsl(45 93% 70%)) / 0.2;
+  color: hsl(45 93% 35%);
+  border-color: hsl(45 93% 60%);
+}
+
+.dark .trust-bronze { background: hsl(var(--warning) / 0.2); color: hsl(var(--warning)); }
+.dark .trust-silver { background: hsl(215 20% 25%) / 0.3; color: hsl(215 20% 80%); border-color: hsl(215 20% 35%); }
+.dark .trust-gold { background: hsl(45 93% 30%) / 0.3; color: hsl(45 93% 80%); border-color: hsl(45 93% 50%); }
+.dark .trust-council { background: linear-gradient(to right, hsl(45 93% 35%), hsl(45 93% 50%)) / 0.3; border-color: hsl(45 93% 50%); }
+
+/* ========================================
+   CARD STYLES
+   ======================================== */
+
+.gcn-card {
+  @apply border transition-all duration-200;
+  background: hsl(var(--surface));
+  border-color: hsl(var(--border));
+}
+
+.gcn-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.dark .gcn-card {
+  background: hsl(var(--surface));
+  border-color: hsl(var(--border));
+}
+
+.dark .gcn-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ========================================
+   GLASSMORPHISM
+   ======================================== */
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.dark .glass-panel {
+  background: var(--glass-bg);
+}
+
+/* ========================================
+   PULSE ANIMATION
+   ======================================== */
+
+.pulse-alert {
+  animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 hsl(var(--error) / 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px hsl(var(--error) / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 hsl(var(--error) / 0);
+  }
+}
+
+/* ========================================
+   GOLD ACCENT UNDERLINE
+   ======================================== */
+
+.gold-underline {
+  position: relative;
+}
+
+.gold-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--gcn-gold-accent);
+}
+
+/* ========================================
+   FEED GRID LAYOUT
+   ======================================== */
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .feed-grid {
+    grid-template-columns: 280px 1fr 320px;
+    gap: 24px;
+  }
+}
+
+/* Mobile sidebar overlay */
+@media (max-width: 1023px) {
+  .feed-grid.sidebar-left-open {
+    grid-template-columns: 280px 1fr;
+  }
+  .feed-grid.sidebar-right-open {
+    grid-template-columns: 1fr 320px;
+  }
+}
+
+/* Pull-to-refresh indicator */
+.pull-to-refresh {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  color: var(--gcn-brand-primary);
+  font-size: 14px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+  background: var(--gcn-bg-surface);
+  transition: all 0.2s ease-out;
+}
+
+.pull-to-refresh svg {
+  transition: transform 0.1s ease-out;
+}
+
+/* Mobile touch action optimizations */
+.feed-grid {
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+/* Touch action for buttons to prevent double-tap zoom */
+button, [role="button"] {
+  touch-action: manipulation;
+}
+
+/* Remove tap highlight on mobile for cleaner feel but keep accessibility */
+button, a, input, textarea, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ensure touch targets are at least 44x44px */
+button, [role="button"], input, textarea, select {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* But allow smaller for inline elements within containers that provide adequate touch area */
+button:not([class*="h-"]) {
+  min-height: 44px;
+}
+
+/* Mobile sidebar close button enhancement */
+.mobile-sidebar button[aria-label="Close menu"],
+.mobile-menu-close-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* Prevent text selection on touch elements for better UX */
+.mobile-top-bar,
+.mobile-bottom-tab-bar,
+.mobile-sidebar,
+.mobile-compose-modal,
+.fixed button {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ensure safe area insets are respected on iOS */
+.mobile-top-bar {
+  padding-top: env(safe-area-inset-top);
+}
+
+.mobile-bottom-tab-bar {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Sticky comment input - ensure proper z-index and no overlap */
+.fixed.left-0.right-0.z-40.bg-\[var\(--gcn-bg-surface\)\] {
+  z-index: 45;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  will-change: transform;
+}
+
+/* Performance: Optimize animations for mobile */
+.pull-to-refresh,
+.mobile-sidebar,
+.mobile-bottom-sheet,
+.mobile-compose-modal {
+  will-change: transform, opacity;
+  contain: layout style paint;
+}
+
+/* Smooth scrolling on mobile */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Improve scrolling performance */
+.feed-grid,
+.mobile-sidebar,
+.mobile-bottom-sheet {
+  -webkit-overflow-scrolling: touch;
+  overflow-anchor: none;
+}
+
+/* Accessibility: Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .mobile-sidebar,
+  .mobile-bottom-sheet,
+  .mobile-compose-modal {
+    transition: none !important;
+  }
+}
+
+/* Prevent horizontal overflow on mobile */
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
+/* Ensure all containers respect viewport width */
+.container,
+.feed-grid,
+.mobile-sidebar {
+  max-width: 100vw;
+  box-sizing: border-box;
+}
+
+/* Mobile sidebar overlay */
+.mobile-sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 60;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.mobile-sidebar-overlay.open {
+  display: block;
+  opacity: 1;
+}
+
+/* Mobile sidebar panels */
+.mobile-sidebar {
+  position: fixed;
+  top: 56px;
+  bottom: 64px;
+  width: 100vw;
+  max-width: 100vw;
+  background: var(--gcn-bg-surface);
+  border-right: 1px solid var(--border);
+  z-index: 70;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 300ms ease-out;
+}
+
+.mobile-sidebar.open {
+  transform: translateX(0);
+}
+
+.mobile-sidebar.right {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid var(--border);
+  transform: translateX(100%);
+}
+
+.mobile-sidebar.right.open {
+  transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+  .mobile-sidebar {
+    display: none;
+  }
+  .mobile-sidebar-overlay {
+    display: none !important;
+  }
+}
+
+/* ========================================
+   ENTRANCE ANIMATIONS
+   ======================================== */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* ========================================
+   BUTTON STYLES
+   ======================================== */
+
+.btn-primary {
+  @apply inline-flex items-center justify-center px-6 py-3 font-medium transition-all duration-200;
+  background: var(--gcn-brand-primary);
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background: hsl(var(--primary-hover));
+  transform: translateY(-1px);
+}
+
+.dark .btn-primary {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.dark .btn-primary:hover {
+  background: hsl(var(--primary-hover));
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center px-6 py-3 font-medium transition-all duration-200;
+  background: var(--gcn-gold-accent);
+  color: #FFFFFF;
+}
+
+.btn-gold:hover {
+  background: hsl(var(--gold-dark));
+  transform: translateY(-1px);
+}
+
+.dark .btn-gold {
+  background: hsl(var(--gold));
+  color: hsl(var(--gold-foreground));
+}
+
+.dark .btn-gold:hover {
+  background: hsl(var(--gold-dark));
+}
+
+/* ========================================
+   SELECTION STYLES
+   ======================================== */
+
+::selection {
+  background: hsl(var(--gold) / 0.3);
+  color: hsl(var(--foreground));
+}
+
+.dark ::selection {
+  background: hsl(var(--gold) / 0.4);
+}
+
+/* ========================================
+   METRIC CATEGORY PILLS
+   ======================================== */
+
+.metric-spiritual { @apply bg-purple-100 text-purple-800; }
+.metric-political { @apply bg-blue-100 text-blue-800; }
+.metric-intellectual { @apply bg-orange-100 text-orange-800; }
+.metric-economic { @apply bg-green-100 text-green-800; }
+.metric-social { @apply bg-pink-100 text-pink-800; }
+
+.dark .metric-spiritual { @apply bg-purple-900/30 text-purple-200; }
+.dark .metric-political { @apply bg-blue-900/30 text-blue-200; }
+.dark .metric-intellectual { @apply bg-orange-900/30 text-orange-200; }
+.dark .metric-economic { @apply bg-green-900/30 text-green-200; }
+.dark .metric-social { @apply bg-pink-900/30 text-pink-200; }
+
+/* ========================================
+   DATA WRAPPER
+   ======================================== */
+
+[data-debug-wrapper="true"] {
+  display: contents !important;
+}
+
+/* ========================================
+   SPINNER FOR NUMBER INPUTS
+   ======================================== */
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* ========================================
+   QR SCANNER ANIMATION
+   ======================================== */
+
+@keyframes scan {
+  0% { top: 0; }
+  50% { top: 100%; }
+  100% { top: 0; }
+}
+
+.animate-scan {
+  animation: scan 2s ease-in-out infinite;
+}
+
+/* ========================================
+   BOUNCE ONCE ANIMATION
+   ======================================== */
+
+@keyframes bounce-once {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.animate-bounce-once {
+  animation: bounce-once 0.5s ease-in-out;
+}
+
+/* ========================================
+   SLIDE UP ANIMATION
+   ======================================== */
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out;
+}
+
+/* ========================================
+   THEME TOGGLE STYLES
+   ======================================== */
+
+.theme-toggle-btn {
+  @apply relative flex items-center justify-center rounded-md transition-colors;
+}
+
+.theme-toggle-btn:hover {
+  background: var(--surface-tertiary);
+}
+
+.theme-toggle-switch {
+  @apply relative inline-flex items-center cursor-pointer;
+}
+
+.theme-toggle-switch .toggle-track {
+  @apply relative inline-flex items-center h-6 w-11 rounded-full transition-colors;
+  background: hsl(var(--background-tertiary, 220 13% 91%));
+  border: 1px solid hsl(var(--border));
+}
+
+.theme-toggle-switch[aria-checked="true"] .toggle-track {
+  background: hsl(var(--primary));
+  border-color: hsl(var(--primary));
+}
+
+.theme-toggle-switch .toggle-thumb {
+  @apply absolute inline-flex items-center justify-center h-5 w-5 rounded-full transition-transform;
+  background: hsl(var(--surface));
+  color: hsl(var(--foreground));
+  left: 2px;
+}
+
+.theme-toggle-switch[aria-checked="true"] .toggle-thumb {
+  transform: translateX(100%);
+}
+
+.theme-dropdown {
+  @apply relative;
+}
+
+.theme-dropdown-btn {
+  @apply flex items-center gap-2 px-3 py-2 rounded-md transition-colors;
+  background: hsl(var(--surface));
+  border: 1px solid hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.theme-dropdown-btn:hover {
+  background: var(--surface-tertiary);
+}
+
+.theme-dropdown-btn .theme-icon {
+  @apply flex items-center;
+}
+
+.theme-dropdown-btn .theme-label {
+  @apply text-sm;
+}
+
+/* ========================================
+   ACCESSIBILITY - FOCUS STYLES
+   ======================================== */
+
+@layer utilities {
+  .focus-visible-ring {
+    @apply outline-none;
+  }
+  
+  .focus-visible-ring:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+  
+  /* Skip link for accessibility */
+  .skip-link {
+    @apply absolute -top-10 left-0 z-50 bg-primary px-4 py-2 text-primary-foreground transition-all;
+  }
+  
+  .skip-link:focus {
+    @apply top-0;
+  }
+}
+
+/* ========================================
+   DARK MODE SPECIFIC UI COMPONENTS
+   ======================================== */
+
+/* Form elements - dark mode */
+.dark input,
+.dark textarea,
+.dark select {
+  background: hsl(var(--surface));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: hsl(var(--foreground-muted));
+}
+
+.dark input:hover,
+.dark textarea:hover,
+.dark select:hover {
+  border-color: hsl(var(--border-strong));
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: hsl(var(--input-focus));
+  outline: none;
+  box-shadow: 0 0 0 2px hsl(var(--ring-muted));
+}
+
+/* Links - dark mode */
+.dark a {
+  color: hsl(var(--primary));
+}
+
+.dark a:hover {
+  color: hsl(var(--primary-hover));
+}
+
+/* Tables - dark mode */
+.dark table {
+  border-color: hsl(var(--border));
+}
+
+.dark th {
+  background: hsl(var(--background-secondary));
+  color: hsl(var(--foreground-secondary));
+}
+
+.dark td {
+  border-color: hsl(var(--border-subtle));
+}
+
+.dark tr:hover td {
+  background: hsl(var(--background-tertiary));
+}
+
+/* Dialogs/Modals - dark mode */
+.dark [role="dialog"],
+.dark [role="modal"] {
+  background: hsl(var(--surface));
+  border-color: hsl(var(--border));
+}
+
+/* Popovers - dark mode */
+.dark [data-radix-popper-content-wrapper] [data-side="top"],
+.dark [data-radix-popper-content-wrapper] [data-side="bottom"],
+.dark [data-radix-popper-content-wrapper] [data-side="left"],
+.dark [data-radix-popper-content-wrapper] [data-side="right"] {
+  background: hsl(var(--surface-elevated));
+  border-color: hsl(var(--border));
+}
+
+/* Dropdown - dark mode */
+.dark [data-radix-dropdown-menu-content] {
+  background: hsl(var(--surface-elevated));
+  border-color: hsl(var(--border));
+}
+
+/* Tabs - dark mode */
+.dark [data-state="active"] {
+  background: hsl(var(--background-tertiary));
+  color: hsl(var(--foreground));
+}
+
+/* Toast/Alert - dark mode */
+.dark [data-sonner-toast] {
+  background: hsl(var(--surface-elevated));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+}
+
+/* ========================================
+    DARK MODE GLOBAL OVERRIDES
+    Fix all hardcoded bg-white, bg-slate-50, etc. for dark mode
+    ======================================== */
+
+/* Background overrides - Convert hardcoded white/light backgrounds to dark */
+.dark .bg-white { background: hsl(var(--surface)) !important; }
+
+/* Hardcoded backgrounds in cards/containers */
+.dark [class*="bg-white"] {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Tabs and tab lists */
+.dark .bg-white.border,
+.dark .bg-white.border-slate-200,
+.dark .TabsList.bg-white {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Card-like containers */
+.dark .rounded-xl.bg-white,
+.dark .rounded-lg.bg-white,
+.dark .rounded-2xl.bg-white {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Text colors that need dark mode adjustment */
+.dark .text-slate-900 { color: hsl(var(--foreground)) !important; }
+.dark .text-slate-800 { color: hsl(var(--foreground-primary)) !important; }
+.dark .text-slate-700 { color: hsl(var(--foreground-secondary)) !important; }
+.dark .text-slate-600 { color: hsl(var(--foreground-secondary)) !important; }
+.dark .text-slate-500 { color: hsl(var(--foreground-tertiary)) !important; }
+.dark .text-slate-400 { color: hsl(var(--foreground-muted)) !important; }
+.dark .text-slate-300 { color: hsl(var(--foreground-muted)) !important; }
+
+/* Border overrides for dark mode */
+.dark .border-slate-200 { border-color: hsl(var(--border)) !important; }
+.dark .border-slate-100 { border-color: hsl(var(--border-subtle)) !important; }
+
+/* Hover states for light backgrounds - make work in dark */
+.dark .hover\\:bg-slate-50:hover,
+.dark .hover\\:bg-white:hover,
+.dark .hover\\:bg-slate-100:hover {
+  background: hsl(var(--surface-elevated)) !important;
+}
+
+/* Shadow overrides for dark mode - lighter shadows */
+.dark .shadow-xl,
+.dark .shadow-lg {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.2) !important;
+}
+
+/* ========================================
+    DARK MODE - SLATE COLOR OVERRIDES
+    ======================================== */
+
+/* Slate color overrides - Convert slate grays to dark mode compatible */
+.dark .bg-slate-50 { background: hsl(var(--background-secondary)) !important; }
+.dark .bg-slate-100 { background: hsl(var(--surface)) !important; }
+.dark .bg-slate-200 { background: hsl(var(--border)) !important; }
+
+.dark .text-slate-950 { color: hsl(var(--foreground)) !important; }
+.dark .text-slate-900 { color: hsl(var(--foreground-primary)) !important; }
+.dark .text-slate-800 { color: hsl(var(--foreground-primary)) !important; }
+.dark .text-slate-700 { color: hsl(var(--foreground-secondary)) !important; }
+.dark .text-slate-600 { color: hsl(var(--foreground-tertiary)) !important; }
+.dark .text-slate-500 { color: hsl(var(--foreground-muted)) !important; }
+
+.dark .border-slate-300 { border-color: hsl(var(--border-strong)) !important; }
+.dark .border-slate-200 { border-color: hsl(var(--border)) !important; }
+.dark .border-slate-100 { border-color: hsl(var(--border-subtle)) !important; }
+
+/* Hover states on light backgrounds */
+.dark .hover\\:bg-slate-50:hover { background: hsl(var(--surface-elevated)) !important; }
+.dark .hover\\:border-slate-300:hover { border-color: hsl(var(--border-strong)) !important; }
+
+/* ========================================
+    DARK MODE - EMERGENCY/COLOR VARIANTS
+    ======================================== */
+
+/* Success/Warning/Error backgrounds that were light */
+.dark .bg-green-50 { background: hsl(142 76% 15%) !important; }
+.dark .bg-amber-50 { background: hsl(45 100% 15%) !important; }
+.dark .bg-red-50 { background: hsl(0 91% 15%) !important; }
+.dark .bg-blue-50 { background: hsl(199 100% 15%) !important; }
+
+.dark .border-green-200 { border-color: hsl(142 76% 30%) !important; }
+.dark .border-amber-200 { border-color: hsl(45 100% 30%) !important; }
+.dark .border-red-200 { border-color: hsl(0 91% 30%) !important; }
+.dark .border-blue-200 { border-color: hsl(199 100% 30%) !important; }
+
+.dark .text-green-800 { color: hsl(142 76% 60%) !important; }
+.dark .text-amber-800 { color: hsl(45 100% 60%) !important; }
+.dark .text-red-800 { color: hsl(0 91% 60%) !important; }
+.dark .text-blue-800 { color: hsl(199 100% 60%) !important; }
+
+/* ========================================
+    DARK MODE - AMBER/GOLD VARIANTS
+    ======================================== */
+
+.dark .bg-amber-100 { background: hsl(45 93% 25%) !important; }
+.dark .text-amber-700 { color: hsl(45 93% 60%) !important; }
+.dark .border-amber-300 { border-color: hsl(45 93% 40%) !important; }
+
+/* ========================================
+   DARK MODE - GREEN COLOR VARIANTS
+   ======================================== */
+
+.dark .text-green-500 { color: hsl(142 76% 60%) !important; }
+.dark .text-green-600 { color: hsl(142 76% 65%) !important; }
+.dark .text-green-700 { color: hsl(142 76% 55%) !important; }
+.dark .text-green-400 { color: hsl(142 76% 70%) !important; }
+.dark .text-green-300 { color: hsl(142 76% 75%) !important; }
+
+.dark .bg-green-100 { background: hsl(142 76% 18%) !important; }
+.dark .bg-green-200 { background: hsl(142 76% 22%) !important; }
+.dark .bg-green-50 { background: hsl(142 76% 15%) !important; }
+.dark .bg-green-400 { background: hsl(142 76% 30%) !important; }
+
+.dark .border-green-300 { border-color: hsl(142 76% 40%) !important; }
+.dark .border-green-400 { border-color: hsl(142 76% 50%) !important; }
+
+/* ========================================
+   DARK MODE - BLUE COLOR VARIANTS
+   ======================================== */
+
+.dark .text-blue-500 { color: hsl(217 70% 60%) !important; }
+.dark .text-blue-600 { color: hsl(217 70% 65%) !important; }
+.dark .text-blue-700 { color: hsl(217 70% 55%) !important; }
+.dark .text-blue-400 { color: hsl(217 70% 70%) !important; }
+.dark .text-blue-300 { color: hsl(217 70% 75%) !important; }
+
+.dark .bg-blue-100 { background: hsl(217 70% 18%) !important; }
+.dark .bg-blue-200 { background: hsl(217 70% 22%) !important; }
+.dark .bg-blue-50 { background: hsl(217 70% 15%) !important; }
+.dark .bg-blue-300 { background: hsl(217 70% 25%) !important; }
+
+.dark .border-blue-300 { border-color: hsl(217 70% 40%) !important; }
+.dark .border-blue-400 { border-color: hsl(217 70% 50%) !important; }
+
+/* ========================================
+   DARK MODE - PURPLE COLOR VARIANTS
+   ======================================== */
+
+.dark .text-purple-500 { color: hsl(262 83% 65%) !important; }
+.dark .text-purple-600 { color: hsl(262 83% 60%) !important; }
+.dark .text-purple-700 { color: hsl(262 83% 55%) !important; }
+.dark .text-purple-400 { color: hsl(262 83% 70%) !important; }
+.dark .text-purple-300 { color: hsl(262 83% 75%) !important; }
+
+.dark .bg-purple-100 { background: hsl(262 83% 18%) !important; }
+.dark .bg-purple-200 { background: hsl(262 83% 22%) !important; }
+.dark .bg-purple-50 { background: hsl(262 83% 15%) !important; }
+
+.dark .border-purple-300 { border-color: hsl(262 83% 40%) !important; }
+.dark .border-purple-400 { border-color: hsl(262 83% 50%) !important; }
+
+/* ========================================
+   DARK MODE - CYAN COLOR VARIANTS
+   ======================================== */
+
+.dark .text-cyan-500 { color: hsl(199 100% 65%) !important; }
+.dark .text-cyan-600 { color: hsl(199 100% 60%) !important; }
+.dark .text-cyan-700 { color: hsl(199 100% 55%) !important; }
+.dark .text-cyan-400 { color: hsl(199 100% 70%) !important; }
+.dark .text-cyan-300 { color: hsl(199 100% 75%) !important; }
+
+.dark .bg-cyan-100 { background: hsl(199 100% 18%) !important; }
+.dark .bg-cyan-50 { background: hsl(199 100% 15%) !important; }
+
+/* ========================================
+   DARK MODE - ROSE/RED COLOR VARIANTS
+   ======================================== */
+
+.dark .text-rose-500 { color: hsl(0 91% 65%) !important; }
+.dark .text-rose-700 { color: hsl(0 91% 55%) !important; }
+.dark .text-red-500 { color: hsl(0 91% 60%) !important; }
+.dark .text-red-600 { color: hsl(0 91% 65%) !important; }
+.dark .text-red-700 { color: hsl(0 91% 55%) !important; }
+.dark .text-red-400 { color: hsl(0 91% 70%) !important; }
+.dark .text-red-300 { color: hsl(0 91% 75%) !important; }
+
+.dark .bg-rose-100 { background: hsl(0 91% 18%) !important; }
+.dark .bg-red-50 { background: hsl(0 91% 15%) !important; }
+.dark .bg-red-100 { background: hsl(0 91% 18%) !important; }
+.dark .bg-red-400 { background: hsl(0 91% 30%) !important; }
+
+.dark .border-red-300 { border-color: hsl(0 91% 40%) !important; }
+.dark .border-red-400 { border-color: hsl(0 91% 50%) !important; }
+
+/* ========================================
+   DARK MODE - ORANGE COLOR VARIANTS
+   ======================================== */
+
+.dark .text-orange-500 { color: hsl(25 95% 60%) !important; }
+.dark .text-orange-700 { color: hsl(25 95% 50%) !important; }
+.dark .text-orange-400 { color: hsl(25 95% 65%) !important; }
+.dark .text-orange-300 { color: hsl(25 95% 70%) !important; }
+
+.dark .bg-orange-100 { background: hsl(25 95% 18%) !important; }
+.dark .bg-orange-500 { background: hsl(25 95% 30%) !important; }
+
+/* ========================================
+   DARK MODE - PINK COLOR VARIANTS
+   ======================================== */
+
+.dark .text-pink-500 { color: hsl(330 81% 60%) !important; }
+.dark .text-pink-700 { color: hsl(330 81% 50%) !important; }
+.dark .text-pink-400 { color: hsl(330 81% 65%) !important; }
+
+.dark .bg-pink-100 { background: hsl(330 81% 18%) !important; }
+.dark .bg-pink-500 { background: hsl(330 81% 30%) !important; }
+.dark .bg-pink-900 { background: hsl(330 81% 20%) !important; }
+
+/* ========================================
+   DARK MODE - YELLOW COLOR VARIANTS
+   ======================================== */
+
+.dark .text-yellow-500 { color: hsl(45 93% 60%) !important; }
+.dark .text-yellow-600 { color: hsl(45 93% 55%) !important; }
+.dark .text-yellow-700 { color: hsl(45 93% 50%) !important; }
+.dark .text-yellow-400 { color: hsl(45 93% 65%) !important; }
+.dark .text-yellow-300 { color: hsl(45 93% 70%) !important; }
+
+.dark .bg-yellow-100 { background: hsl(45 93% 20%) !important; }
+.dark .bg-yellow-200 { background: hsl(45 93% 22%) !important; }
+.dark .bg-yellow-50 { background: hsl(45 93% 15%) !important; }
+.dark .bg-yellow-400 { background: hsl(45 93% 30%) !important; }
+
+/* ========================================
+   DARK MODE - EMERALD/TEAL COLOR VARIANTS
+   ======================================== */
+
+.dark .text-emerald-500 { color: hsl(160 84% 60%) !important; }
+.dark .text-emerald-600 { color: hsl(160 84% 55%) !important; }
+.dark .text-emerald-700 { color: hsl(160 84% 50%) !important; }
+.dark .text-emerald-400 { color: hsl(160 84% 65%) !important; }
+
+.dark .bg-emerald-100 { background: hsl(160 84% 18%) !important; }
+.dark .bg-emerald-50 { background: hsl(160 84% 15%) !important; }
+.dark .bg-emerald-200 { background: hsl(160 84% 20%) !important; }
+
+.dark .text-teal-500 { color: hsl(180 100% 60%) !important; }
+.dark .text-teal-700 { color: hsl(180 100% 50%) !important; }
+.dark .bg-teal-100 { background: hsl(180 100% 18%) !important; }
+.dark .bg-teal-500 { background: hsl(180 100% 30%) !important; }
+
+/* ========================================
+   DARK MODE - SKY COLOR VARIANTS
+   ======================================== */
+
+.dark .text-sky-500 { color: hsl(199 100% 65%) !important; }
+.dark .text-sky-600 { color: hsl(199 100% 60%) !important; }
+.dark .text-sky-700 { color: hsl(199 100% 55%) !important; }
+.dark .text-sky-800 { color: hsl(199 100% 50%) !important; }
+.dark .text-sky-900 { color: hsl(199 100% 45%) !important; }
+
+.dark .bg-sky-100 { background: hsl(199 100% 18%) !important; }
+.dark .bg-sky-50 { background: hsl(199 100% 15%) !important; }
+
+/* ========================================
+   DARK MODE - INDIGO/VIOLET COLOR VARIANTS
+   ======================================== */
+
+.dark .text-indigo-500 { color: hsl(238 83% 60%) !important; }
+.dark .text-indigo-600 { color: hsl(238 83% 55%) !important; }
+.dark .text-indigo-700 { color: hsl(238 83% 50%) !important; }
+
+.dark .bg-indigo-100 { background: hsl(238 83% 18%) !important; }
+.dark .bg-indigo-500 { background: hsl(238 83% 30%) !important; }
+
+.dark .text-violet-300 { color: hsl(270 91% 75%) !important; }
+.dark .text-violet-400 { color: hsl(270 91% 70%) !important; }
+.dark .text-violet-700 { color: hsl(270 91% 55%) !important; }
+.dark .bg-violet-100 { background: hsl(270 91% 18%) !important; }
+.dark .bg-violet-500 { background: hsl(270 91% 30%) !important; }
+
+/* ========================================
+   DARK MODE - GRAY SCALE (ADDITIONAL)
+   ======================================== */
+
+.dark .text-gray-300 { color: hsl(0 0% 75%) !important; }
+.dark .text-gray-500 { color: hsl(0 0% 55%) !important; }
+.dark .text-gray-600 { color: hsl(0 0% 45%) !important; }
+.dark .text-gray-700 { color: hsl(0 0% 40%) !important; }
+
+.dark .bg-gray-100 { background: hsl(0 0% 20%) !important; }
+.dark .bg-gray-50 { background: hsl(0 0% 18%) !important; }
+.dark .bg-gray-600 { background: hsl(0 0% 35%) !important; }
+.dark .bg-gray-700 { background: hsl(0 0% 30%) !important; }
+
+/* ========================================
+   DARK MODE - HOVER STATES FOR COLORED ELEMENTS
+   ======================================== */
+
+.dark .hover\:bg-amber-600:hover { background: hsl(45 93% 65%) !important; }
+.dark .hover\:bg-green-600:hover { background: hsl(142 76% 55%) !important; }
+.dark .hover\:bg-blue-600:hover { background: hsl(217 70% 65%) !important; }
+.dark .hover\:bg-purple-600:hover { background: hsl(262 83% 60%) !important; }
+.dark .hover\:bg-cyan-600:hover { background: hsl(199 100% 60%) !important; }
+.dark .hover\:bg-rose-600:hover { background: hsl(0 91% 60%) !important; }
+.dark .hover\:bg-red-600:hover { background: hsl(0 91% 65%) !important; }
+.dark .hover\:bg-orange-600:hover { background: hsl(25 95% 65%) !important; }
+.dark .hover\:bg-pink-600:hover { background: hsl(330 81% 65%) !important; }
+.dark .hover\:bg-emerald-600:hover { background: hsl(160 84% 55%) !important; }
+
+/* ========================================
+   DARK MODE - POPOVER/DROPDOWN
+   ======================================== */
+
+.dark [role="listbox"],
+.dark [role="menu"],
+.dark .max-h-64.overflow-y-auto,
+.dark .shadow-lg.absolute,
+.dark .shadow-lg.z-50 {
+  background: hsl(var(--surface-elevated)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* ========================================
+    DARK MODE - INPUTS & TEXTAREAS
+    ======================================== */
+
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark input[type="number"],
+.dark input[type="tel"],
+.dark input[type="url"],
+.dark input[type="search"],
+.dark textarea,
+.dark select {
+  background: hsl(var(--input)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+/* ========================================
+    DARK MODE - DIALOG/MODAL OVERRIDES
+    ======================================== */
+
+.dark [role="dialog"],
+.dark [role="alertdialog"] {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* ========================================
+    DARK MODE - ADDITIONAL CARD OVERRIDES
+    ======================================== */
+
+/* Rounded cards with white backgrounds */
+.dark .rounded-xl.bg-white,
+.dark .rounded-lg.bg-white,
+.dark .rounded-2xl.bg-white,
+.dark .rounded-xl.bg-slate-50,
+.dark .rounded-lg.bg-slate-50,
+.dark [class*="rounded"].bg-white,
+.dark [class*="rounded"].bg-slate-50 {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Cards in council rooms and other components */
+.dark .bg-white.rounded-xl.border,
+.dark .bg-white.rounded-lg.border,
+.dark .bg-white.rounded-2xl.border,
+.dark .bg-slate-50.rounded-xl,
+.dark .bg-slate-50.rounded-lg {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Tabs list overrides */
+.dark .TabsList.bg-white,
+.dark .TabsList.bg-slate-50,
+.dark [class*="TabsList"].bg-white {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* ========================================
+    DARK MODE - BADGE OVERRIDES
+    ======================================== */
+
+.dark .bg-slate-100,
+.dark .bg-slate-50 {
+  background: hsl(var(--surface)) !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-700 {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+
+/* ========================================
+    DARK MODE - BUTTON VARIANTS
+    ======================================== */
+
+.dark button[class*="bg-white"] {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.dark button[class*="bg-slate-"],
+.dark button[class*="bg-gray-"] {
+  background: hsl(var(--surface)) !important;
+}
+
+/* ========================================
+    DARK MODE - FORM ELEMENTS
+    ======================================== */
+
+.dark input[type="text"],
+.dark input[type="email"],
+.dark input[type="password"],
+.dark input[type="number"],
+.dark input[type="tel"],
+.dark input[type="url"],
+.dark input[type="search"],
+.dark textarea,
+.dark select {
+  background: hsl(var(--input)) !important;
+  color: hsl(var(--foreground)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+/* ========================================
+    DARK MODE - DIALOG/MODAL OVERRIDES
+    ======================================== */
+
+.dark [role="dialog"],
+.dark [role="alertdialog"] {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* ========================================
+    DARK MODE - PROGRESS & RANGE
+    ======================================== */
+
+.dark progress,
+.dark [role="progressbar"] {
+  background: hsl(var(--background-secondary)) !important;
+}
+
+/* ========================================
+    DARK MODE - SVG/ICON COLORS
+    ======================================== */
+
+.dark .text-slate-300,
+.dark .text-slate-400,
+.dark .text-slate-500 {
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+.dark .text-slate-600,
+.dark .text-slate-700 {
+  color: hsl(var(--foreground-secondary)) !important;
+}
+
+/* ========================================
+    DARK MODE - SPECIFIC COMPONENT FIXES
+    ======================================== */
+
+/* Profile avatar ring */
+.dark .profile-avatar-ring::before {
+  background: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--primary))) !important;
+}
+
+/* Onboarding step markers */
+.dark .onboarding-step::before {
+  background: hsl(var(--border)) !important;
+}
+
+.dark .onboarding-step-marker.pending {
+  background: hsl(var(--background-secondary)) !important;
+  color: hsl(var(--foreground-muted)) !important;
+}
+
+/* ========================================
+    DARK MODE - SELECT COMPONENTS
+    ======================================== */
+
+.dark [data-radix-select-viewport],
+.dark [class*="SelectTrigger"],
+.dark [class*="select-trigger"],
+.dark select,
+.dark [role="listbox"] {
+  background: hsl(var(--surface)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Select dropdown content - ensure visibility */
+.dark [data-radix-select-content],
+.dark [class*="SelectContent"] {
+  background: hsl(var(--popover)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* Select items */
+.dark [data-radix-select-item],
+.dark [class*="SelectItem"] {
+  background: transparent !important;
+}
+
+.dark [data-radix-select-item][data-highlighted],
+.dark [class*="SelectItem"].data-highlighted,
+.dark [class*="SelectItem"][data-state="checked"] {
+  background: hsl(var(--accent)) !important;
+  color: hsl(var(--accent-foreground)) !important;
+}
+
+/* ========================================
+    DARK MODE - ADDITIONAL COMPONENT FIXES
+    ======================================== */
+
+/* Skeleton loading states */
+.dark .animate-pulse {
+  background: hsl(var(--surface-elevated)) !important;
+}
+
+/* Scrollbar in dark mode */
+.dark ::-webkit-scrollbar-track {
+  background: hsl(var(--background-secondary)) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: hsl(var(--border-strong)) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground-muted)) !important;
+}
+
+/* Focus rings */
+.dark .focus-visible\:ring-2:focus-visible {
+  --tw-ring-color: hsl(var(--ring)) !important;
+}
+
+/* Checkbox and radio backgrounds */
+.dark input[type="checkbox"],
+.dark input[type="radio"] {
+  background: hsl(var(--input)) !important;
+  border-color: hsl(var(--border)) !important;
+}
+
+/* ========================================
+   RESPONSIVE DARK MODE
+   ======================================== */
+
+/* Mobile-first dark mode considerations */
+@media (max-width: 640px) {
+  .dark .nav-header {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  
+  .dark .mobile-nav {
+    background: var(--surface);
+    border-color: var(--border);
+  }
+}
+
+/* ========================================
+   PRINT STYLES - RESPECT DARK MODE PREFERENCE
+   ======================================== */
+
+@media print {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+  }
+  
+  * {
+    background: transparent !important;
+    color: black !important;
+  }
+}
+
+
+/* Theme transition animation */
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition: background-color 0.2s ease, color 0.15s ease, border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+
+/* ========================================
+   LIGHT MODE OVERRIDES
+   Scoped to .gcn-app-content (authenticated app pages).
+   Auth, landing, and policy pages retain their branded dark design.
+   Clean, professional light appearance (LinkedIn/Google style).
+   ======================================== */
+
+/* --- Navigation bar light mode --- */
+:root:not(.dark) .nav-header {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+/* --- Dark background overrides (convert dark surfaces to light) --- */
+:root:not(.dark) .gcn-app-content [class*="bg-slate-950"],
+:root:not(.dark) .gcn-app-content [class*="bg-slate-900"] {
+  background-color: #F3F2EF !important;
+}
+
+:root:not(.dark) .gcn-app-content [class*="bg-slate-800"] {
+  background-color: #FFFFFF !important;
+}
+
+:root:not(.dark) .gcn-app-content [class*="bg-slate-700"] {
+  background-color: #F8FAFC !important;
+}
+
+/* Gradient overrides for dark gradients */
+:root:not(.dark) .gcn-app-content [class*="from-slate-800"],
+:root:not(.dark) .gcn-app-content [class*="from-slate-900"],
+:root:not(.dark) .gcn-app-content [class*="to-slate-900"],
+:root:not(.dark) .gcn-app-content [class*="to-slate-800"] {
+  --tw-gradient-from: #FFFFFF !important;
+  --tw-gradient-to: #FAFAFA !important;
+}
+
+/* --- Dark borders to light borders --- */
+:root:not(.dark) .gcn-app-content [class*="border-slate-700"],
+:root:not(.dark) .gcn-app-content [class*="border-slate-800"] {
+  border-color: #E2E8F0 !important;
+}
+
+:root:not(.dark) .gcn-app-content [class*="border-white\\/"],
+:root:not(.dark) .gcn-app-content [class*="border-white/"] {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* --- Gold/Amber accent adjustments for light mode --- */
+:root:not(.dark) .gcn-app-content [class*="text-amber-400"],
+:root:not(.dark) .gcn-app-content [class*="text-amber-300"] {
+  color: #B8860B !important;
+}
+
+/* --- Scrollbar --- */
+:root:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
+:root:not(.dark) ::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+/* --- Cookie banner always stays dark --- */
+:root:not(.dark) [data-testid="cookie-consent-banner"] {
+  color-scheme: dark;
+}
+:root:not(.dark) [data-testid="cookie-consent-banner"] [class*="bg-slate-900"] {
+  background-color: #1E293B !important;
+}
+:root:not(.dark) [data-testid="cookie-consent-banner"] [class*="text-white"] {
+  color: #F8FAFC !important;
+}
+:root:not(.dark) [data-testid="cookie-consent-banner"] [class*="text-slate-400"] {
+  color: #94A3B8 !important;
+}
+
+
+/* --- Smooth scrolling for mobile --- */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- Touch feedback for mobile buttons --- */
+.mobile-only button:active,
+.mobile-only .touch-target:active {
+  transform: scale(0.96);
+  transition: transform 0.1s ease;
+}
+
+/* --- Prevent pull-to-refresh interference on mobile --- */
+.mobile-only {
+  overscroll-behavior-y: contain;
+}
+
+/* --- Focus visible for keyboard navigation --- */
+*:focus-visible {
+  outline: 2px solid var(--gcn-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* --- Better scrollbar for mobile web --- */
+@media (max-width: 767px) {
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+  }
+}
+
+
+/* ========================================
+   SAFE AREA INSET UTILITIES (iOS notch/home indicator)
+   ======================================== */
+
+/* Padding utilities */
+.p-safe-top { padding-top: env(safe-area-inset-top, 0px); }
+.p-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.p-safe-left { padding-left: env(safe-area-inset-left, 0px); }
+.p-safe-right { padding-right: env(safe-area-inset-right, 0px); }
+
+/* Margin utilities */
+.m-safe-top { margin-top: env(safe-area-inset-top, 0px); }
+.m-safe-bottom { margin-bottom: env(safe-area-inset-bottom, 0px); }
+.m-safe-left { margin-left: env(safe-area-inset-left, 0px); }
+.m-safe-right { margin-right: env(safe-area-inset-right, 0px); }
+
+/* Top/Bottom combined utilities for fixed headers/footers */
+.safe-inset-top { 
+  padding-top: env(safe-area-inset-top, 0px); 
+  margin-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-inset-bottom { 
+  padding-bottom: env(safe-area-inset-bottom, 0px); 
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Mobile fixed positioning adjustments */
+@media (max-width: 767px) {
+  .fixed-bottom-nav {
+    bottom: env(safe-area-inset-bottom, 0px);
+  }
+  
+  .fixed-top-nav {
+    top: env(safe-area-inset-top, 0px);
+  }
+  
+  .fab-bottom-above-tabbar {
+    bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+  
+   .fab-bottom-above-tabbar-tooltip {
+     bottom: calc(8rem + env(safe-area-inset-bottom, 0px));
+   }
+ }
+
+/* Height-based safe area spacer utilities (for spacer divs) */
+.h-safe-inset-top {
+  height: env(safe-area-inset-top, 0px);
+}
+
+.h-safe-inset-bottom {
+  height: env(safe-area-inset-bottom, 0px);
+}
+
+/* Hide scrollbar for horizontal-scroll tab strips on mobile */
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

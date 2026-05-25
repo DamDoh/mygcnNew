@@ -1,0 +1,4710 @@
+================================================================================
+COMPREHENSIVE LOCALE AUDIT - DETAILED FINDINGS
+================================================================================
+
+Reference: en.json
+Total reference keys: 3,407
+Languages audited: 33
+
+Aggregate Issues:
+  - Missing keys: 1,723
+  - Empty/placeholder keys: 10,043
+  - Orphaned keys: 759
+  - Total: 12,525
+
+================================================================================
+LANGUAGE: ZH
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (1891)
+----------------------------------------
+  ⚠ common.save
+  ⚠ common.cancel
+  ⚠ common.delete
+  ⚠ common.edit
+  ⚠ common.submit
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.previous
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.agree
+  ⚠ common.disagree
+  ⚠ common.abstain
+  ⚠ common.noVotes
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.optional
+  ⚠ common.required
+  ⚠ common.enabled
+  ⚠ common.disabled
+  ⚠ common.preview
+  ⚠ common.send
+  ⚠ common.view
+  ⚠ common.download
+  ⚠ common.refresh
+  ⚠ common.more
+  ⚠ common.less
+  ⚠ common.create
+  ⚠ common.filter
+  ⚠ common.sort
+  ⚠ common.viewAll
+  ⚠ common.seeMore
+  ⚠ common.seeLess
+  ⚠ common.confirm
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.thisWeek
+  ⚠ common.thisMonth
+  ⚠ common.error
+  ⚠ common.success
+  ⚠ common.warning
+  ⚠ common.info
+  ⚠ common.tryAgain
+  ⚠ common.upload
+  ⚠ common.share
+  ⚠ common.copy
+  ... and 1841 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: KO
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (1350)
+----------------------------------------
+  ⚠ achievements.badges
+  ⚠ achievements.earned
+  ⚠ achievements.howToEarn
+  ⚠ achievements.locked
+  ⚠ achievements.progress
+  ⚠ achievements.yourBadges
+  ⚠ admin.sector
+  ⚠ admin.overview
+  ⚠ admin.users
+  ⚠ admin.content
+  ⚠ admin.moderation
+  ⚠ admin.analytics
+  ⚠ admin.reports
+  ⚠ admin.totalUsers
+  ⚠ admin.totalPosts
+  ⚠ admin.adminsOnly
+  ⚠ admin.allRoles
+  ⚠ admin.allSectors
+  ⚠ admin.connectionsLabel
+  ⚠ admin.geo.rules
+  ⚠ admin.geo.addRule
+  ⚠ admin.geo.map
+  ⚠ admin.geo.logs
+  ⚠ admin.geo.settings
+  ⚠ admin.geo.traffic
+  ⚠ admin.geo.blockMode
+  ⚠ admin.geo.blacklist
+  ⚠ admin.geo.whitelist
+  ⚠ admin.geo.notifications
+  ⚠ admin.geo.blockingRules
+  ⚠ admin.geo.type
+  ⚠ admin.geo.value
+  ⚠ admin.geo.action
+  ⚠ admin.geo.country
+  ⚠ admin.geo.ipAddress
+  ⚠ admin.geo.countryCode
+  ⚠ admin.geo.selectCountry
+  ⚠ admin.geo.block
+  ⚠ admin.geo.allow
+  ⚠ admin.nonAdmins
+  ⚠ admin.roleFilter
+  ⚠ admin.rolePlaceholder
+  ⚠ admin.sectorFilter
+  ⚠ admin.sectorPlaceholder
+  ⚠ admin.view2d
+  ⚠ admin.view3d
+  ⚠ admin.warRoomsLabel
+  ⚠ admin.translation.completion
+  ⚠ admin.translation.keys
+  ⚠ admin.translation.missing
+  ... and 1300 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: HE
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (431)
+----------------------------------------
+  ⚠ common.save
+  ⚠ common.cancel
+  ⚠ common.delete
+  ⚠ common.edit
+  ⚠ common.submit
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.previous
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.agree
+  ⚠ common.abstain
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.required
+  ⚠ common.enabled
+  ⚠ common.disabled
+  ⚠ common.send
+  ⚠ common.view
+  ⚠ common.download
+  ⚠ common.refresh
+  ⚠ common.more
+  ⚠ common.less
+  ⚠ common.create
+  ⚠ common.filter
+  ⚠ common.sort
+  ⚠ common.confirm
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.thisWeek
+  ⚠ common.thisMonth
+  ⚠ common.error
+  ⚠ common.success
+  ⚠ common.warning
+  ⚠ common.info
+  ⚠ common.upload
+  ⚠ common.share
+  ⚠ common.copy
+  ⚠ common.characters
+  ⚠ common.showing
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.apply
+  ⚠ common.reset
+  ⚠ common.clear
+  ⚠ common.done
+  ... and 381 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: AR
+================================================================================
+Status: audited
+Keys present: 3,427 / 3,407
+Extra keys: +20
+
+1. MISSING KEYS (3)
+----------------------------------------
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.quickLinks
+
+2. EMPTY/PLACEHOLDER KEYS (449)
+----------------------------------------
+  ⚠ common.save
+  ⚠ common.cancel
+  ⚠ common.delete
+  ⚠ common.edit
+  ⚠ common.submit
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.agree
+  ⚠ common.all
+  ⚠ common.required
+  ⚠ common.enabled
+  ⚠ common.disabled
+  ⚠ common.send
+  ⚠ common.view
+  ⚠ common.download
+  ⚠ common.refresh
+  ⚠ common.less
+  ⚠ common.create
+  ⚠ common.filter
+  ⚠ common.sort
+  ⚠ common.seeLess
+  ⚠ common.confirm
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.error
+  ⚠ common.success
+  ⚠ common.warning
+  ⚠ common.upload
+  ⚠ common.copy
+  ⚠ common.characters
+  ⚠ common.showing
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.apply
+  ⚠ common.clear
+  ⚠ common.done
+  ⚠ common.skip
+  ⚠ common.finish
+  ⚠ common.start
+  ⚠ common.end
+  ⚠ common.add
+  ⚠ common.remove
+  ⚠ common.update
+  ⚠ common.hide
+  ⚠ common.show
+  ... and 399 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: HA
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (335)
+----------------------------------------
+  ⚠ common.save
+  ⚠ common.cancel
+  ⚠ common.delete
+  ⚠ common.submit
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.agree
+  ⚠ common.abstain
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.send
+  ⚠ common.view
+  ⚠ common.more
+  ⚠ common.less
+  ⚠ common.filter
+  ⚠ common.sort
+  ⚠ common.seeMore
+  ⚠ common.seeLess
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.upload
+  ⚠ common.share
+  ⚠ common.copy
+  ⚠ common.showing
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.clear
+  ⚠ common.done
+  ⚠ common.skip
+  ⚠ common.start
+  ⚠ common.end
+  ⚠ common.add
+  ⚠ common.remove
+  ⚠ common.hide
+  ⚠ common.show
+  ⚠ common.enable
+  ⚠ common.disable
+  ⚠ common.active
+  ⚠ common.draft
+  ⚠ common.photo
+  ⚠ common.invite
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ... and 285 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: YO
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (332)
+----------------------------------------
+  ⚠ common.delete
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.agree
+  ⚠ common.abstain
+  ⚠ common.none
+  ⚠ common.optional
+  ⚠ common.view
+  ⚠ common.create
+  ⚠ common.filter
+  ⚠ common.sort
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.error
+  ⚠ common.warning
+  ⚠ common.info
+  ⚠ common.share
+  ⚠ common.copy
+  ⚠ common.searchPlaceholder
+  ⚠ common.of
+  ⚠ common.apply
+  ⚠ common.reset
+  ⚠ common.clear
+  ⚠ common.done
+  ⚠ common.finish
+  ⚠ common.start
+  ⚠ common.end
+  ⚠ common.hide
+  ⚠ common.disable
+  ⚠ common.rejected
+  ⚠ common.photo
+  ⚠ common.invite
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.overdue
+  ⚠ common.blocked
+  ⚠ common.voting
+  ⚠ common.resources
+  ⚠ common.high
+  ... and 282 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: HI
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (325)
+----------------------------------------
+  ⚠ common.delete
+  ⚠ common.search
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.previous
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.agree
+  ⚠ common.disagree
+  ⚠ common.all
+  ⚠ common.enabled
+  ⚠ common.disabled
+  ⚠ common.send
+  ⚠ common.view
+  ⚠ common.more
+  ⚠ common.less
+  ⚠ common.create
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.success
+  ⚠ common.upload
+  ⚠ common.copy
+  ⚠ common.characters
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.reset
+  ⚠ common.end
+  ⚠ common.remove
+  ⚠ common.update
+  ⚠ common.pending
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.due
+  ⚠ common.justNow
+  ⚠ common.order
+  ⚠ common.total
+  ⚠ common.remaining
+  ⚠ common.tasks
+  ⚠ common.voting
+  ⚠ common.discussion
+  ⚠ common.meetings
+  ⚠ common.member
+  ... and 275 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: NE
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (262)
+----------------------------------------
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.agree
+  ⚠ common.disagree
+  ⚠ common.all
+  ⚠ common.enabled
+  ⚠ common.disabled
+  ⚠ common.more
+  ⚠ common.less
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.success
+  ⚠ common.upload
+  ⚠ common.characters
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.reset
+  ⚠ common.done
+  ⚠ common.update
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.justNow
+  ⚠ common.order
+  ⚠ common.total
+  ⚠ common.remaining
+  ⚠ common.voting
+  ⚠ common.discussion
+  ⚠ common.member
+  ⚠ common.description
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.high
+  ⚠ common.phase
+  ⚠ common.pin
+  ⚠ common.closed
+  ⚠ forms.country
+  ⚠ forms.city
+  ⚠ forms.organization
+  ⚠ forms.description
+  ⚠ forms.venueLocation
+  ... and 212 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: TH
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (248)
+----------------------------------------
+  ⚠ common.delete
+  ⚠ common.edit
+  ⚠ common.submit
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.yes
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.none
+  ⚠ common.disabled
+  ⚠ common.send
+  ⚠ common.view
+  ⚠ common.less
+  ⚠ common.create
+  ⚠ common.filter
+  ⚠ common.copy
+  ⚠ common.of
+  ⚠ common.skip
+  ⚠ common.finish
+  ⚠ common.end
+  ⚠ common.add
+  ⚠ common.remove
+  ⚠ common.hide
+  ⚠ common.show
+  ⚠ common.draft
+  ⚠ common.invite
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.tasks
+  ⚠ common.low
+  ⚠ common.high
+  ⚠ common.critical
+  ⚠ common.phase
+  ⚠ common.status
+  ⚠ common.vote
+  ⚠ common.votes
+  ⚠ common.reply
+  ⚠ common.closed
+  ⚠ common.open
+  ⚠ common.title
+  ⚠ common.revoke
+  ⚠ search.navigate
+  ⚠ search.select
+  ... and 198 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: KK
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (238)
+----------------------------------------
+  ⚠ common.delete
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.and
+  ⚠ common.view
+  ⚠ common.less
+  ⚠ common.create
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.error
+  ⚠ common.success
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.done
+  ⚠ common.add
+  ⚠ common.enable
+  ⚠ common.disable
+  ⚠ common.draft
+  ⚠ common.photo
+  ⚠ common.public
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.justNow
+  ⚠ common.member
+  ⚠ common.low
+  ⚠ common.critical
+  ⚠ common.overview
+  ⚠ common.phase
+  ⚠ common.status
+  ⚠ common.category
+  ⚠ common.pin
+  ⚠ common.closed
+  ⚠ common.open
+  ⚠ forms.country
+  ⚠ forms.city
+  ⚠ forms.organization
+  ⚠ forms.education
+  ⚠ forms.quantity
+  ⚠ forms.account
+  ⚠ nav.feed
+  ⚠ nav.logout
+  ⚠ nav.language
+  ... and 188 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: MS
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (234)
+----------------------------------------
+  ⚠ common.cancel
+  ⚠ common.delete
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.view
+  ⚠ common.more
+  ⚠ common.create
+  ⚠ common.filter
+  ⚠ common.sort
+  ⚠ common.error
+  ⚠ common.copy
+  ⚠ common.finish
+  ⚠ common.start
+  ⚠ common.end
+  ⚠ common.remove
+  ⚠ common.active
+  ⚠ common.draft
+  ⚠ common.photo
+  ⚠ common.public
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.due
+  ⚠ common.messages
+  ⚠ common.member
+  ⚠ common.phase
+  ⚠ common.vote
+  ⚠ common.votes
+  ⚠ common.reply
+  ⚠ common.pin
+  ⚠ common.open
+  ⚠ common.title
+  ⚠ forms.title
+  ⚠ forms.account
+  ⚠ nav.events
+  ⚠ nav.certificates
+  ⚠ nav.impact
+  ⚠ nav.search
+  ⚠ auth.email
+  ⚠ auth.or
+  ... and 184 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: SW
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (229)
+----------------------------------------
+  ⚠ common.delete
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.yes
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.optional
+  ⚠ common.send
+  ⚠ common.download
+  ⚠ common.more
+  ⚠ common.less
+  ⚠ common.create
+  ⚠ common.filter
+  ⚠ common.sort
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.warning
+  ⚠ common.upload
+  ⚠ common.of
+  ⚠ common.apply
+  ⚠ common.clear
+  ⚠ common.skip
+  ⚠ common.start
+  ⚠ common.remove
+  ⚠ common.hide
+  ⚠ common.disable
+  ⚠ common.photo
+  ⚠ common.invite
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.order
+  ⚠ common.total
+  ⚠ common.tasks
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.high
+  ⚠ common.phase
+  ⚠ common.status
+  ⚠ common.votes
+  ⚠ common.reply
+  ⚠ forms.country
+  ⚠ forms.city
+  ⚠ forms.education
+  ⚠ forms.languages
+  ... and 179 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: CS
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (227)
+----------------------------------------
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.less
+  ⚠ common.filter
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.error
+  ⚠ common.share
+  ⚠ common.copy
+  ⚠ common.of
+  ⚠ common.clear
+  ⚠ common.end
+  ⚠ common.hide
+  ⚠ common.draft
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.info
+  ⚠ common.tasks
+  ⚠ common.member
+  ⚠ common.description
+  ⚠ common.low
+  ⚠ common.phase
+  ⚠ common.votes
+  ⚠ common.pin
+  ⚠ common.title
+  ⚠ forms.password
+  ⚠ forms.country
+  ⚠ forms.city
+  ⚠ forms.title
+  ⚠ forms.description
+  ⚠ forms.tierDescription
+  ⚠ forms.account
+  ⚠ forms.streetAddress
+  ⚠ forms.postalCode
+  ⚠ nav.home
+  ⚠ nav.logout
+  ⚠ nav.language
+  ⚠ nav.impact
+  ⚠ auth.password
+  ... and 177 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: KY
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (225)
+----------------------------------------
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.agree
+  ⚠ common.all
+  ⚠ common.view
+  ⚠ common.create
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.error
+  ⚠ common.characters
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.done
+  ⚠ common.end
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.justNow
+  ⚠ common.order
+  ⚠ common.tasks
+  ⚠ common.member
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.overview
+  ⚠ common.phase
+  ⚠ common.pin
+  ⚠ common.closed
+  ⚠ common.open
+  ⚠ common.title
+  ⚠ forms.country
+  ⚠ forms.city
+  ⚠ forms.organization
+  ⚠ forms.education
+  ⚠ forms.title
+  ⚠ forms.quantity
+  ⚠ forms.assignTo
+  ⚠ forms.account
+  ⚠ nav.home
+  ⚠ nav.feed
+  ⚠ nav.logout
+  ... and 175 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: TR
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (224)
+----------------------------------------
+  ⚠ auth.and
+  ⚠ auth.or
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.countryPlaceholder
+  ⚠ auth.password
+  ⚠ common.active
+  ⚠ common.all
+  ⚠ common.and
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.end
+  ⚠ common.info
+  ⚠ common.more
+  ⚠ common.no
+  ⚠ common.none
+  ⚠ common.or
+  ⚠ common.page
+  ⚠ common.today
+  ⚠ common.yes
+  ⚠ common.public
+  ⚠ common.order
+  ⚠ common.member
+  ⚠ common.description
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.phase
+  ⚠ common.status
+  ⚠ common.vote
+  ⚠ common.votes
+  ⚠ common.open
+  ⚠ compliance.descPlaceholder
+  ⚠ compliance.orderPlaceholder
+  ⚠ compliance.archiveBtn
+  ⚠ compliance.namePlaceholder
+  ⚠ councilRooms.active
+  ⚠ councilRooms.brainstorm.idea
+  ⚠ councilRooms.brainstorm.archive
+  ⚠ councilRooms.enhancedActionPlan.taskDescription
+  ⚠ councilRooms.enhancedActionPlan.low
+  ⚠ councilRooms.enhancedActionPlan.medium
+  ⚠ councilRooms.enhancedActionPlan.assignTo
+  ⚠ councilRooms.enhancedActionPlan.phaseDescription
+  ⚠ councilRooms.team.assignTo
+  ⚠ councilRooms.analytics.remaining
+  ⚠ councilRooms.analytics.task
+  ... and 174 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: TK
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (217)
+----------------------------------------
+  ⚠ common.back
+  ⚠ common.previous
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.less
+  ⚠ common.yesterday
+  ⚠ common.thisMonth
+  ⚠ common.error
+  ⚠ common.characters
+  ⚠ common.of
+  ⚠ common.done
+  ⚠ common.start
+  ⚠ common.active
+  ⚠ common.draft
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.progress
+  ⚠ common.total
+  ⚠ common.remaining
+  ⚠ common.member
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.high
+  ⚠ common.closed
+  ⚠ common.open
+  ⚠ common.title
+  ⚠ common.titleRequired
+  ⚠ common.unmute
+  ⚠ forms.country
+  ⚠ forms.city
+  ⚠ forms.organization
+  ⚠ forms.education
+  ⚠ forms.sector
+  ⚠ forms.title
+  ⚠ forms.account
+  ⚠ nav.home
+  ⚠ nav.feed
+  ⚠ nav.logout
+  ⚠ nav.language
+  ⚠ nav.impact
+  ⚠ auth.login
+  ⚠ auth.sector
+  ... and 167 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: TG
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (208)
+----------------------------------------
+  ⚠ common.next
+  ⚠ common.previous
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.view
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.error
+  ⚠ common.warning
+  ⚠ common.of
+  ⚠ common.done
+  ⚠ common.end
+  ⚠ common.active
+  ⚠ common.draft
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.justNow
+  ⚠ common.member
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.pin
+  ⚠ common.closed
+  ⚠ common.title
+  ⚠ forms.password
+  ⚠ forms.city
+  ⚠ forms.account
+  ⚠ nav.home
+  ⚠ nav.feed
+  ⚠ nav.language
+  ⚠ landing.cta.signIn
+  ⚠ auth.login
+  ⚠ auth.password
+  ⚠ auth.signIn
+  ⚠ auth.dialCode
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.or
+  ⚠ auth.and
+  ⚠ sectors.F.shortName
+  ⚠ feed.title
+  ⚠ feed.post
+  ... and 158 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: UK
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (194)
+----------------------------------------
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.search
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.success
+  ⚠ common.yesterday
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.less
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.seeLess
+  ⚠ common.of
+  ⚠ common.photo
+  ⚠ common.justNow
+  ⚠ common.member
+  ⚠ common.description
+  ⚠ common.overview
+  ⚠ common.phase
+  ⚠ common.pin
+  ⚠ common.title
+  ⚠ forms.city
+  ⚠ forms.languages
+  ⚠ forms.dueDate
+  ⚠ nav.events
+  ⚠ nav.councilRooms
+  ⚠ nav.logout
+  ⚠ nav.language
+  ⚠ nav.impact
+  ⚠ nav.search
+  ⚠ landing.cta.signIn
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.or
+  ⚠ auth.and
+  ⚠ sectors.F.shortName
+  ⚠ sectors.G.shortName
+  ⚠ feed.photo
+  ⚠ feed.points
+  ⚠ feed.going
+  ⚠ feed.in
+  ⚠ feed.min
+  ⚠ feed.new
+  ... and 144 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: MN
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (192)
+----------------------------------------
+  ⚠ common.edit
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.previous
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.view
+  ⚠ common.download
+  ⚠ common.less
+  ⚠ common.error
+  ⚠ common.of
+  ⚠ common.start
+  ⚠ common.add
+  ⚠ common.hide
+  ⚠ common.photo
+  ⚠ common.invite
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.justNow
+  ⚠ common.total
+  ⚠ common.resources
+  ⚠ common.low
+  ⚠ common.high
+  ⚠ common.overview
+  ⚠ common.votes
+  ⚠ common.pin
+  ⚠ forms.country
+  ⚠ forms.city
+  ⚠ forms.languages
+  ⚠ forms.assignTo
+  ⚠ forms.account
+  ⚠ forms.phone
+  ⚠ nav.home
+  ⚠ nav.feed
+  ⚠ nav.logout
+  ⚠ nav.language
+  ⚠ nav.impact
+  ⚠ nav.search
+  ⚠ auth.email
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.countryPlaceholder
+  ... and 142 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: RO
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (183)
+----------------------------------------
+  ⚠ common.save
+  ⚠ common.cancel
+  ⚠ common.edit
+  ⚠ common.back
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.create
+  ⚠ common.sort
+  ⚠ common.yesterday
+  ⚠ common.copy
+  ⚠ common.of
+  ⚠ common.clear
+  ⚠ common.done
+  ⚠ common.show
+  ⚠ common.active
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.info
+  ⚠ common.total
+  ⚠ common.voting
+  ⚠ common.medium
+  ⚠ common.phase
+  ⚠ common.status
+  ⚠ common.vote
+  ⚠ common.pin
+  ⚠ common.pinned
+  ⚠ common.title
+  ⚠ forms.country
+  ⚠ forms.city
+  ⚠ forms.languages
+  ⚠ forms.title
+  ⚠ forms.account
+  ⚠ nav.home
+  ⚠ nav.language
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.countryPlaceholder
+  ⚠ auth.or
+  ⚠ auth.and
+  ⚠ sectors.A.shortName
+  ⚠ feed.like
+  ⚠ feed.in
+  ⚠ feed.tomorrow
+  ... and 133 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: PL
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (182)
+----------------------------------------
+  ⚠ auth.and
+  ⚠ auth.or
+  ⚠ auth.login
+  ⚠ auth.countryPlaceholder
+  ⚠ auth.password
+  ⚠ common.active
+  ⚠ common.all
+  ⚠ common.and
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.end
+  ⚠ common.more
+  ⚠ common.no
+  ⚠ common.none
+  ⚠ common.or
+  ⚠ common.page
+  ⚠ common.today
+  ⚠ common.yes
+  ⚠ common.clear
+  ⚠ common.characters
+  ⚠ common.of
+  ⚠ common.showing
+  ⚠ common.description
+  ⚠ common.low
+  ⚠ common.phase
+  ⚠ common.votes
+  ⚠ common.title
+  ⚠ compliance.descPlaceholder
+  ⚠ compliance.namePlaceholder
+  ⚠ compliance.titlePlaceholder
+  ⚠ councilRooms.active
+  ⚠ councilRooms.enhancedActionPlan.taskDescription
+  ⚠ councilRooms.enhancedActionPlan.low
+  ⚠ councilRooms.enhancedActionPlan.phaseDescription
+  ⚠ councilRooms.analytics.votes
+  ⚠ councilRooms.roomDescription
+  ⚠ councilRooms.teams.description
+  ⚠ councilRooms.teams.leadLabel
+  ⚠ councilRooms.decisionItems.result
+  ⚠ councilRooms.decisionItems.description
+  ⚠ councilRooms.invite.role
+  ⚠ councilRooms.discussions.by
+  ⚠ councilRooms.roles.leader
+  ⚠ councilRooms.subgroups.description
+  ⚠ councilRooms.subgroups.leadLabel
+  ... and 132 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: VI
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (174)
+----------------------------------------
+  ⚠ common.save
+  ⚠ common.cancel
+  ⚠ common.delete
+  ⚠ common.submit
+  ⚠ common.close
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.send
+  ⚠ common.view
+  ⚠ common.more
+  ⚠ common.create
+  ⚠ common.filter
+  ⚠ common.error
+  ⚠ common.characters
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.clear
+  ⚠ common.add
+  ⚠ common.remove
+  ⚠ common.hide
+  ⚠ common.enable
+  ⚠ common.disable
+  ⚠ common.photo
+  ⚠ common.invite
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.qrCodeAlt
+  ⚠ common.low
+  ⚠ common.high
+  ⚠ common.category
+  ⚠ common.pin
+  ⚠ common.open
+  ⚠ forms.description
+  ⚠ forms.tierDescription
+  ⚠ nav.profile
+  ⚠ auth.or
+  ⚠ auth.and
+  ⚠ sectors.D.shortName
+  ⚠ feed.post
+  ⚠ feed.like
+  ⚠ feed.photo
+  ⚠ feed.points
+  ⚠ feed.in
+  ... and 124 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: HU
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (167)
+----------------------------------------
+  ⚠ auth.and
+  ⚠ auth.or
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.addressPlaceholder
+  ⚠ common.active
+  ⚠ common.all
+  ⚠ common.and
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.end
+  ⚠ common.info
+  ⚠ common.more
+  ⚠ common.no
+  ⚠ common.none
+  ⚠ common.or
+  ⚠ common.page
+  ⚠ common.today
+  ⚠ common.yes
+  ⚠ common.photo
+  ⚠ common.seeMore
+  ⚠ common.of
+  ⚠ common.previous
+  ⚠ common.remaining
+  ⚠ common.discussion
+  ⚠ common.member
+  ⚠ common.high
+  ⚠ common.phase
+  ⚠ common.pin
+  ⚠ common.closed
+  ⚠ common.title
+  ⚠ common.titleRequired
+  ⚠ compliance.urlPlaceholder
+  ⚠ compliance.namePlaceholder
+  ⚠ compliance.titlePlaceholder
+  ⚠ councilRooms.active
+  ⚠ councilRooms.brainstorm.idea
+  ⚠ councilRooms.enhancedActionPlan.high
+  ⚠ councilRooms.resourceUrl
+  ⚠ councilRooms.analytics.members
+  ⚠ councilRooms.analytics.points
+  ⚠ councilRooms.impact.title
+  ⚠ councilRooms.teams.members
+  ⚠ councilRooms.discussions.by
+  ⚠ councilRooms.subgroups.name
+  ⚠ councilRooms.subgroups.members
+  ... and 117 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: RU
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (167)
+----------------------------------------
+  ⚠ common.search
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.more
+  ⚠ common.seeMore
+  ⚠ common.yesterday
+  ⚠ common.of
+  ⚠ common.end
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.due
+  ⚠ common.order
+  ⚠ common.total
+  ⚠ common.member
+  ⚠ common.overview
+  ⚠ common.phase
+  ⚠ forms.city
+  ⚠ forms.languages
+  ⚠ forms.dueDate
+  ⚠ nav.feed
+  ⚠ nav.logout
+  ⚠ nav.language
+  ⚠ nav.search
+  ⚠ landing.cta.signIn
+  ⚠ auth.login
+  ⚠ auth.signIn
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.or
+  ⚠ auth.and
+  ⚠ sectors.F.shortName
+  ⚠ feed.title
+  ⚠ feed.photo
+  ⚠ feed.points
+  ⚠ feed.going
+  ⚠ feed.in
+  ⚠ feed.min
+  ⚠ feed.new
+  ⚠ feed.ago
+  ⚠ feed.rsvp
+  ... and 117 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: PT
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (162)
+----------------------------------------
+  ⚠ auth.and
+  ⚠ auth.or
+  ⚠ auth.sector
+  ⚠ auth.countryPlaceholder
+  ⚠ auth.password
+  ⚠ common.active
+  ⚠ common.all
+  ⚠ common.and
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.end
+  ⚠ common.more
+  ⚠ common.no
+  ⚠ common.none
+  ⚠ common.or
+  ⚠ common.page
+  ⚠ common.today
+  ⚠ common.yes
+  ⚠ common.clear
+  ⚠ common.skip
+  ⚠ common.photo
+  ⚠ common.of
+  ⚠ common.order
+  ⚠ common.total
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.high
+  ⚠ common.phase
+  ⚠ common.vote
+  ⚠ common.votes
+  ⚠ common.open
+  ⚠ compliance.orderPlaceholder
+  ⚠ compliance.urlPlaceholder
+  ⚠ compliance.namePlaceholder
+  ⚠ councilRooms.active
+  ⚠ councilRooms.brainstorm.idea
+  ⚠ councilRooms.enhancedActionPlan.low
+  ⚠ councilRooms.enhancedActionPlan.medium
+  ⚠ councilRooms.enhancedActionPlan.high
+  ⚠ councilRooms.resourceUrl
+  ⚠ councilRooms.analytics.votes
+  ⚠ councilRooms.invite.active
+  ⚠ councilRooms.invite.uses
+  ⚠ councilRooms.discussions.by
+  ⚠ councilRooms.roles.leader
+  ... and 112 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: FR
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (156)
+----------------------------------------
+  ⚠ auth.and
+  ⚠ auth.or
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.countryPlaceholder
+  ⚠ common.active
+  ⚠ common.all
+  ⚠ common.and
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.end
+  ⚠ common.more
+  ⚠ common.no
+  ⚠ common.none
+  ⚠ common.or
+  ⚠ common.page
+  ⚠ common.today
+  ⚠ common.yes
+  ⚠ common.clear
+  ⚠ common.photo
+  ⚠ common.of
+  ⚠ common.total
+  ⚠ common.voting
+  ⚠ common.medium
+  ⚠ common.high
+  ⚠ common.phase
+  ⚠ common.vote
+  ⚠ common.votes
+  ⚠ common.closed
+  ⚠ common.title
+  ⚠ compliance.urlPlaceholder
+  ⚠ compliance.namePlaceholder
+  ⚠ compliance.titlePlaceholder
+  ⚠ councilRooms.active
+  ⚠ councilRooms.brainstorm.idea
+  ⚠ councilRooms.enhancedActionPlan.medium
+  ⚠ councilRooms.enhancedActionPlan.high
+  ⚠ councilRooms.resourceUrl
+  ⚠ councilRooms.analytics.task
+  ⚠ councilRooms.analytics.votes
+  ⚠ councilRooms.teams.leadLabel
+  ⚠ councilRooms.invite.active
+  ⚠ councilRooms.invite.role
+  ⚠ councilRooms.discussions.by
+  ⚠ councilRooms.roles.leader
+  ⚠ councilRooms.subgroups.name
+  ... and 106 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: KM
+================================================================================
+Status: audited
+Keys present: 3,427 / 3,407
+Extra keys: +20
+
+1. MISSING KEYS (3)
+----------------------------------------
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.quickLinks
+
+2. EMPTY/PLACEHOLDER KEYS (202)
+----------------------------------------
+  ⚠ common.delete
+  ⚠ common.close
+  ⚠ common.previous
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.none
+  ⚠ common.send
+  ⚠ common.view
+  ⚠ common.download
+  ⚠ common.less
+  ⚠ common.filter
+  ⚠ common.thisMonth
+  ⚠ common.error
+  ⚠ common.copy
+  ⚠ common.characters
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.continue
+  ⚠ common.skip
+  ⚠ common.remove
+  ⚠ common.hide
+  ⚠ common.enable
+  ⚠ common.disable
+  ⚠ common.active
+  ⚠ common.online
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.justNow
+  ⚠ common.messages
+  ⚠ common.total
+  ⚠ common.remaining
+  ⚠ common.resources
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.high
+  ⚠ common.open
+  ⚠ forms.languages
+  ⚠ forms.sector
+  ⚠ forms.account
+  ⚠ nav.language
+  ⚠ nav.badges
+  ⚠ landing.cta.signIn
+  ... and 152 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: UZ
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (145)
+----------------------------------------
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.today
+  ⚠ common.yesterday
+  ⚠ common.error
+  ⚠ common.characters
+  ⚠ common.of
+  ⚠ common.active
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.justNow
+  ⚠ common.total
+  ⚠ common.member
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.pin
+  ⚠ common.closed
+  ⚠ common.open
+  ⚠ forms.password
+  ⚠ forms.account
+  ⚠ nav.feed
+  ⚠ nav.language
+  ⚠ auth.password
+  ⚠ auth.sector
+  ⚠ auth.dialCode
+  ⚠ auth.or
+  ⚠ auth.and
+  ⚠ sectors.F.shortName
+  ⚠ feed.title
+  ⚠ feed.comment
+  ⚠ feed.liked
+  ⚠ feed.photo
+  ⚠ feed.remindMe
+  ⚠ feed.min
+  ⚠ feed.new
+  ⚠ feed.active
+  ⚠ feed.statusActive
+  ⚠ feed.ago
+  ⚠ feed.rsvp
+  ⚠ feed.trending
+  ⚠ feed.trendingScore
+  ⚠ feed.reportSpam
+  ... and 95 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: ES
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (141)
+----------------------------------------
+  ⚠ auth.and
+  ⚠ auth.or
+  ⚠ auth.countryPlaceholder
+  ⚠ common.active
+  ⚠ common.all
+  ⚠ common.and
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.end
+  ⚠ common.more
+  ⚠ common.no
+  ⚠ common.none
+  ⚠ common.or
+  ⚠ common.page
+  ⚠ common.today
+  ⚠ common.yes
+  ⚠ common.clear
+  ⚠ common.photo
+  ⚠ common.of
+  ⚠ common.order
+  ⚠ common.total
+  ⚠ common.low
+  ⚠ common.medium
+  ⚠ common.high
+  ⚠ common.phase
+  ⚠ common.vote
+  ⚠ common.votes
+  ⚠ common.retry
+  ⚠ compliance.orderPlaceholder
+  ⚠ compliance.urlPlaceholder
+  ⚠ councilRooms.active
+  ⚠ councilRooms.enhancedActionPlan.low
+  ⚠ councilRooms.enhancedActionPlan.medium
+  ⚠ councilRooms.enhancedActionPlan.high
+  ⚠ councilRooms.resourceUrl
+  ⚠ councilRooms.analytics.task
+  ⚠ councilRooms.analytics.votes
+  ⚠ councilRooms.invite.uses
+  ⚠ councilRooms.discussions.by
+  ⚠ councilRooms.roles.leader
+  ⚠ councilRooms.highPriority
+  ⚠ councilRooms.resourceVideo
+  ⚠ councilRooms.lowPriority
+  ⚠ councilRooms.resourceType
+  ⚠ councilRooms.mediumPriority
+  ... and 91 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: BG
+================================================================================
+Status: audited
+Keys present: 3,427 / 3,407
+Extra keys: +20
+
+1. MISSING KEYS (3)
+----------------------------------------
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.quickLinks
+
+2. EMPTY/PLACEHOLDER KEYS (183)
+----------------------------------------
+  ⚠ common.search
+  ⚠ common.back
+  ⚠ common.next
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.more
+  ⚠ common.seeMore
+  ⚠ common.yesterday
+  ⚠ common.of
+  ⚠ common.start
+  ⚠ common.end
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.due
+  ⚠ common.order
+  ⚠ common.total
+  ⚠ common.inProgress
+  ⚠ common.meetings
+  ⚠ common.member
+  ⚠ common.low
+  ⚠ common.phase
+  ⚠ common.pin
+  ⚠ forms.city
+  ⚠ forms.languages
+  ⚠ forms.dueDate
+  ⚠ forms.streetAddress
+  ⚠ nav.feed
+  ⚠ nav.logout
+  ⚠ nav.language
+  ⚠ nav.search
+  ⚠ landing.cta.signIn
+  ⚠ auth.login
+  ⚠ auth.signIn
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.or
+  ⚠ auth.and
+  ⚠ feed.title
+  ⚠ feed.photo
+  ⚠ feed.points
+  ⚠ feed.going
+  ⚠ feed.in
+  ... and 133 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: ZU
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (123)
+----------------------------------------
+  ⚠ common.delete
+  ⚠ common.edit
+  ⚠ common.search
+  ⚠ common.close
+  ⚠ common.back
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.agree
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.view
+  ⚠ common.download
+  ⚠ common.create
+  ⚠ common.yesterday
+  ⚠ common.of
+  ⚠ common.skip
+  ⚠ common.finish
+  ⚠ common.start
+  ⚠ common.end
+  ⚠ common.remove
+  ⚠ common.hide
+  ⚠ common.invite
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.order
+  ⚠ common.status
+  ⚠ common.vote
+  ⚠ common.pin
+  ⚠ common.open
+  ⚠ forms.country
+  ⚠ nav.logout
+  ⚠ nav.language
+  ⚠ nav.search
+  ⚠ auth.countryPlaceholder
+  ⚠ auth.or
+  ⚠ auth.and
+  ⚠ feed.connect
+  ⚠ feed.notGoing
+  ⚠ feed.in
+  ⚠ feed.upcoming
+  ⚠ feed.rsvp
+  ⚠ feed.delete
+  ⚠ feed.edit
+  ... and 73 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: FIL
+================================================================================
+Status: audited
+Keys present: 3,371 / 3,407
+Extra keys: -36
+
+1. MISSING KEYS (59)
+----------------------------------------
+  ✗ crisis.checkmark
+  ✗ crisis.emergencyNotice
+  ✗ crisis.errorPrefix
+  ✗ crisis.flagAria
+  ✗ crisis.flagReasonLabel
+  ✗ crisis.flagTitle
+  ✗ crisis.modalTitle
+  ✗ crisis.notesLabel
+  ✗ crisis.notesPlaceholder
+  ✗ crisis.reasons.abuse
+  ✗ crisis.reasons.abuseDesc
+  ✗ crisis.reasons.other
+  ✗ crisis.reasons.otherDesc
+  ✗ crisis.reasons.selfHarm
+  ✗ crisis.reasons.selfHarmDesc
+  ✗ crisis.reasons.suicide
+  ✗ crisis.reasons.suicideDesc
+  ✗ crisis.reasons.trafficking
+  ✗ crisis.reasons.traffickingDesc
+  ✗ crisis.severity.critical
+  ✗ crisis.severity.high
+  ✗ crisis.severity.low
+  ✗ crisis.severity.medium
+  ✗ crisis.severityLabel
+  ✗ crisis.submitConfirmation
+  ✗ crisis.submitReport
+  ✗ crisis.submitting
+  ✗ crisis.thankYou
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.messages
+  ✗ nav.quickLinks
+  ✗ pwa.active
+  ✗ pwa.blocked
+  ✗ pwa.enable
+  ✗ pwa.enabled
+  ✗ pwa.inactive
+  ✗ pwa.installApp
+  ✗ pwa.installed
+  ✗ pwa.notInstallable
+  ✗ pwa.notSupported
+  ✗ pwa.offlineSupport
+  ✗ search.clearAllFilters
+  ✗ search.facets.apply
+  ✗ search.facets.clearAll
+  ✗ search.facets.country
+  ✗ search.facets.date
+  ✗ search.facets.eventType
+  ✗ search.facets.hub
+  ✗ search.facets.language
+  ✗ search.facets.sector
+  ✗ search.facets.skills
+  ✗ search.facets.status
+  ✗ search.facets.tags
+  ✗ search.facets.title
+  ✗ search.filters.title
+  ✗ search.loadingFacets
+  ✗ settings.app
+  ✗ settings.appDescription
+
+2. EMPTY/PLACEHOLDER KEYS (106)
+----------------------------------------
+  ⚠ common.submit
+  ⚠ common.close
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.of
+  ⚠ common.hide
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.due
+  ⚠ common.error
+  ⚠ common.phase
+  ⚠ common.pin
+  ⚠ common.open
+  ⚠ forms.country
+  ⚠ forms.quantity
+  ⚠ forms.account
+  ⚠ nav.home
+  ⚠ nav.language
+  ⚠ nav.search
+  ⚠ auth.countryPlaceholder
+  ⚠ auth.and
+  ⚠ auth.or
+  ⚠ feed.in
+  ⚠ feed.min
+  ⚠ feed.tomorrow
+  ⚠ feed.new
+  ⚠ feed.rsvp
+  ⚠ feed.likesCount
+  ⚠ feed.report
+  ⚠ feed.votes
+  ⚠ feed.poll
+  ⚠ feed.live
+  ⚠ feed.reactions.like
+  ⚠ feed.reactions.love
+  ⚠ feed.reactions.haha
+  ⚠ feed.reactions.wow
+  ⚠ feed.reactions.sad
+  ⚠ feed.reactions.angry
+  ⚠ solutions.price
+  ⚠ events.inPerson
+  ⚠ events.tickets.quantity
+  ... and 56 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+LANGUAGE: DE
+================================================================================
+Status: audited
+Keys present: 3,427 / 3,407
+Extra keys: +20
+
+1. MISSING KEYS (3)
+----------------------------------------
+  ✗ landing.googleOneTapHint
+  ✗ nav.menu
+  ✗ nav.quickLinks
+
+2. EMPTY/PLACEHOLDER KEYS (141)
+----------------------------------------
+  ⚠ common.yes
+  ⚠ common.no
+  ⚠ common.or
+  ⚠ common.and
+  ⚠ common.all
+  ⚠ common.none
+  ⚠ common.more
+  ⚠ common.today
+  ⚠ common.of
+  ⚠ common.page
+  ⚠ common.end
+  ⚠ common.active
+  ⚠ common.photo
+  ⚠ common.days.sun
+  ⚠ common.days.mon
+  ⚠ common.days.tue
+  ⚠ common.days.wed
+  ⚠ common.days.thu
+  ⚠ common.days.fri
+  ⚠ common.days.sat
+  ⚠ common.info
+  ⚠ common.remaining
+  ⚠ common.high
+  ⚠ common.phase
+  ⚠ common.pin
+  ⚠ common.open
+  ⚠ common.title
+  ⚠ forms.country
+  ⚠ forms.city
+  ⚠ forms.title
+  ⚠ forms.maxAttendees
+  ⚠ forms.quantity
+  ⚠ forms.minTrustScore
+  ⚠ forms.account
+  ⚠ auth.cityPlaceholder
+  ⚠ auth.countryPlaceholder
+  ⚠ auth.or
+  ⚠ auth.and
+  ⚠ sectors.A.shortName
+  ⚠ feed.photo
+  ⚠ feed.new
+  ⚠ feed.active
+  ⚠ feed.statusActive
+  ⚠ feed.ago
+  ⚠ feed.rsvp
+  ⚠ feed.likesCount
+  ⚠ feed.in
+  ⚠ feed.live
+  ⚠ feed.min
+  ⚠ feed.reactions.like
+  ... and 91 more
+
+3. ORPHANED KEYS (23)
+----------------------------------------
+  + feed.cancel
+  + feed.commentActions
+  + feed.commentBy
+  + feed.commentEmpty
+  + feed.commentsSection
+  + feed.confirmDeleteComment
+  + feed.deleteComment
+  + feed.editComment
+  + feed.edited
+  + feed.emojiHelp
+  + feed.postComment
+  + feed.reactToComment
+  + feed.reactionFailed
+  + feed.reactions.angry
+  + feed.reactions.haha
+  + feed.reactions.like
+  + feed.reactions.love
+  + feed.reactions.sad
+  + feed.reactions.wow
+  + feed.replyToComment
+  + feed.retryingComment
+  + feed.submitReply
+  + feed.viewMoreComments
+
+================================================================================
+END OF REPORT
+================================================================================

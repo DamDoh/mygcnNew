@@ -1,0 +1,541 @@
+{
+  "summary": {
+    "total_tests": 15,
+    "passed_tests": 15,
+    "success_rate": 100.0,
+    "timestamp": "2026-03-20T22:08:50.763036"
+  },
+  "test_results": [
+    {
+      "name": "Root API",
+      "method": "GET",
+      "endpoint": "",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "GCN - Global Council of Nations API",
+        "version": "1.0.0"
+      }
+    },
+    {
+      "name": "Get Sectors",
+      "method": "GET",
+      "endpoint": "sectors",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "sectors": {
+          "A": {
+            "name": "Arts & Entertainment",
+            "color": "#6B4C9A"
+          },
+          "B": {
+            "name": "Business & Commerce",
+            "color": "#2A4B7C"
+          },
+          "C": {
+            "name": "Church & Spirituality",
+            "color": "#B8860B"
+          },
+          "D": {
+            "name": "Doctors & Healthcare",
+            "color": "#2E8B57"
+          },
+          "E": {
+            "name": "Education & Academia",
+            "color": "#B05B3B"
+          },
+          "F": {
+            "name": "Family & Community",
+            "color": "#9F5F80"
+          },
+          "G": {
+            "name": "Government & Law",
+            "color": "#4A5568"
+          }
+        }
+      }
+    },
+    {
+      "name": "User Registration",
+      "method": "POST",
+      "endpoint": "auth/register",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMTdmMTg2ZTktMzJiZS00ZDczLThhZjktN2RmNWU2ZmM1ZGUxIiwiZXhwIjoxNzc0MTMwOTE4fQ.sX_vx6TAAVKUduuxGad1vanYDGbcEItI-7q62noz3IE",
+        "user": {
+          "id": "17f186e9-32be-4d73-8af9-7df5e6fc5de1",
+          "email": "test_user_220838@gcntest.com",
+          "full_name": "Test User 220838",
+          "sector": "B",
+          "headline": "Test Business Leader",
+          "country": "United States",
+          "city": "New York",
+          "bio": null,
+          "avatar_url": null,
+          "trust_score": 0,
+          "membership_tier": "observer",
+          "is_verified": false,
+          "impact_points": 0,
+          "profile_completeness": 30,
+          "linkedin_url": null,
+          "website_url": null,
+          "created_at": "2026-03-20T22:08:38.376624+00:00",
+          "email_verified": false,
+          "badges": [
+            "newcomer"
+          ],
+          "connections_count": 0,
+          "solutions_count": 0,
+          "events_attended": 0,
+          "vouches_received": 0,
+          "milestones_completed": 0,
+          "mentorship_count": 0,
+          "onboarding_day": 1
+        }
+      }
+    },
+    {
+      "name": "Get Current User",
+      "method": "GET",
+      "endpoint": "auth/me",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "17f186e9-32be-4d73-8af9-7df5e6fc5de1",
+        "email": "test_user_220838@gcntest.com",
+        "full_name": "Test User 220838",
+        "sector": "B",
+        "headline": "Test Business Leader",
+        "country": "United States",
+        "city": "New York",
+        "bio": null,
+        "avatar_url": null,
+        "trust_score": 0,
+        "membership_tier": "bronze",
+        "is_verified": false,
+        "impact_points": 50,
+        "profile_completeness": 30,
+        "linkedin_url": null,
+        "website_url": null,
+        "created_at": "2026-03-20T22:08:38.376624+00:00",
+        "email_verified": false,
+        "badges": [
+          "newcomer"
+        ],
+        "connections_count": 0,
+        "solutions_count": 0,
+        "events_attended": 0,
+        "vouches_received": 0,
+        "milestones_completed": 0,
+        "mentorship_count": 0,
+        "onboarding_day": 1
+      }
+    },
+    {
+      "name": "Get User Profile",
+      "method": "GET",
+      "endpoint": "profiles/17f186e9-32be-4d73-8af9-7df5e6fc5de1",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "17f186e9-32be-4d73-8af9-7df5e6fc5de1",
+        "email": "test_user_220838@gcntest.com",
+        "full_name": "Test User 220838",
+        "sector": "B",
+        "headline": "Test Business Leader",
+        "country": "United States",
+        "city": "New York",
+        "bio": null,
+        "avatar_url": null,
+        "trust_score": 0,
+        "membership_tier": "bronze",
+        "is_verified": false,
+        "impact_points": 50,
+        "profile_completeness": 30,
+        "linkedin_url": null,
+        "website_url": null,
+        "created_at": "2026-03-20T22:08:38.376624+00:00",
+        "email_verified": false,
+        "badges": [
+          "newcomer"
+        ],
+        "connections_count": 0,
+        "solutions_count": 0,
+        "events_attended": 0,
+        "vouches_received": 0,
+        "milestones_completed": 0,
+        "mentorship_count": 0,
+        "onboarding_day": 1
+      }
+    },
+    {
+      "name": "Create Solution",
+      "method": "POST",
+      "endpoint": "solutions",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "b067dfd2-39a2-464a-9872-59caa22f4138",
+        "title": "Test Climate Solution",
+        "body": "This is a test solution for addressing climate change through cross-sector collaboration.",
+        "sector_tags": [
+          "B",
+          "G",
+          "E"
+        ],
+        "metric_category": "economic",
+        "status": "active",
+        "consensus_score": 0.0,
+        "votes": {
+          "agree": 0,
+          "disagree": 0,
+          "abstain": 0
+        },
+        "sector_votes": {
+          "A": {
+            "agree": 0,
+            "disagree": 0,
+            "abstain": 0
+          },
+          "B": {
+            "agree": 0,
+            "disagree": 0,
+            "abstain": 0
+          },
+          "C": {
+            "agree": 0,
+            "disagree": 0,
+            "abstain": 0
+          },
+          "D": {
+            "agree": 0,
+            "disagree": 0,
+            "abstain": 0
+          },
+          "E": {
+            "agree": 0,
+            "disagree": 0,
+            "abstain": 0
+          },
+          "F": {
+            "agree": 0,
+            "disagree": 0,
+            "abstain": 0
+          },
+          "G": {
+            "agree": 0,
+            "disagree": 0,
+            "abstain": 0
+          }
+        },
+        "created_by": "17f186e9-32be-4d73-8af9-7df5e6fc5de1",
+        "created_by_name": "Test User 220838",
+        "created_by_sector": "B",
+        "created_at": "2026-03-20T22:08:39.067386+00:00",
+        "updated_at": "2026-03-20T22:08:39.067386+00:00",
+        "collaborators": [
+          "17f186e9-32be-4d73-8af9-7df5e6fc5de1"
+        ],
+        "pledges": [],
+        "fork_of": null,
+        "view_count": 0,
+        "comments": []
+      }
+    },
+    {
+      "name": "Get Solutions",
+      "method": "GET",
+      "endpoint": "solutions",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "solutions": [
+          {
+            "id": "b067dfd2-39a2-464a-9872-59caa22f4138",
+            "title": "Test Climate Solution",
+            "body": "This is a test solution for addressing climate change through cross-sector collaboration.",
+            "sector_tags": [
+              "B",
+              "G",
+              "E"
+            ],
+            "metric_category": "economic",
+            "status": "active",
+            "consensus_score": 0.0,
+            "votes": {
+              "agree": 0,
+              "disagree": 0,
+              "abstain": 0
+            },
+            "sector_votes": {
+              "A": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "B": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "C": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "D": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "E": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "F": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "G": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              }
+            },
+            "created_by": "17f186e9-32be-4d73-8af9-7df5e6fc5de1",
+            "created_by_name": "Test User 220838",
+            "created_by_sector": "B",
+            "created_at": "2026-03-20T22:08:39.067386+00:00",
+            "updated_at": "2026-03-20T22:08:39.067386+00:00",
+            "collaborators": [
+              "17f186e9-32be-4d73-8af9-7df5e6fc5de1"
+            ],
+            "pledges": [],
+            "fork_of": null,
+            "view_count": 0,
+            "comments": []
+          }
+        ],
+        "total": 1
+      }
+    },
+    {
+      "name": "Vote on Solution",
+      "method": "POST",
+      "endpoint": "consensus/vote",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "message": "Vote recorded",
+        "consensus_score": 100.0,
+        "votes": {
+          "agree": 1,
+          "disagree": 0,
+          "abstain": 0
+        }
+      }
+    },
+    {
+      "name": "Get Feed",
+      "method": "GET",
+      "endpoint": "feed",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "posts": []
+      }
+    },
+    {
+      "name": "Create Feed Post",
+      "method": "POST",
+      "endpoint": "feed/posts",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "id": "08a6604f-13c6-493e-94ad-4489faaacfbd",
+        "author_id": "17f186e9-32be-4d73-8af9-7df5e6fc5de1",
+        "author_name": "Test User 220838",
+        "author_avatar": null,
+        "author_sector": "B",
+        "author_headline": "Test Business Leader",
+        "content": "This is a test post from the GCN testing suite!",
+        "post_type": "update",
+        "likes": [],
+        "comments": [],
+        "created_at": "2026-03-20T22:08:39.604977+00:00"
+      }
+    },
+    {
+      "name": "Get Events",
+      "method": "GET",
+      "endpoint": "events",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "events": [],
+        "total": 0
+      }
+    },
+    {
+      "name": "Get Leaderboard",
+      "method": "GET",
+      "endpoint": "leaderboard",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "leaderboard": [
+          {
+            "id": "17f186e9-32be-4d73-8af9-7df5e6fc5de1",
+            "email": "test_user_220838@gcntest.com",
+            "full_name": "Test User 220838",
+            "sector": "B",
+            "headline": "Test Business Leader",
+            "country": "United States",
+            "city": "New York",
+            "bio": null,
+            "avatar_url": null,
+            "trust_score": 8,
+            "membership_tier": "bronze",
+            "is_verified": false,
+            "impact_points": 110,
+            "profile_completeness": 30,
+            "linkedin_url": null,
+            "website_url": null,
+            "created_at": "2026-03-20T22:08:38.376624+00:00",
+            "email_verified": false,
+            "badges": [
+              "newcomer",
+              "centurion"
+            ],
+            "connections_count": 0,
+            "solutions_count": 1,
+            "events_attended": 0,
+            "vouches_received": 0,
+            "milestones_completed": 0,
+            "mentorship_count": 0,
+            "onboarding_day": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get Connection Suggestions",
+      "method": "GET",
+      "endpoint": "connections/suggestions",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "suggestions": [],
+        "ai_reasoning": "Build your network by connecting with leaders from complementary sectors."
+      }
+    },
+    {
+      "name": "Get Pulse Alerts",
+      "method": "GET",
+      "endpoint": "pulse/alerts",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "ai_alerts": "```json\n[\n  {\n    \"title\": \"Supply Chain Fragmentation from Geopolitical Controls (Semiconductors, Critical Minerals)\",\n    \"description\": \"Export controls, sanctions, and investment screening are increasing compliance burdens and creating single-point failures across chips, batteries, and industrial inputs. Businesses should coordinate with governments, logistics providers, and standards bodies to map tier-2/3 dependencies, pre-qualify alternative suppliers, and implement shared traceability and compliance tooling.\",\n    \"severity\": \"high\",\n    \"metrics_category\": \"political\",\n    \"recommended_sectors\": [\"B\", \"C\", \"D\", \"E\", \"F\"]\n  },\n  {\n    \"title\": \"AI Governance Gap: Regulatory Divergence and IP/Data Risk for Enterprise Adoption\",\n    \"description\": \"Rapid AI deployment is colliding with uneven rules on privacy, model accountability, and IP, raising litigation and procurement risk. Cross-sector action is needed to establish common model-risk controls, audit/assurance practices, and data-sharing agreements that align legal, technical, and workforce requirements across jurisdictions.\",\n    \"severity\": \"high\",\n    \"metrics_category\": \"intellectual\",\n    \"recommended_sectors\": [\"B\", \"C\", \"D\", \"E\", \"F\", \"G\"]\n  },\n  {\n    \"title\": \"Climate-Linked Insurance Retreat and Physical Risk Disrupting Trade and Investment\",\n    \"description\": \"Rising losses from floods, wildfires, and storms are driving premium spikes and coverage withdrawal, affecting ports, warehouses, agriculture, and real estate finance. Businesses should partner with insurers, city/regional planners, and infrastructure operators to invest in resilience projects, improve risk data transparency, and develop pooled/parametric coverage mechanisms.\",\n    \"severity\": \"high\",\n    \"metrics_category\": \"economic\",\n    \"recommended_sectors\": [\"B\", \"D\", \"E\", \"F\", \"G\"]\n  }\n]\n```",
+        "trending_solutions": [
+          {
+            "id": "b067dfd2-39a2-464a-9872-59caa22f4138",
+            "title": "Test Climate Solution",
+            "body": "This is a test solution for addressing climate change through cross-sector collaboration.",
+            "sector_tags": [
+              "B",
+              "G",
+              "E"
+            ],
+            "metric_category": "economic",
+            "status": "active",
+            "consensus_score": 100.0,
+            "votes": {
+              "agree": 1,
+              "disagree": 0,
+              "abstain": 0
+            },
+            "sector_votes": {
+              "A": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "B": {
+                "agree": 1,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "C": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "D": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "E": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "F": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              },
+              "G": {
+                "agree": 0,
+                "disagree": 0,
+                "abstain": 0
+              }
+            },
+            "created_by": "17f186e9-32be-4d73-8af9-7df5e6fc5de1",
+            "created_by_name": "Test User 220838",
+            "created_by_sector": "B",
+            "created_at": "2026-03-20T22:08:39.067386+00:00",
+            "updated_at": "2026-03-20T22:08:39.067386+00:00",
+            "collaborators": [
+              "17f186e9-32be-4d73-8af9-7df5e6fc5de1"
+            ],
+            "pledges": [],
+            "fork_of": null,
+            "view_count": 0,
+            "comments": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "Get War Rooms",
+      "method": "GET",
+      "endpoint": "war-rooms",
+      "expected_status": 200,
+      "actual_status": 200,
+      "success": true,
+      "response_data": {
+        "war_rooms": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,540 @@
+# GCN Kubernetes Production Configuration
+# Version: 2.1.0
+
+---
+# Namespace Configuration
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gcn-production
+  labels:
+    name: gcn-production
+    environment: production
+
+---
+# ConfigMap for Application Configuration
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gcn-config
+  namespace: gcn-production
+data:
+  ENVIRONMENT: "production"
+  LOG_LEVEL: "WARNING"
+  CORS_ORIGINS: "https://gcn-platform.com,https://app.gcn-platform.com"
+
+---
+# Secret Configuration (values to be filled during deployment)
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gcn-secrets
+  namespace: gcn-production
+type: Opaque
+data:
+  # These will be base64 encoded values
+  mongo-url: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  redis-url: "T0JJRUNURUQ="   # Placeholder - replace with actual encrypted value
+  jwt-secret: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  jwt-refresh-secret: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  stripe-secret-key: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  stripe-webhook-secret: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  resend-api-key: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  openai-api-key: "T0BJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  emergent-llm-key: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  typesense-api-key: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  aws-access-key-id: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+  aws-secret-access-key: "T0JJRUNURUQ="  # Placeholder - replace with actual encrypted value
+
+---
+# MongoDB Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb
+  namespace: gcn-production
+spec:
+  selector:
+    app: mongodb
+  ports:
+  - port: 27017
+    targetPort: 27017
+  clusterIP: None  # Headless service for MongoDB replica set
+
+---
+# Redis Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: gcn-production
+spec:
+  selector:
+    app: redis
+  ports:
+  - port: 6379
+    targetPort: 6379
+
+---
+# Typesense Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: typesense
+  namespace: gcn-production
+spec:
+  selector:
+    app: typesense
+  ports:
+  - port: 8108
+    targetPort: 8108
+
+---
+# Backend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: gcn-backend
+  namespace: gcn-production
+  labels:
+    app: gcn-backend
+spec:
+  selector:
+    app: gcn-backend
+  ports:
+  - port: 80
+    targetPort: 8001
+    name: http
+  type: ClusterIP
+
+---
+# Frontend Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: gcn-frontend
+  namespace: gcn-production
+  labels:
+    app: gcn-frontend
+spec:
+  selector:
+    app: gcn-frontend
+  ports:
+  - port: 80
+    targetPort: 80
+    name: http
+  type: ClusterIP
+
+---
+# Ingress Configuration
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gcn-ingress
+  namespace: gcn-production
+  annotations:
+    kubernetes.io/ingress.class: "alb"
+    alb.ingress.kubernetes.io/scheme: "internet-facing"
+    alb.ingress.kubernetes.io/target-type: "ip"
+    alb.ingress.kubernetes.io/healthcheck-path: "/api/health/live"
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80, "HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/ssl-policy: "ELBSecurityPolicy-TLS-1-2-2017-01"
+    alb.ingress.kubernetes.io/certificate-arn: "arn:aws:acm:region:account:certificate/certificate-id"
+spec:
+  rules:
+  - host: api.gcn-platform.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: gcn-backend
+            port:
+              number: 80
+  - host: app.gcn-platform.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: gcn-frontend
+            port:
+              number: 80
+
+---
+# Backend Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gcn-backend
+  namespace: gcn-production
+  labels:
+    app: gcn-backend
+    version: "v2.1.0"
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: gcn-backend
+  template:
+    metadata:
+      labels:
+        app: gcn-backend
+        version: "v2.1.0"
+    spec:
+      containers:
+      - name: backend
+        image: gcn-platform/backend:v2.1.0
+        ports:
+        - containerPort: 8001
+        env:
+        - name: ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: ENVIRONMENT
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: LOG_LEVEL
+        - name: CORS_ORIGINS
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: CORS_ORIGINS
+        - name: MONGO_URL
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: mongo-url
+        - name: REDIS_URL
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: redis-url
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: jwt-secret
+        - name: JWT_REFRESH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: jwt-refresh-secret
+        - name: STRIPE_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: stripe-secret-key
+        - name: STRIPE_WEBHOOK_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: stripe-webhook-secret
+        - name: RESEND_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: resend-api-key
+        - name: OPENAI_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: openai-api-key
+        - name: EMERGENT_LLM_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: emergent-llm-key
+        - name: TYPESENSE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: typesense-api-key
+        - name: AWS_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: aws-access-key-id
+        - name: AWS_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: aws-secret-access-key
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /api/health/live
+            port: 8001
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /api/health/ready
+            port: 8001
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        startupProbe:
+          httpGet:
+            path: /api/health/live
+            port: 8001
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 5
+          failureThreshold: 30
+
+---
+# Frontend Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gcn-frontend
+  namespace: gcn-production
+  labels:
+    app: gcn-frontend
+    version: "v2.1.0"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gcn-frontend
+  template:
+    metadata:
+      labels:
+        app: gcn-frontend
+        version: "v2.1.0"
+    spec:
+      containers:
+      - name: frontend
+        image: gcn-platform/frontend:v2.1.0
+        ports:
+        - containerPort: 80
+        env:
+        - name: NODE_ENV
+          value: "production"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+
+---
+# Horizontal Pod Autoscaler for Backend
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: gcn-backend-hpa
+  namespace: gcn-production
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: gcn-backend
+  minReplicas: 3
+  maxReplicas: 20
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+  behavior:
+    scaleDown:
+      stabilizationWindowSeconds: 300
+      policies:
+      - type: Percent
+        value: 10
+        periodSeconds: 60
+    scaleUp:
+      stabilizationWindowSeconds: 60
+      policies:
+      - type: Percent
+        value: 50
+        periodSeconds: 60
+
+---
+# Horizontal Pod Autoscaler for Frontend
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: gcn-frontend-hpa
+  namespace: gcn-production
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: gcn-frontend
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 60
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 70
+
+---
+# Pod Disruption Budget for Backend
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gcn-backend-pdb
+  namespace: gcn-production
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: gcn-backend
+
+---
+# Pod Disruption Budget for Frontend
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gcn-frontend-pdb
+  namespace: gcn-production
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: gcn-frontend
+
+---
+# Network Policy - Backend Security
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gcn-backend-netpol
+  namespace: gcn-production
+spec:
+  podSelector:
+    matchLabels:
+      app: gcn-backend
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ingress-nginx
+    ports:
+    - protocol: TCP
+      port: 8001
+  - from:
+    - podSelector:
+        matchLabels:
+          app: gcn-frontend
+    ports:
+    - protocol: TCP
+      port: 8001
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: mongodb
+    ports:
+    - protocol: TCP
+      port: 27017
+  - to:
+    - podSelector:
+        matchLabels:
+          app: redis
+    ports:
+    - protocol: TCP
+      port: 6379
+  - to:
+    - podSelector:
+        matchLabels:
+          app: typesense
+    ports:
+    - protocol: TCP
+      port: 8108
+  - to: []  # Allow external API calls
+    ports:
+    - protocol: TCP
+      port: 443
+    - protocol: TCP
+      port: 80
+
+---
+# Network Policy - Frontend Security
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: gcn-frontend-netpol
+  namespace: gcn-production
+spec:
+  podSelector:
+    matchLabels:
+      app: gcn-frontend
+  policyTypes:
+  - Ingress
+  - Egress
+  ingress:
+  - from:
+    - namespaceSelector:
+        matchLabels:
+          name: ingress-nginx
+    ports:
+    - protocol: TCP
+      port: 80
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: gcn-backend
+    ports:
+    - protocol: TCP
+      port: 8001
+  - to: []  # Allow external CDN/API calls
+    ports:
+    - protocol: TCP
+      port: 443
+    - protocol: TCP
+      port: 80

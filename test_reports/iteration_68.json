@@ -1,0 +1,43 @@
+{
+  "summary": "Iteration 68 regression after splitting monolithic /app/backend/routes/auth.py (2310 lines) into routes/auth/ package (9 sub-modules: __init__.py, _handlers.py, models.py, email.py, oauth.py, phone.py, passkey.py, password_reset.py, two_factor.py, countries.py). Ran the full /app/backend/tests/test_auth_module_overhaul.py suite — 29/29 PASSED. Pure refactor verified: zero functional regressions. Every endpoint listed in the review request behaves identically to iteration_67. Added 4 new coverage tests this iteration: (a) login with unknown email → 401, (b) GET /api/auth/csrf with Bearer → 200 with csrf_token, (c) GET /api/auth/passkey/credentials with Bearer → 200, (d) NEW TestRefactorPublicSurface: confirms `from routes.auth import router` still works and the shared router has all 22 expected /auth/* paths registered after the package split. Spot-checked the public preview URL (https://mobile-compose-hub.preview.emergentagent.com) to verify HTTPS Secure cookies — login returns gcn_token+refresh_token (HttpOnly, Secure) and gcn_csrf_token (Secure), all three SameSite=lax, with full token bundle in body. Backend boots cleanly with no ImportError/NameError from any of the new sub-modules.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "n/a (boot-time, unrelated to auth refactor)", "issue": "core.push_service logs `Failed to initialize push notification service: name 'os' is not defined` on every backend start — missing `import os` in push_service.py. Pre-existing; not caused by the auth split."},
+      {"endpoint": "n/a (unrelated)", "issue": "core.intelligent_push_scheduler logs `Database objects do not implement truth value testing or bool(). Please compare with None instead: database is not None` when sending notifications. Pre-existing Motor-driver bug."},
+      {"endpoint": "POST /api/auth/forgot-password & related email flows", "issue": "core.email_service: `API key is invalid` (Resend). Pre-existing — endpoint still returns generic-success 200 (which is correct behavior to prevent email enumeration) but no actual email is delivered."},
+      {"endpoint": "POST /api/auth/login (failed-login auto-ban, carried over from iter67)", "issue": "IpBanMiddleware auto-bans an IP after 20 failed logins/hour for 24h. With Redis down the cache TTL is 60s. Did not trigger in this run (only used 5 wrong-password attempts in fail-open test). Recommend env-configurable threshold."}
+    ]
+  },
+  "frontend_issues": {"ui_bugs": [], "integration_issues": [], "design_issues": []},
+  "test_report_links": [
+    "/app/backend/tests/test_auth_module_overhaul.py",
+    "/app/test_reports/pytest/pytest_auth_iter68.xml"
+  ],
+  "action_items": [
+    "Refactor is VERIFIED. No action required on the auth package split.",
+    "Unrelated cleanup (low priority): add `import os` at the top of /app/backend/core/push_service.py to silence the NameError on startup.",
+    "Unrelated cleanup (low priority): fix `if database:` truthiness checks in /app/backend/core/intelligent_push_scheduler.py to `if database is not None:` per Motor's recommendation.",
+    "Optional: configure RESEND_API_KEY (or document that emails are intentionally disabled in this preview env) so forgot-password actually sends mail.",
+    "Optional carry-over from iter67: make IpBanMiddleware threshold/duration env-configurable."
+  ],
+  "critical_code_review_comments": [
+    "Package split is clean: routes/auth/__init__.py re-exports `router` from _handlers and imports each sub-module purely for its @router decorator side-effects (email, oauth, phone, passkey, password_reset, two_factor, countries). Public import `from routes.auth import router` works unchanged.",
+    "All 22 expected /auth/* paths register on the shared router after the split (verified programmatically via TestRefactorPublicSurface.test_routes_auth_router_import_works).",
+    "Response contracts preserved: /login, /register, /refresh, /phone/login, /phone/register all return the full bundle {user, csrf_token, access_token, refresh_token, token_type} + set HttpOnly cookies (gcn_token, refresh_token, gcn_csrf_token). Verified against both localhost:8001 and the public HTTPS URL (Secure flag confirmed).",
+    "DuplicateKeyError handlers retained in both POST /api/auth/register (email.py) and POST /api/auth/phone/register (phone.py) — duplicate email/phone returns clean 400, never 500/502.",
+    "No password_hash or MongoDB `_id` leaked in /me, /session, or /login user payloads.",
+    "Rate-limit fail-open behavior preserved when Redis is unavailable (5 rapid wrong-password attempts → 0x429, all 401).",
+    "File sizes after split: oauth.py 884 lines (still large but logically cohesive — Google/Apple/Facebook + legacy callbacks), email.py 505 lines (acceptable), all other sub-modules <300 lines. oauth.py could be split further (google.py / apple.py / facebook.py) in a future pass but is not urgent."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_auth_module_overhaul.py (added 4 new tests: test_login_unknown_email_401, test_csrf_endpoint_with_bearer, test_passkey_credentials_list_with_bearer, TestRefactorPublicSurface.test_routes_auth_router_import_works)"
+  ],
+  "success_rate": {"backend": "100% (29/29)", "frontend": "skipped per request"},
+  "test_credentials": "leader1@gcn-council.org / GCNDemo123! (email) and +6512345678 / GCNDemo123! (phone). Both verified working post-refactor.",
+  "seed_data_creation": "Tests create ephemeral TEST_<uuid>@example.com email users and +65 9XXXXXXX phone users. Not cleaned up automatically; carry-over from iter67.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Auth refactor (iter68) is a pure code reorganization — no behavioral changes. Tests run cleanest against http://localhost:8001 (bypasses ingress rate-limiting). Public URL (REACT_APP_BACKEND_URL) also verified for the critical /login flow to confirm Secure cookies on HTTPS. If you need to extend coverage, the missing iter67-known minor (IpBanMiddleware threshold env var) is still outstanding. routes/auth/oauth.py is still 884 lines and the obvious next split target if more refactoring is requested.",
+  "rca of the issue": "Not applicable — no bugs found. Refactor verified successful via 29/29 passing tests and a dedicated TestRefactorPublicSurface that asserts both `from routes.auth import router` works and that all 22 required /auth/* paths are registered on the shared router after the package split."
+}

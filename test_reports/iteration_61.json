@@ -1,0 +1,54 @@
+{
+  "summary": "Retest of iteration_60 fixes. Backend: 21/21 pytest production_audit tests pass (auth email+phone, gamification my-progress/leaderboard/points-history, feed trending-hashtags, feed POST /feed/posts, bookmarks, referrals, solutions list+create, events, rooms, connections, profile, notifications, search). Frontend: login via email works, feed post creation SUCCESSFULLY creates a post via POST /api/feed/posts (200) - critical iter60 bug fixed and verified in UI, all 9 sweep pages (pulse, leaderboard, solutions, events, war-rooms, council-rooms, network, settings, admin) load without redirecting to /login, gamification pulse alerts/quests and leaderboard all return 200. WebSocket endpoint /api/ws no longer returns 403 (progress!) but now handshake fails with 502 and the UI badge shows 'Offline'. SearchPage still hits /api/search/autocomplete which 404s. A 'Globe is not defined' pageerror persists and an axios 'target must be an object' error is logged when fetching events/feed from some widget.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/search/autocomplete", "issue": "Returns 404. Frontend searchAPI.getSuggestions still calls this path, triggering a red console error on /search and other pages using search bar autocomplete. Add backend route or change frontend to use /api/search/autocomplete equivalent already exposed (or point to /api/search?q=&limit=5)."},
+      {"endpoint": "WSS /api/ws", "issue": "Cookie-based WebSocket handshake returns 502 (Bad Gateway) - no longer 403, so auth forwarding is fixed, but the WS upstream is unreachable. Check supervisor/uvicorn WS support and ingress websocket upgrade rules. UI shows 'Offline' badge."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Unknown page", "issue": "PAGEERROR: Globe is not defined. Persists from iter60 - lucide-react Globe icon used without import somewhere in the app (captured during nav sweep over /admin, /settings, /network).", "selector": "n/a", "priority": "MEDIUM"},
+      {"component": "Feed/Events widget", "issue": "Console error 'Failed to fetch events / feed: TypeError: target must be an object' from axios AxiosURLSearchParams/toFormData. A caller is passing a non-object (likely undefined/string) as axios params. Affects both a feed fetch and events fetch at mount.", "selector": "n/a", "priority": "MEDIUM"},
+      {"component": "Top-right realtime badge", "issue": "Always shows 'Offline' because WSS /api/ws handshake 502s. Not blocking feature use but no realtime updates.", "selector": "text=Offline", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Search autocomplete", "issue": "Typing in search bar on /search fires GET /api/search/autocomplete -> 404 and logs 'Search error: AxiosError: Request failed with status code 404'. Base /api/search returns 200.", "affected_selectors": ["input[type='search']", "/search"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_production_audit.py",
+    "/app/test_reports/pytest/pytest_production_audit_retest.xml"
+  ],
+  "action_items": [
+    "Add backend route GET /api/search/autocomplete (return [] or map to existing suggestions) OR change frontend searchAPI.getSuggestions to use /api/search?q=&limit=5.",
+    "Diagnose WSS /api/ws 502 handshake (progress vs iter60 403): verify the /api/ws route returns via uvicorn with --ws websockets and that k8s ingress allows websocket upgrade on /api/* path. Check backend logs when a client connects.",
+    "Find and import Globe from lucide-react in the file that still triggers 'Globe is not defined' pageerror (likely admin/settings/network).",
+    "Trace 'target must be an object' axios error - a caller is passing a non-object (undefined / string) as config.params for an events or feed fetch. Likely a widget with optional query args."
+  ],
+  "critical_code_review_comments": [
+    "Feed post CRUD contract now aligned: frontend calls /feed/posts and backend exposes /feed/posts - POST returns 200 and post appears in UI timeline. Confirmed end-to-end.",
+    "Gamification prefix /gamification/* working (my-progress, leaderboard, points-history, pulse/alerts, pulse/quests).",
+    "Feed sidebar widgets all return 200 (skills/missions/activity/matched-peers/recommended-missions/discussions/trending-hashtags).",
+    "WebSocket auth is now accepted (no 403) but upstream handshake fails (502). Needs infra/uvicorn verification.",
+    "Search page no longer pageerrors (iter60 showed searchAPI.search/saveSearch/getSuggestions undefined); now the functions exist but getSuggestions hits a 404 backend route."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_production_audit.py"
+  ],
+  "success_rate": {
+    "backend": "100% (21/21 pytest production_audit pass)",
+    "frontend": "~90% - all pages render, feed post works, only remaining issues are WS Offline badge, 1 pageerror (Globe), 1 axios-params log, and search autocomplete 404"
+  },
+  "test_credentials": {
+    "email": "leader1@gcn-council.org",
+    "password": "GCNDemo123!"
+  },
+  "seed_data_creation": "Created one TEST_ feed post via UI ('TEST_ retest post iteration_61 from playwright') and one TEST_ solution ('TEST_ Production audit solution') via pytest.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All critical iteration_60 bugs are fixed and verified: (1) POST /api/feed/posts 200 from UI composer, (2) gamification /gamification/* all 200, (3) feedAPI/eventsAPI/searchAPI helpers exist and mounted pages no longer throw ReferenceError for them, (4) /notifications route still not registered (nav still goes back to /feed - same as iter60 - but bell popover works so deprioritized). Remaining: WS 502 (was 403), search autocomplete 404, Globe pageerror, axios 'target must be an object'. Login flow requires Accept All cookie -> Sign In -> 'Log in with Email' button -> fill email+password -> 'Login' button.",
+  "rca of the issue": "WSS 502: Upstream service accepts the HTTP upgrade request (authentication layer now passes vs iter60 403) but the websocket handler behind the ingress returns 502 Bad Gateway - either the /api/ws FastAPI route is not properly wired as a websocket endpoint or uvicorn is running without websockets extra. Check backend server logs when a client connects; verify `uvicorn ... --ws auto` and that websockets/wsproto packages are installed.\nSearch 404: frontend calls /api/search/autocomplete for typeahead; only /api/search is exposed by backend. Either add a backend alias or point frontend to /api/search?limit=5."
+}

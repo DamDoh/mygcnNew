@@ -1,0 +1,52 @@
+{
+  "summary": "Audit of Council Rooms module (iter 62). Backend: 14/14 pytest tests pass (list, create standard+crisis, detail, members add/role/delete, decisions create+vote, activity, invite, settings, milestones create+list, messages). Frontend verified via Playwright: /war-rooms redirects to /council-rooms, rooms listing shows 11 rooms, Create Council Room modal works end-to-end (title-only path), SUCCESS TOAST 'Council Room \"<title>\" created successfully!' appears, navigates to detail page with the new room id. Detail page shows header (title + active + member count + Live), Overall Progress 0/16 tasks, and all 9 tabs: Communication, Brainstorm, Decisions, Planning, Meetings, Resources, Commitments, Analytics, Members. Planning tab contains Milestones section with 'Add Milestone' control. Members tab contains Team and Subgroup components. Decisions/Analytics/Brainstorm/Communication tabs load without errors.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "CreateCouncilRoomModal - Crisis Response toggle", "issue": "Dialog text contains 'Crisis Response' label but there is NO element with role='switch' inside the dialog (query returned 0 switches). Could not toggle the crisis flag via the review-request flow. Room was still created but the crisis-specific toast ('crisis room created' variant) did not fire - the generic success toast showed up, and the detail header did not display any CRISIS/HIGH urgency badge. Either the switch is not rendered, uses a non-accessible element (div/checkbox without role), or is hidden behind a disclosure that my test did not open.", "selector": "[role='dialog'] [role='switch']", "priority": "MEDIUM"},
+      {"component": "Chat send button in Communication tab", "issue": "Icon-only send button has no accessible name ('Send' text or aria-label). My selector `button:has-text('Send')` and `button[aria-label*='send' i]` did not match. Adds a testability gap (no data-testid either). Functional path not verified end-to-end from UI.", "selector": "button near textarea 'Type an encrypted message'", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Events widget on app shell", "issue": "Persistent console error 'Failed to fetch events: TypeError: target must be an object' from axios toFormData - same issue tracked since iter_60/61. A caller is passing a non-object as axios params.", "affected_selectors": ["widget mounting on /council-rooms and /feed"]}
+    ],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_council_rooms_audit.py",
+    "/app/test_reports/pytest/pytest_council_rooms_audit.xml"
+  ],
+  "action_items": [
+    "Expose the Crisis Response control inside the Create Council Room modal as a proper switch (role='switch') or checkbox with an accessible name + data-testid='create-room-crisis-toggle' so automated tests (and screen readers) can operate it. Also wire it up so toggling sends is_crisis=true and the success toast/detail header reflects the crisis state.",
+    "Add an aria-label ('Send message') or data-testid='chat-send-button' to the chat composer send button in the Communication tab.",
+    "(Pre-existing) Trace 'target must be an object' axios error - a widget passes a non-object as config.params (events fetch) on many pages including /council-rooms.",
+    "(Nice-to-have) Add data-testid attributes to the 9 detail-page tabs (e.g. data-testid='tab-planning') and to the Create Council Room list/submit buttons to make them distinguishable from the modal CTA."
+  ],
+  "critical_code_review_comments": [
+    "Backend council_rooms endpoints are all green: POST /members, PATCH /members/{uid}/role, DELETE /members/{uid}, POST /decisions, POST /decisions/{did}/vote, GET /activity, POST /invite, GET /settings, POST/GET /milestones, POST /messages, and list/detail all return 200 with expected payloads.",
+    "status=all filter bug confirmed fixed - listing returns 11 rooms for leader1.",
+    "/war-rooms -> /council-rooms redirect is wired and functioning (no duplicate route crash).",
+    "Create flow emits the correct success toast (verified visually) and router-pushes to /council-rooms/{new_id} - iter_61's missing-toast complaint is resolved.",
+    "Planning tab now contains BOTH action plan phases AND milestones section with Add Milestone button, matching the review-request spec.",
+    "Members tab renders the Team Manager and Subgroup components as specified.",
+    "Testability gap: core Create Council Room modal inputs and submit lack data-testid. Two 'Create Council Room' buttons (list CTA and modal submit) with identical text can collide in DOM - playwright had to scope to role=dialog.last() to disambiguate."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_council_rooms_audit.py"
+  ],
+  "success_rate": {
+    "backend": "100% (14/14 council-rooms audit tests pass)",
+    "frontend": "~90% - create+navigate+toast+all 9 tabs+Planning milestones+Members Team/Subgroup verified; crisis toggle UI and chat-send button are the only gaps"
+  },
+  "test_credentials": {
+    "email": "leader1@gcn-council.org",
+    "password": "GCNDemo123!"
+  },
+  "seed_data_creation": "Created 5 TEST_ council rooms via API + UI: TEST_Audit_Room_*, TEST_Std_*, TEST_Crisis_*, TEST_UI_Std_1776592275, TEST_UI_Crisis_1776592366. Also added/removed a membership and created one decision with vote.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All 35+ council-room backend endpoints the review_request listed are passing. The only remaining UX gaps are: (1) Crisis Response switch is not reachable as role=switch in the Create modal - needs a proper toggle/testid, (2) chat send button lacks accessible name/testid, (3) leftover 'target must be an object' axios error from an events widget on app shell (same as iter 60/61). Login: /login -> Accept All -> 'Log in with Email' -> email+password -> 'Login'. To reach detail flow: /council-rooms -> 'Create Council Room' (list page) -> fill dialog input -> click dialog 'Create Council Room' (last()).",
+  "rca of the issue": "Crisis toggle: the modal renders 'Crisis Response' as text but does not render a standard switch element. Likely the component uses a custom toggle without role='switch' / aria attributes, so both a11y tools and Playwright's role-based locator miss it. Fix by using shadcn <Switch /> with id/data-testid, or adding role='switch' + aria-checked to the custom control."
+}

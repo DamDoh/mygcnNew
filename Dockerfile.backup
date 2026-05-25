@@ -1,0 +1,17 @@
+FROM mongo:7.0
+
+# Install required tools
+RUN apt-get update && apt-get install -y \
+    redis-tools \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy backup script
+COPY scripts/backup.sh /usr/local/bin/backup.sh
+RUN chmod +x /usr/local/bin/backup.sh
+
+# Set working directory
+WORKDIR /backup
+
+# Default command
+CMD ["/usr/local/bin/backup.sh", "manual"]

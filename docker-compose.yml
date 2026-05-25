@@ -1,0 +1,222 @@
+# GCN - Global Council of Nations
+# Docker Compose Configuration for Self-Hosted Deployment
+# 
+# Usage:
+#   1. Copy .env.example to .env and configure your settings
+#   2. Run: docker-compose up -d
+#   3. Access the app at http://localhost (or your configured domain)
+
+version: '3.8'
+
+# Load environment variables from .env file
+env_file:
+  - ./backend/.env
+
+services:
+# MongoDB Database
+   mongodb:
+     image: mongo:7.0
+     container_name: gcn-mongodb
+     restart: unless-stopped
+     environment:
+       MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-gcnadmin}
+       MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-gcn_secure_password_2024}
+       MONGO_INITDB_DATABASE: gcn_database
+     command:
+       - mongod
+       - --tlsMode=requireTLS
+       - --tlsCertificateKeyFile=/etc/mongodb/tls/mongodb.pem
+       - --tlsCAFile=/etc/mongodb/tls/ca.pem
+       - --tlsAllowConnectionsWithoutCertificates=false
+     volumes:
+       - mongodb_data:/data/db
+       - mongodb_config:/data/configdb
+       - ./certs/mongodb:/etc/mongodb/tls:ro
+     networks:
+       - gcn-network
+     healthcheck:
+       test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet --tls --tlsCAFile=/etc/mongodb/tls/ca.pem --tlsCertificateKeyFile=/etc/mongodb/tls/mongodb.pem || exit 1
+       interval: 30s
+       timeout: 10s
+       retries: 5
+       start_period: 40s
+
+# Redis Cache (optional but recommended for production)
+   redis:
+     image: redis:7-alpine
+     container_name: gcn-redis
+     restart: unless-stopped
+     command: >
+       redis-server
+       --appendonly yes
+       --requirepass ${REDIS_PASSWORD:-gcn_redis_password_2024}
+       --tls-port 6380
+       --port 0
+       --tls-cert-file /etc/redis/tls/redis.crt
+       --tls-key-file /etc/redis/tls/redis.key
+       --tls-ca-cert-file /etc/redis/tls/ca.pem
+     volumes:
+       - redis_data:/data
+       - ./certs/redis:/etc/redis/tls:ro
+     networks:
+       - gcn-network
+     healthcheck:
+       test: ["CMD", "redis-cli", "--tls", "--cert", "/etc/redis/tls/redis.crt", "--key", "/etc/redis/tls/redis.key", "--cacert", "/etc/redis/tls/ca.pem", "-p", "6380", "ping"]
+       interval: 30s
+       timeout: 10s
+       retries: 5
+
+  # Typesense Search Engine
+  typesense:
+    image: typesense/typesense:0.25.2
+    container_name: gcn-typesense
+    restart: unless-stopped
+    environment:
+      - TYPESENSE_API_KEY=${TYPESENSE_API_KEY:-gcn_typesense_key_2024}
+      - TYPESENSE_DATA_DIR=/data
+    volumes:
+      - typesense_data:/data
+    networks:
+      - gcn-network
+    ports:
+      - "8108:8108"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8108/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+   # FastAPI Backend
+   backend:
+     build:
+       context: ./backend
+       dockerfile: Dockerfile
+     container_name: gcn-backend
+     restart: unless-stopped
+     environment:
+       - MONGO_URL=mongodb://${MONGO_ROOT_USERNAME:-gcnadmin}:${MONGO_ROOT_PASSWORD:-gcn_secure_password_2024}@mongodb:27017/?tls=true&tlsCAFile=/etc/mongodb/tls/ca.pem&tlsCertificateKeyFile=/etc/mongodb/tls/mongodb.pem
+       - DB_NAME=gcn_database
+       - JWT_SECRET=${JWT_SECRET:-your_super_secret_jwt_key_change_in_production_32chars}
+       - CORS_ORIGINS=${CORS_ORIGINS:-https://yourdomain.com,https://admin.yourdomain.com}
+       - EMERGENT_LLM_KEY=${EMERGENT_LLM_KEY}
+       - STRIPE_API_KEY=${STRIPE_API_KEY}
+       - RESEND_API_KEY=${RESEND_API_KEY}
+       - SENDER_EMAIL=${SENDER_EMAIL:-noreply@yourdomain.com}
+       - REDIS_URL=rediss://:${REDIS_PASSWORD:-gcn_redis_password_2024}@redis:6380
+     depends_on:
+       mongodb:
+         condition: service_healthy
+       redis:
+         condition: service_healthy
+     networks:
+       - gcn-network
+     expose:
+       - "8001"
+     healthcheck:
+       test: ["CMD", "curl", "-f", "http://localhost:8001/api/health"]
+       interval: 30s
+       timeout: 10s
+       retries: 5
+       start_period: 30s
+     # Resource limits
+     deploy:
+       resources:
+         limits:
+           memory: 1G
+           cpus: '1.0'
+         reservations:
+           memory: 512M
+           cpus: '0.5'
+
+   # React Frontend
+   frontend:
+     build:
+       context: ./frontend
+       dockerfile: Dockerfile
+       args:
+         - REACT_APP_BACKEND_URL=${REACT_APP_BACKEND_URL:-http://localhost}
+     container_name: gcn-frontend
+     restart: unless-stopped
+     networks:
+       - gcn-network
+     expose:
+       - "3000"
+     healthcheck:
+       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/health"]
+       interval: 30s
+       timeout: 10s
+       retries: 5
+     # Resource limits
+     deploy:
+       resources:
+         limits:
+           memory: 512M
+           cpus: '0.5'
+         reservations:
+           memory: 256M
+           cpus: '0.25'
+
+   # Database Backup Service
+   backup:
+     build:
+       context: .
+       dockerfile: Dockerfile.backup
+     container_name: gcn-backup
+     restart: "no"  # Run on schedule, not continuously
+     environment:
+       MONGO_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-gcnadmin}
+       MONGO_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-gcn_secure_password_2024}
+       REDIS_PASSWORD: ${REDIS_PASSWORD:-gcn_redis_password_2024}
+     volumes:
+       - mongodb_data:/data/db:ro
+       - redis_data:/data/redis:ro
+       - typesense_data:/data/typesense:ro
+       - backup_data:/backup
+       - ./scripts/backup.sh:/usr/local/bin/backup.sh:ro
+     networks:
+       - gcn-network
+     command: ["/usr/local/bin/backup.sh", "scheduled"]
+
+   # Nginx Reverse Proxy
+   nginx:
+     image: nginx:alpine
+     container_name: gcn-nginx
+     restart: unless-stopped
+     ports:
+       - "${HTTP_PORT:-80}:80"
+       - "${HTTPS_PORT:-443}:443"
+     volumes:
+       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+       - ./nginx/conf.d:/etc/nginx/conf.d:ro
+       - ./nginx/ssl:/etc/nginx/ssl:ro
+       - nginx_logs:/var/log/nginx
+     depends_on:
+       backend:
+         condition: service_healthy
+       frontend:
+         condition: service_healthy
+     networks:
+       - gcn-network
+     healthcheck:
+       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
+       interval: 30s
+       timeout: 10s
+       retries: 5
+
+networks:
+  gcn-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:
+    driver: local
+  mongodb_config:
+    driver: local
+  redis_data:
+    driver: local
+  typesense_data:
+    driver: local
+  nginx_logs:
+    driver: local
+  backup_data:
+    driver: local

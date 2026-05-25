@@ -1,0 +1,770 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: gcn-production
+  labels:
+    name: gcn-production
+    environment: production
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gcn-config
+  namespace: gcn-production
+data:
+  ENVIRONMENT: "production"
+  MONGO_URL: "mongodb://gcn-mongodb:27017"
+  DB_NAME: "gcn_database"
+  REDIS_URL: "redis://gcn-redis:6379"
+  FRONTEND_URL: "https://gcn.yourdomain.com"
+  CORS_ORIGINS: "https://gcn.yourdomain.com,https://admin.gcn.yourdomain.com"
+  TYPESENSE_HOST: "gcn-typesense"
+  TYPESENSE_PORT: "8108"
+
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gcn-secrets
+  namespace: gcn-production
+type: Opaque
+data:
+  # Base64 encoded secrets - replace with actual values
+  JWT_SECRET: "Y2hhbmdlLXRoaXMtdG8tYS1zZWN1cmUtc3VwZXItc2VjcmV0LWtleS0zMi1jaGFycy1taW5pbXVtLXJhbmRvbS1nZW5lcmF0ZWQtcHJvZHVjdGlvbi1vbmx5"
+  MONGO_ROOT_PASSWORD: "Z2NuX3NlY3VyZV9wYXNzd29yZF8yMDI0"
+  REDIS_PASSWORD: "Z2NuX3JlZGlzX3Bhc3N3b3JkXzIwMjQ"
+  STRIPE_SECRET_KEY: "c2tfbGl2ZV8uLi4"
+  RESEND_API_KEY: "cmVfLi4u"
+  TYPESENSE_API_KEY: "Z2NuX3R5cGVzZW5zZV9rZXlfMjAyNA"
+
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: gcn-mongodb
+  namespace: gcn-production
+  labels:
+    app: gcn-mongodb
+spec:
+  serviceName: gcn-mongodb
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gcn-mongodb
+  template:
+    metadata:
+      labels:
+        app: gcn-mongodb
+    spec:
+      containers:
+      - name: mongodb
+        image: mongo:7.0
+        ports:
+        - containerPort: 27017
+          name: mongodb
+        env:
+        - name: MONGO_INITDB_ROOT_USERNAME
+          value: "gcnadmin"
+        - name: MONGO_INITDB_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: MONGO_ROOT_PASSWORD
+        - name: MONGO_INITDB_DATABASE
+          value: "gcn_database"
+        volumeMounts:
+        - name: mongodb-data
+          mountPath: /data/db
+        - name: mongodb-config
+          mountPath: /data/configdb
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        livenessProbe:
+          exec:
+            command:
+            - mongo
+            - --eval
+            - "db.adminCommand('ping')"
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 6
+        readinessProbe:
+          exec:
+            command:
+            - mongo
+            - --eval
+            - "db.adminCommand('ping')"
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+  volumeClaimTemplates:
+  - metadata:
+      name: mongodb-data
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: 50Gi
+      storageClassName: fast-ssd
+  - metadata:
+      name: mongodb-config
+    spec:
+      accessModes: ["ReadWriteOnce"]
+      resources:
+        requests:
+          storage: 5Gi
+      storageClassName: fast-ssd
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gcn-mongodb
+  namespace: gcn-production
+  labels:
+    app: gcn-mongodb
+spec:
+  ports:
+  - port: 27017
+    targetPort: 27017
+  selector:
+    app: gcn-mongodb
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gcn-redis
+  namespace: gcn-production
+  labels:
+    app: gcn-redis
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gcn-redis
+  template:
+    metadata:
+      labels:
+        app: gcn-redis
+    spec:
+      containers:
+      - name: redis
+        image: redis:7-alpine
+        ports:
+        - containerPort: 6379
+          name: redis
+        command: ["redis-server", "--appendonly", "yes"]
+        env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: REDIS_PASSWORD
+        volumeMounts:
+        - name: redis-data
+          mountPath: /data
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "100m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          exec:
+            command:
+            - redis-cli
+            - ping
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+            - redis-cli
+            - ping
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+      volumes:
+      - name: redis-data
+        persistentVolumeClaim:
+          claimName: gcn-redis-pvc
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: gcn-redis-pvc
+  namespace: gcn-production
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: fast-ssd
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gcn-redis
+  namespace: gcn-production
+  labels:
+    app: gcn-redis
+spec:
+  ports:
+  - port: 6379
+    targetPort: 6379
+  selector:
+    app: gcn-redis
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gcn-typesense
+  namespace: gcn-production
+  labels:
+    app: gcn-typesense
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gcn-typesense
+  template:
+    metadata:
+      labels:
+        app: gcn-typesense
+    spec:
+      containers:
+      - name: typesense
+        image: typesense/typesense:0.25.2
+        ports:
+        - containerPort: 8108
+          name: typesense
+        env:
+        - name: TYPESENSE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: TYPESENSE_API_KEY
+        - name: TYPESENSE_DATA_DIR
+          value: "/data"
+        volumeMounts:
+        - name: typesense-data
+          mountPath: /data
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "200m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8108
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8108
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gcn-typesense
+  namespace: gcn-production
+  labels:
+    app: gcn-typesense
+spec:
+  ports:
+  - port: 8108
+    targetPort: 8108
+  selector:
+    app: gcn-typesense
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gcn-backend
+  namespace: gcn-production
+  labels:
+    app: gcn-backend
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: gcn-backend
+  template:
+    metadata:
+      labels:
+        app: gcn-backend
+    spec:
+      containers:
+      - name: backend
+        image: gcn-backend:latest
+        ports:
+        - containerPort: 8001
+          name: http
+        env:
+        - name: ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: ENVIRONMENT
+        - name: MONGO_URL
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: MONGO_URL
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: DB_NAME
+        - name: REDIS_URL
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: REDIS_URL
+        - name: FRONTEND_URL
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: FRONTEND_URL
+        - name: CORS_ORIGINS
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: CORS_ORIGINS
+        - name: TYPESENSE_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: TYPESENSE_HOST
+        - name: TYPESENSE_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: gcn-config
+              key: TYPESENSE_PORT
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: JWT_SECRET
+        - name: STRIPE_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: STRIPE_SECRET_KEY
+        - name: RESEND_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: RESEND_API_KEY
+        - name: TYPESENSE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: gcn-secrets
+              key: TYPESENSE_API_KEY
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /api/health/live
+            port: 8001
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /api/health/ready
+            port: 8001
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+        startupProbe:
+          httpGet:
+            path: /api/health/live
+            port: 8001
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 30
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gcn-backend
+  namespace: gcn-production
+  labels:
+    app: gcn-backend
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8001
+    targetPort: 8001
+    protocol: TCP
+  selector:
+    app: gcn-backend
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gcn-frontend
+  namespace: gcn-production
+  labels:
+    app: gcn-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: gcn-frontend
+  template:
+    metadata:
+      labels:
+        app: gcn-frontend
+    spec:
+      containers:
+      - name: frontend
+        image: gcn-frontend:latest
+        ports:
+        - containerPort: 3000
+          name: http
+        env:
+        - name: REACT_APP_BACKEND_URL
+          value: "http://gcn-backend:8001"
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "50m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 3
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gcn-frontend
+  namespace: gcn-production
+  labels:
+    app: gcn-frontend
+spec:
+  type: ClusterIP
+  ports:
+  - port: 3000
+    targetPort: 3000
+    protocol: TCP
+  selector:
+    app: gcn-frontend
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: gcn-ingress
+  namespace: gcn-production
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    nginx.ingress.kubernetes.io/rate-limit: "100"
+    nginx.ingress.kubernetes.io/rate-limit-window: "1m"
+spec:
+  ingressClassName: nginx
+  tls:
+  - hosts:
+    - gcn.yourdomain.com
+    - admin.gcn.yourdomain.com
+    secretName: gcn-tls
+  rules:
+  - host: gcn.yourdomain.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: gcn-frontend
+            port:
+              number: 3000
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: gcn-backend
+            port:
+              number: 8001
+  - host: admin.gcn.yourdomain.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: gcn-frontend
+            port:
+              number: 3000
+      - path: /api
+        pathType: Prefix
+        backend:
+          service:
+            name: gcn-backend
+            port:
+              number: 8001
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: gcn-production
+data:
+  nginx.conf: |
+    user nginx;
+    worker_processes auto;
+    error_log /var/log/nginx/error.log warn;
+    pid /var/run/nginx.pid;
+
+    events {
+        worker_connections 4096;
+        use epoll;
+        multi_accept on;
+    }
+
+    http {
+        include /etc/nginx/mime.types;
+        default_type application/octet-stream;
+
+        log_format main '$remote_addr - $remote_user [$time_local] "$request" '
+                        '$status $body_bytes_sent "$http_referer" '
+                        '"$http_user_agent" "$http_x_forwarded_for" '
+                        'rt=$request_time uct="$upstream_connect_time" '
+                        'uht="$upstream_header_time" urt="$upstream_response_time"';
+
+        access_log /var/log/nginx/access.log main;
+
+        # Performance settings
+        sendfile on;
+        tcp_nopush on;
+        tcp_nodelay on;
+        keepalive_timeout 65;
+        types_hash_max_size 2048;
+        client_max_body_size 50M;
+
+        # Gzip compression
+        gzip on;
+        gzip_vary on;
+        gzip_proxied any;
+        gzip_comp_level 6;
+        gzip_min_length 256;
+        gzip_types
+            application/atom+xml
+            application/javascript
+            application/json
+            application/rss+xml
+            application/vnd.ms-fontobject
+            application/x-font-ttf
+            application/x-web-app-manifest+json
+            application/xhtml+xml
+            application/xml
+            font/opentype
+            image/svg+xml
+            image/x-icon
+            text/css
+            text/plain
+            text/x-component;
+
+        # Rate limiting
+        limit_req_zone $binary_remote_addr zone=api_limit:10m rate=100r/s;
+        limit_conn_zone $binary_remote_addr zone=conn_limit:10m;
+
+        upstream backend {
+            server gcn-backend:8001;
+            keepalive 32;
+        }
+
+        upstream frontend {
+            server gcn-frontend:3000;
+            keepalive 32;
+        }
+
+        server {
+            listen 80;
+            server_name _;
+
+            location /health {
+                access_log off;
+                return 200 "healthy\\n";
+                add_header Content-Type text/plain;
+            }
+
+            location /api/ {
+                limit_req zone=api_limit burst=50 nodelay;
+                limit_conn conn_limit 20;
+
+                proxy_pass http://backend;
+                proxy_http_version 1.1;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+                proxy_set_header Connection "";
+
+                proxy_connect_timeout 60s;
+                proxy_send_timeout 60s;
+                proxy_read_timeout 60s;
+            }
+
+            location / {
+                proxy_pass http://frontend;
+                proxy_http_version 1.1;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $remote_addr;
+                proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+                proxy_set_header X-Forwarded-Proto $scheme;
+                proxy_set_header Connection "";
+            }
+        }
+    }
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: typesense-data
+  namespace: gcn-production
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+  storageClassName: fast-ssd
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mongodb-config
+  namespace: gcn-production
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: fast-ssd
+
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: gcn-backend-hpa
+  namespace: gcn-production
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: gcn-backend
+  minReplicas: 3
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 70
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80
+
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: gcn-backend-pdb
+  namespace: gcn-production
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: gcn-backend
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: gcn-service-account
+  namespace: gcn-production
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: gcn-cluster-role
+rules:
+- apiGroups: [""]
+  resources: ["pods", "services", "endpoints", "configmaps", "secrets"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: ["apps"]
+  resources: ["deployments", "replicasets", "statefulsets"]
+  verbs: ["get", "list", "watch"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: gcn-cluster-role-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: gcn-cluster-role
+subjects:
+- kind: ServiceAccount
+  name: gcn-service-account
+  namespace: gcn-production

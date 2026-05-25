@@ -1,0 +1,41 @@
+name: Syntax Check
+
+on:
+  pull_request:
+    branches: ['**']
+  push:
+    branches: ['**']
+
+jobs:
+  syntax:
+    name: Python + JS/JSX parse check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install @babel/parser (frontend dep, no full node_modules needed)
+        working-directory: frontend
+        run: |
+          mkdir -p node_modules/@babel
+          npm install --no-save --silent @babel/parser@^7.25.0
+
+      - name: Run syntax check
+        env:
+          FORCE_COLOR: '1'
+        run: |
+          # Adapt lint_check.sh paths to GitHub Actions workspace
+          export GCN_REPO_ROOT="${GITHUB_WORKSPACE}"
+          bash scripts/lint_check_ci.sh

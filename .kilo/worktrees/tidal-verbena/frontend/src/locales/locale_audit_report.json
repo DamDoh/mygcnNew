@@ -1,0 +1,314 @@
+[
+  {
+    "file": "ar.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 14,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "bg.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 237,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "cs.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 254,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "de.json",
+    "lines": 2681,
+    "top_level_keys": 62,
+    "total_strings": 2434,
+    "untranslated_exact": 74,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "en.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 2489,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "es.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 2330,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "fil.json",
+    "lines": 2739,
+    "top_level_keys": 63,
+    "total_strings": 2488,
+    "untranslated_exact": 405,
+    "extra_keys": 1,
+    "extra_key_list": [
+      "events.cancelInstruction"
+    ]
+  },
+  {
+    "file": "fr.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 2329,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "ha.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 309,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "he.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 237,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "hi.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 275,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "hu.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 2328,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "kk.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 271,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "km.json",
+    "lines": 2636,
+    "top_level_keys": 63,
+    "total_strings": 2408,
+    "untranslated_exact": 18,
+    "extra_keys": 1,
+    "extra_key_list": [
+      "solutions.coverImageURL"
+    ]
+  },
+  {
+    "file": "ko.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 16,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "ky.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 303,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "mn.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 272,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "ms.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 290,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "ne.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 269,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "pl.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 2329,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "pt.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 2329,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "ro.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 299,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "ru.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 111,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "sw.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 206,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "tg.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 271,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "th.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 253,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "tk.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 276,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "tr.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 2328,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "uk.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 263,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "uz.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 279,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "vi.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 11,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "yo.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 291,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "zh.json",
+    "lines": 2738,
+    "top_level_keys": 63,
+    "total_strings": 2487,
+    "untranslated_exact": 160,
+    "extra_keys": 0,
+    "extra_key_list": []
+  },
+  {
+    "file": "zu.json",
+    "lines": 2739,
+    "top_level_keys": 63,
+    "total_strings": 2488,
+    "untranslated_exact": 270,
+    "extra_keys": 1,
+    "extra_key_list": [
+      "admin.searchPlaceholder:"
+    ]
+  }
+]
