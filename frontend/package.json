@@ -46,7 +46,7 @@
     "dompurify": "^3.3.4",
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^12.38.0",
-    "i18next": "^26.0.2",
+    "i18next": "^26.2.0",
     "i18next-browser-languagedetector": "^8.2.1",
     "input-otp": "^1.4.2",
     "leaflet": "^1.9.4",
